@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Level {
-    
+
     private Board initialBoard;
     private Board solutionBoard;
     private List<Piece> inventory;

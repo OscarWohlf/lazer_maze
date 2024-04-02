@@ -1,8 +1,5 @@
 
-import Main.Board;
-import Main.Level;
-import Main.MoveStatusCode;
-import Main.Orientation;
+import Main.*;
 import Main.Pieces.LazerPiece;
 import Main.Pieces.MirrorPiece;
 import Main.Pieces.Piece;
@@ -19,41 +16,46 @@ import junit.framework.Assert;
 public class ShootLazer {
 
     Level level = new Level();
+    Board initboard = level.getInitialBoard();
 
-    Board board = new Board();
-    @Given("an empty board")
-    public void anEmptyBoard() {
+    int targetPiecesToHit = level.getTargetPiecesToHit();
 
+
+
+    @Given("an empty initial board")
+    public void anEmptyInitialBoard() {
+        Board initboard;
     }
 
     @And("a LazerPiece with orientation = {string} and with position x = {int}, y = {int}")
     public void aLazerPieceWithOrientationAndWithPositionXY(Orientation orientation, int x, int y) {
         Piece lazerpiece = new LazerPiece();
-        board.placePiece(lazerpiece, x, y);
-        board.rotatePiece(lazerpiece, orientation);
+        initboard.placePiece(lazerpiece, x, y);
+        initboard.rotatePiece(lazerpiece, orientation);
 
     }
 
     @And("a {string} with orientation = {string} and with position x = {int}, y = {int}")
     public void aWithOrientationAndWithPositionXY(Piece piece, Orientation orientation, int x, int y) {
         Piece mirrorPiece = new MirrorPiece();
-        board.placePiece(mirrorPiece, x, y);
-        board.rotatePiece(mirrorPiece, orientation);
+        initboard.placePiece(mirrorPiece, x, y);
+        initboard.rotatePiece(mirrorPiece, orientation);
     }
 
     @And("a TargetPiece with orientation = {string} and with position x = {int}, y = {int}")
     public void aTargetPieceWithOrientationAndWithPositionXY(Piece piece, int x, int y) {
         Piece targetPiece = new TargetPiece();
-        board.placePiece(targetPiece, x, y);
+        initboard.placePiece(targetPiece, x, y);
     }
 
     @And("x = {int} TargetPieces to be hit")
-    public void xTargetPiecesToBeHit(int piecesToBeHit) {
-        level.getTargetPiecesToHit();
+    public void xTargetPiecesToBeHit(int targetPiecesToHit) {
+        this.targetPiecesToHit = targetPiecesToHit;
     }
 
-    @When("Main.Pieces.Main.Pieces.LazerPiece is fired")
+    @When("LazerPiece is fired")
     public void lazerpieceIsFired() {
+        Lazer lazer = new Lazer();
     }
 
     @Then("a status of {string} has been raised")
@@ -61,5 +63,6 @@ public class ShootLazer {
         MoveStatusCode expectedResponse = MoveStatusCode.valueOf(error);
         Assert.assertEquals(expectedResponse, );
     }
+
 }
 
