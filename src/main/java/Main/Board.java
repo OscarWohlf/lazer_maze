@@ -40,7 +40,7 @@ public class Board {
         return rotatePiece(piece, orientation);
     }
 
-    private Point positionOfPiece(Piece piece) {
+    public Point positionOfPiece(Piece piece) {
         for (int y = 0; y < board.length; y++) {
             for (int x = 0; x < board[y].length; x++) {
                 PieceOnBoard pieceOnBoard = board[y][x];
@@ -95,6 +95,10 @@ public class Board {
 
         private Piece piece;
         private Orientation orientation;
+    }
+
+    public int getLengthOfBoard(){
+        return board.length;
     }
 }
 
