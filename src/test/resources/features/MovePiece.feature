@@ -1,8 +1,6 @@
 Feature: Player can move the pieces from the board or inventory to the board so that Player can configure the board to represent the solution.
 
-
   Scenario: movable piece from inventory → ok position
-
     Given a level with an empty board
     And  a "MirrorPiece" in the inventory
     When player tries to place the "MirrorPiece" at board position x = 0, y = 0
@@ -63,7 +61,7 @@ Feature: Player can move the pieces from the board or inventory to the board so 
     When player tries to rotate the "MirrorPiece" to orientation "UP"
     Then a status of "NonRotatablePiece" has been raised
 
-  Scenario: Rotatable piece on the board which rotates succesfully
+  Scenario: Rotatable piece on the board which rotates successfully
 
     Given a level with an empty board
     And a rotatable "MirrorPiece" placed at board position x = 1, y = 1 with orientation "DOWN"
