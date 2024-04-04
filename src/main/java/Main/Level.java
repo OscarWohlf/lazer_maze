@@ -20,6 +20,10 @@ public class Level {
         this.targetPiecesToHit = targetPiecesToHit;
     }
 
+    public Level() {
+
+    }
+
     public Board getInitialBoard() {
         return initialBoard;
     }
