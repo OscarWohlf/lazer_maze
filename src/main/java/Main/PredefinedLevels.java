@@ -17,32 +17,32 @@ public class PredefinedLevels {
     private static Level createLevel1() {
         Board initialBoard = new Board();
         initialBoard.placePiece(new LaserPiece(false, true), 0, 0);
-        initialBoard.placePiece(new TargetPiece(false, true, false), 1, 4);
-        initialBoard.placePiece(new TargetPiece(false, true, false), 4, 4);
-        initialBoard.PlacePieceWithOrientation(new TargetPiece(false, false, false), Orientation.LEFT, 4, 0);
-        initialBoard.placePiece(new CellBlockerPiece(false, true), 1, 1);
-        initialBoard.PlacePieceWithOrientation(new BeamSplitterPiece(false, false), Orientation.RIGHT, 2, 1);
-        initialBoard.placePiece(new CheckpointPiece(false, true), 3, 1);
+        initialBoard.placePiece(new TargetAndMirror(false, true, false), 1, 4);
+        initialBoard.placePiece(new TargetAndMirror(false, true, false), 4, 4);
+        initialBoard.PlacePieceWithOrientation(new TargetAndMirror(false, false, false), Orientation.LEFT, 4, 0);
+        initialBoard.placePiece(new CellBlocker(false, true), 1, 1);
+        initialBoard.PlacePieceWithOrientation(new BeamSplitter(false, false), Orientation.RIGHT, 2, 1);
+        initialBoard.placePiece(new Checkpoint(false, true), 3, 1);
 
         List<Piece> inventory = new ArrayList<>();
-        inventory.add(new TargetPiece(true, true, false));
-        inventory.add(new TargetPiece(true, true, false));
-        inventory.add(new DoubleMirrorPiece(true, true));
-        inventory.add(new BeamSplitterPiece(true, true));
+        inventory.add(new TargetAndMirror(true, true, false));
+        inventory.add(new TargetAndMirror(true, true, false));
+        inventory.add(new DoubleMirror(true, true));
+        inventory.add(new BeamSplitter(true, true));
 
         return new Level(initialBoard, new Board(), inventory, 3);
     }
 
     private static Level createLevel2() {
         Board initialBoard = new Board();
-        initialBoard.placePiece(new CellBlockerPiece(false, true), 0, 2);
-        initialBoard.placePiece(new DoubleMirrorPiece(false, true), 2, 2);
+        initialBoard.placePiece(new CellBlocker(false, true), 0, 2);
+        initialBoard.placePiece(new DoubleMirror(false, true), 2, 2);
         initialBoard.placePiece(new LaserPiece(false, true), 4, 0);
-        initialBoard.placePiece(new TargetPiece(false, true, true), 0, 4);
+        initialBoard.placePiece(new TargetAndMirror(false, true, true), 0, 4);
 
         List<Piece> inventory = new ArrayList<>();
-        inventory.add(new TargetPiece(true, true, false));
-        inventory.add(new TargetPiece(true, true, false));
+        inventory.add(new TargetAndMirror(true, true, false));
+        inventory.add(new TargetAndMirror(true, true, false));
 
         return new Level(initialBoard, new Board(), inventory, 3);
     }

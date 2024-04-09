@@ -1,7 +1,7 @@
 import Main.Board;
 import Main.GameEngine;
 import Main.Level;
-import Main.Pieces.MirrorPiece;
+import Main.Pieces.TargetAndMirror;
 import Main.Pieces.Piece;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -24,8 +24,8 @@ public class LevelConfiguration {
 
     @Given("a level with a levelInventory {string}")
     public void aLevelWithALevelInventory(String inventory) {
-        inv.add(new MirrorPiece());
-        inv.add(new MirrorPiece());
+        inv.add(new TargetAndMirror());
+        inv.add(new TargetAndMirror());
         initBoard = new Board();
         solBoard = new Board();
         level = new Level(initBoard, solBoard, inv, 1);
@@ -71,15 +71,15 @@ public class LevelConfiguration {
     }
 
     @Given("a level with {int} pieces to hit")
-    public void aLevelWithPiecesToHit(int targetPieces) {
+    public void aLevelWithPiecesToHit(int TargetAndMirrors) {
         initBoard = new Board();
         solBoard = new Board();
         level = new Level(initBoard, solBoard, inv, 5);
-        level.setTargetPiecesToHit(targetPieces);
+        level.setTargetAndMirrorsToHit(TargetAndMirrors);
     }
 
     @Then("the Game Engines pieces to hit is {int}")
-    public void theGameEnginesPiecesToHitIs(int targetPieces) {
-        Assert.assertEquals(targetPieces, level.getTargetPiecesToHit());
+    public void theGameEnginesPiecesToHitIs(int TargetAndMirrors) {
+        Assert.assertEquals(TargetAndMirrors, level.getTargetAndMirrorsToHit());
     }
 }
