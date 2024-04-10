@@ -4,7 +4,6 @@ import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 
 import java.awt.*;
-import java.net.ResponseCache;
 
 public class Board {
 
@@ -16,7 +15,7 @@ public class Board {
         board = new PieceOnBoard[size][size];
     }
 
-    public MoveStatusCode placePiece(Piece piece, int x, int y) {
+    public MoveStatusCode placePiece(Piece piece, int x, int y, Orientation orientation) {
         boolean isOutOfBounds = x < 0 || x >= board[0].length || y < 0 || y >= board.length;
         if (isOutOfBounds) return MoveStatusCode.OutOfBounds;
 
@@ -31,8 +30,12 @@ public class Board {
             removePieceAt(point);
         }
 
-        board[y][x] = new PieceOnBoard(piece, DEFAULT_ORIENTATION);
+        board[y][x] = new PieceOnBoard(piece, orientation);
         return MoveStatusCode.OK;
+    }
+
+    public MoveStatusCode placePiece(Piece piece, int x, int y) {
+        return placePiece(piece, x, y, DEFAULT_ORIENTATION);
     }
 
     public MoveStatusCode rotatePiece(Piece piece, Orientation orientation) {
@@ -46,13 +49,9 @@ public class Board {
 
         return MoveStatusCode.OK;
     }
-    
-    public MoveStatusCode PlacePieceWithOrientation(Piece piece, Orientation orientation, int x, int y) {
-        MoveStatusCode response = placePiece(piece, x, y);
-        if (response != MoveStatusCode.OK)
-            return response;
 
-        return rotatePiece(piece, orientation);
+    public MoveStatusCode placePieceWithOrientation(Piece piece, Orientation orientation, int x, int y) {
+        return placePiece(piece, x, y, orientation);
     }
 
     public Point positionOfPiece(Piece piece) {
