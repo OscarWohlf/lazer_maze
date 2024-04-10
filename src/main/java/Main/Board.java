@@ -63,9 +63,6 @@ public class Board {
         return getPiece(point.x, point.y);
     }
 
-
-
-
     private PieceOnBoard getPieceOnBoard(int x, int y) {
         return board[y][x];
     }
