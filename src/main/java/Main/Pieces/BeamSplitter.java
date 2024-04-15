@@ -1,10 +1,9 @@
 package Main.Pieces;
 
 import Main.LaserShot;
-import Main.Orientation;
 
-import static Main.Orientation.OrientationAdd;
-import static Main.Orientation.OrientationSub;
+import static Main.double.OrientationAdd;
+import static Main.double.OrientationSub;
 
 public class BeamSplitter extends Token implements Reflective {
     public BeamSplitter() {
@@ -15,7 +14,7 @@ public class BeamSplitter extends Token implements Reflective {
     }
 
     @Override
-    public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
+    public LaserShot isHitResult(double pieceOrientation, LaserShot laser) {
 
         LaserShot laser_second = new LaserShot();
         laser_second.setCoordinates(laser.getCoordinates());
@@ -25,13 +24,13 @@ public class BeamSplitter extends Token implements Reflective {
     }
 
     @Override
-    public LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser) {
+    public LaserShot Reflect(double orientationOfTheHitPiece, LaserShot laser) {
 
         if (orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()) | orientationOfTheHitPiece==laser.getOrientation())
-            laser.setOrientation(OrientationAdd(laser.getOrientation(), Orientation.UP));
+            laser.setOrientation(OrientationAdd(laser.getOrientation(), double.UP));
 
         else {
-            laser.setOrientation(OrientationSub(laser.getOrientation(), Orientation.UP));
+            laser.setOrientation(OrientationSub(laser.getOrientation(), double.UP));
         }
         return laser;
     }

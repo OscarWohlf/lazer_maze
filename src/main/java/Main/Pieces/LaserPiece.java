@@ -1,7 +1,6 @@
 package Main.Pieces;
 
 import Main.LaserShot;
-import Main.Orientation;
 
 public class LaserPiece extends Piece implements Crashable {
     
@@ -14,7 +13,7 @@ public class LaserPiece extends Piece implements Crashable {
     }
 
     @Override
-    public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
+    public LaserShot isHitResult(double pieceOrientation, LaserShot laser) {
         crash(laser);
         return laser;
     }

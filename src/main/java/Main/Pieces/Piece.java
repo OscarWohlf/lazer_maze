@@ -1,7 +1,6 @@
 package Main.Pieces;
 
 import Main.LaserShot;
-import Main.Orientation;
 
 public abstract class Piece {
     protected boolean isMovable;
@@ -18,7 +17,7 @@ public abstract class Piece {
         this.isRotatable = isRotatable;
     }
 
-    public abstract LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser);
+    public abstract LaserShot isHitResult(double pieceOrientation, LaserShot laser);
     
     public boolean isMovable() {
         return isMovable;

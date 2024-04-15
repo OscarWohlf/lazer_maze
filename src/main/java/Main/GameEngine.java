@@ -52,7 +52,7 @@ public class GameEngine {
         if (piece instanceof LaserPiece)
             return LaserStatusCode.LaserHitsCrashableSideOfPiece;
 
-        Orientation pieceOrientation = configuration.getOrientationOf(piece);
+        double pieceOrientation = configuration.getOrientationOf(piece);
 
         if (piece instanceof BeamSplitter) {
 
@@ -115,7 +115,7 @@ public class GameEngine {
     private LaserShot configureLaserShot(LaserPiece laserPiece) {
         LaserShot laser = new LaserShot();
 
-        Orientation orientation = configuration.getOrientationOf(laserPiece);
+        double orientation = configuration.getOrientationOf(laserPiece);
         Point coordinates = configuration.positionOfPiece(laserPiece);
 
         laser.setOrientation(orientation);

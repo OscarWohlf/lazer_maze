@@ -1,7 +1,6 @@
 package Main.Pieces;
 
 import Main.LaserShot;
-import Main.Orientation;
 
 public abstract class Token extends Piece {
     public Token() {
@@ -23,7 +22,7 @@ public abstract class Token extends Piece {
 
     protected boolean isHitByLaser;
     
-    public LaserShot isHit(Orientation orientation, LaserShot laser) {
+    public LaserShot isHit(double orientation, LaserShot laser) {
         isHitByLaser = true;
 
         laser = isHitResult(orientation, laser);

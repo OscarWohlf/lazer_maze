@@ -3,13 +3,9 @@ package Main;
 import java.awt.*;
 
 public class LaserShot {
-
-    private Point coordinates;
     
-    private Orientation orientation;
-
+    private double orientation;
     private boolean DidICrash;
-
     public void setDidICrash(boolean b) {
         this.DidICrash = b;
     }
@@ -18,10 +14,10 @@ public class LaserShot {
         return DidICrash;
     }
 
-    public Orientation getOrientation() {
+    public double getOrientation() {
         return orientation;
     }
-    public void setOrientation(Orientation orientation) {
+    public void setOrientation(double orientation) {
         this.orientation = orientation;
     }
 

@@ -51,7 +51,7 @@ function generatePiecePlacementStrings() {
         var orientation = piece.includes('UP') ? 'UP' :
             piece.includes('DOWN') ? 'DOWN' :
                 piece.includes('LEFT') ? 'LEFT' :
-                    piece.includes('RIGHT') ? 'RIGHT' :
+                    piece.includes('0') ? '0' :
                         null;
         var isRotatable = !piece.includes('NON-ROTATABLE');
 
@@ -60,11 +60,11 @@ function generatePiecePlacementStrings() {
         placementString += "OnInitialBoard(" + pieceType + ".class";
 
         if (!isRotatable && orientation !== null) {
-            placementString += ", Orientation." + orientation;
+            placementString += ", double." + orientation;
         }
 
         if (isRotatable && orientation !== null) {
-            placementString += ", Orientation." + orientation;
+            placementString += ", double." + orientation;
         }
 
         var row = Math.floor(i / boardSize);

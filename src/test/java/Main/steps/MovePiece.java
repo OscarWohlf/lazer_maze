@@ -3,7 +3,6 @@ package Main.steps;
 import Main.Board;
 import Main.Level.Level;
 import Main.MoveStatusCode;
-import Main.Orientation;
 import Main.Pieces.TargetAndMirror;
 import Main.Pieces.Piece;
 import io.cucumber.java.en.And;
@@ -81,7 +80,7 @@ public class MovePiece {
 
     @And("a non-rotatable {string} with orientation {string} at board position x = {int}, y = {int}")
     public void aNonRotatableWithOrientationAtBoardPositionXY(String pieceKey, String orientation, int x, int y) {
-        Orientation rotationCode = Orientation.valueOf(orientation);
+        double rotationCode = double.valueOf(orientation);
         pieceMap.put(pieceKey, new TargetAndMirror(true, false));
         Piece piece = pieceMap.get(pieceKey);
         board.placePiece(piece, rotationCode, x, y);
@@ -89,14 +88,14 @@ public class MovePiece {
 
     @When("player tries to rotate the {string} to orientation {string}")
     public void playerTriesToRotateTheToOrientation(String pieceKey, String orientation) {
-        Orientation rotationCode = Orientation.valueOf(orientation);
+        double rotationCode = double.valueOf(orientation);
         Piece piece = pieceMap.get(pieceKey);
         response = board.rotatePiece(piece, rotationCode);
     }
 
     @And("a rotatable {string} placed at board position x = {int}, y = {int} with orientation {string}")
     public void aRotatablePlacedAtBoardPositionXYWithOrientation(String pieceKey, int x, int y, String orientationString) {
-        Orientation orientation = Orientation.valueOf(orientationString);
+        double orientation = double.valueOf(orientationString);
         pieceMap.put(pieceKey, new TargetAndMirror(true, true));
         Piece piece = pieceMap.get(pieceKey);
         board.placePiece(piece, orientation, x, y);
@@ -104,7 +103,7 @@ public class MovePiece {
 
     @When("player rotates the {string} to orientation {string}")
     public void playerRotatesTheToOrientation(String pieceKey, String orientationString) {
-        Orientation orientation = Orientation.valueOf(orientationString);
+        double orientation = double.valueOf(orientationString);
         Piece piece = pieceMap.get(pieceKey);
         response = board.rotatePiece(piece, orientation);
     }
@@ -112,7 +111,7 @@ public class MovePiece {
     @Then("{string} has orientation {string}")
     public void hasOrientation(String pieceKey, String orientationString) {
         Piece piece = pieceMap.get(pieceKey);
-        Orientation orientation = Orientation.valueOf(orientationString);
+        double orientation = double.valueOf(orientationString);
         Assert.assertEquals(orientation, board.getOrientationOf(piece));
     }
 }

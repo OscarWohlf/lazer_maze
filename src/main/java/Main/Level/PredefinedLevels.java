@@ -1,6 +1,5 @@
 package Main.Level;
 
-import Main.Orientation;
 import Main.Pieces.*;
 
 public class PredefinedLevels {
@@ -18,9 +17,9 @@ public class PredefinedLevels {
         builder.placeRotatablePieceOnInitialBoard(LaserPiece.class, 0, 0);
         builder.placeRotatablePieceOnInitialBoard(TargetAndMirror.class, 1, 4);
         builder.placeRotatablePieceOnInitialBoard(TargetAndMirror.class, 4, 4);
-        builder.placeNonRotatablePieceOnInitialBoard(TargetAndMirror.class, Orientation.LEFT, 4, 0);
+        builder.placeNonRotatablePieceOnInitialBoard(TargetAndMirror.class, double.LEFT, 4, 0);
         builder.placeRotatablePieceOnInitialBoard(CellBlocker.class, 1, 1);
-        builder.placeNonRotatablePieceOnInitialBoard(BeamSplitter.class, Orientation.RIGHT, 2, 1);
+        builder.placeNonRotatablePieceOnInitialBoard(BeamSplitter.class, double.0, 2, 1);
         builder.placeRotatablePieceOnInitialBoard(Checkpoint.class, 3, 1);
 
         builder.addPieceToInventory(TargetAndMirror.class);

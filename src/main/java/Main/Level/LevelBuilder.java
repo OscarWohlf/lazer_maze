@@ -1,7 +1,6 @@
 package Main.Level;
 
 import Main.Board;
-import Main.Orientation;
 import Main.Pieces.Piece;
 
 import java.lang.reflect.InvocationTargetException;
@@ -34,7 +33,7 @@ public class LevelBuilder {
         placeRotatablePieceOnInitialBoard(PieceType, Board.DEFAULT_ORIENTATION, x, y);
     }
 
-    public void placeRotatablePieceOnInitialBoard(Class<? extends Piece> PieceType, Orientation orientation, int x, int y) {
+    public void placeRotatablePieceOnInitialBoard(Class<? extends Piece> PieceType, double orientation, int x, int y) {
         Piece piece = createPiece(PieceType, false, true);
         placePieceOnInitialBoard(piece, orientation, x, y);
     }
@@ -43,12 +42,12 @@ public class LevelBuilder {
         placeNonRotatablePieceOnInitialBoard(PieceType, Board.DEFAULT_ORIENTATION, x, y);
     }
 
-    public void placeNonRotatablePieceOnInitialBoard(Class<? extends Piece> PieceType, Orientation orientation, int x, int y) {
+    public void placeNonRotatablePieceOnInitialBoard(Class<? extends Piece> PieceType, double orientation, int x, int y) {
         Piece piece = createPiece(PieceType, false, false);
         placePieceOnInitialBoard(piece, orientation, x, y);
     }
 
-    private void placePieceOnInitialBoard(Piece piece, Orientation orientation, int x, int y) {
+    private void placePieceOnInitialBoard(Piece piece, double orientation, int x, int y) {
         initialBoard.placePiece(piece, orientation, x, y);
     }
     
