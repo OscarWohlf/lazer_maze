@@ -12,12 +12,13 @@ public class GameEngine {
     private Level level;
     private Board configuration;
     private List<Piece> inventory;
-
     private int targetsHit = 0;
 
-    public LaserStatusCode isSolutionCorrect(LaserShot initlaser) {
+    int counter; //TODO: private
 
-        LaserStatusCode statusCode = shootLaser(initlaser);
+    public LaserStatusCode isSolutionCorrect() {
+
+        LaserStatusCode statusCode = shootLaser(null, 0);
         LaserStatusCode statusCode1 = wereAllTargetsAndTokensHit();
 
         targetsHit = 0;
@@ -25,15 +26,18 @@ public class GameEngine {
         return LaserStatusCode.ReturnNonOkay(statusCode, statusCode1);
     }
 
-    private LaserShot initializeLaserIfNull(LaserShot laser) {
+    private LaserShot initializeLaserIfNull(LaserShot laser, int counter) {
+        this.counter = counter;
+
         if (laser == null) {
-            laser = initializeLaser();
+            laser = initializeLaser(counter);
         }
         return laser;
     }
 
-    private LaserStatusCode shootLaser(LaserShot laser) {
-        laser = initializeLaserIfNull(laser);
+    private LaserStatusCode shootLaser(LaserShot laser, int counter) {
+        System.out.println(counter);
+        laser = initializeLaserIfNull(laser,counter);
         if (laser == null) return LaserStatusCode.NotSpawned;
 
         boolean isOutOfBounds = configuration.isOutOfBounds(laser.getCoordinates());
@@ -42,13 +46,13 @@ public class GameEngine {
         Piece pieceAtLaserShotPosition = configuration.getPiece(laser.getCoordinates());
 
         if (pieceAtLaserShotPosition != null)
-            return laserShotCollidesWithPiece(laser, pieceAtLaserShotPosition);
+            return laserShotCollidesWithPiece(laser, pieceAtLaserShotPosition, counter);
 
-        laser.moveToNextPosition();
-        return shootLaser(laser);
+        laser.moveToNextPosition(counter);
+        return shootLaser(laser, counter  + 1);
     }
 
-    private LaserStatusCode laserShotCollidesWithPiece(LaserShot laser, Piece piece) {
+    private LaserStatusCode laserShotCollidesWithPiece(LaserShot laser, Piece piece, int counter) {
         Orientation pieceOrientation = configuration.getOrientationOf(piece);
 
         LaserShot[] laserShots = piece.hitByLaser(pieceOrientation, laser);
@@ -58,7 +62,7 @@ public class GameEngine {
         for (int i = 0; i < laserShots.length; i++) {
             LaserShot laserShot = laserShots[i];
             
-            LaserStatusCode statusCode = handleLaser(laserShot, piece);
+            LaserStatusCode statusCode = handleLaser(laserShot, piece, counter);
             
             statusCodes[i] = statusCode;
         }
@@ -76,7 +80,7 @@ public class GameEngine {
         return LaserStatusCode.OK;
     }
 
-    private LaserStatusCode handleLaser(LaserShot laserShot, Piece piece) {
+    private LaserStatusCode handleLaser(LaserShot laserShot, Piece piece, int counter) {
         if (laserShot.getHasCrashed()) {
             return LaserStatusCode.LaserCrashed;
         }
@@ -90,7 +94,7 @@ public class GameEngine {
         }
 
         laserShot.moveToNextPosition();
-        return shootLaser(laserShot);
+        return shootLaser(laserShot, counter + 1);
     }
 
     private LaserStatusCode wereAllTargetsAndTokensHit() {
@@ -110,22 +114,21 @@ public class GameEngine {
         return LaserStatusCode.LevelIsSolved;
     }
 
-    private LaserShot initializeLaser() {
+    private LaserShot initializeLaser(int counter) {
         LaserPiece laserPiece = (LaserPiece) configuration.findFirstPiece(LaserPiece.class);
 
         if (laserPiece == null) return null;
 
-        return configureLaserShot(laserPiece);
+        return configureLaserShot(laserPiece, counter);
     }
 
-    private LaserShot configureLaserShot(LaserPiece laserPiece) {
+    private LaserShot configureLaserShot(LaserPiece laserPiece, int counter) {
 
         Orientation orientation = configuration.getOrientationOf(laserPiece);
         Point coordinates = configuration.positionOfPiece(laserPiece);
         LaserShot laser = new LaserShot(coordinates, orientation);
 
-        laser.moveToNextPosition();
-
+        laser.moveToNextPosition(counter);
         return laser;
     }
 

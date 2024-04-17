@@ -1,12 +1,10 @@
 package View;
 
-import Main.Board;
-import Main.GameEngine;
+import Main.*;
 import Main.Level.Level;
-import Main.Orientation;
+import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.classToPNGPiecesFactory;
-import Main.RotationStatusCode;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -34,6 +32,7 @@ public class ScenePlayGame {
     private Scene scenePlayGame;
     private Image image;
     private GridPane laserGameBoard;
+    private LaserPiece laserPiece;
     private final Board board;
 
     public ScenePlayGame(Level level, Stage primaryStage) {
@@ -73,7 +72,6 @@ public class ScenePlayGame {
 
         return scene;
     }
-
 
     private void updateBoard() {
         double maxWidth = primaryStage.getWidth();
@@ -124,7 +122,7 @@ public class ScenePlayGame {
                     GridPane.setValignment(imageView, VPos.CENTER);
                 }
                 if (board.getPiece(row, col) != null) {
-                    // ADD INSERT PIECE HERE
+                    // TODO
                 }
             }
         }
@@ -168,17 +166,21 @@ public class ScenePlayGame {
         }
     }
 
-
     // TOP PANE
     public HBox topPanel() {
         HBox root = new HBox();
 
-        Button backButton = new Button("Return");
-        backButton.setOnAction(event -> {
+        Button backButton = new Button("Back");
+        Button laserButton = new Button("Shoot Laser");
+        backButton.setOnMouseClicked(event -> {
             SceneLevelChoose sceneLevelChoose = new SceneLevelChoose(primaryStage);
             primaryStage.setScene(sceneLevelChoose.getLevelScene());
         });
+        laserButton.setOnMouseClicked(event -> {
+            // TODO
+        });
         HBox.setMargin(backButton, new Insets(10));
+        HBox.setMargin(laserButton, new Insets(10));
 
 
         int levelNum = gameEngine.getLevelNumber();
@@ -201,9 +203,8 @@ public class ScenePlayGame {
         timer.start();
         HBox.setMargin(elapsedTimeLabel, new Insets(10));
 
-
         root.setAlignment(Pos.CENTER);
-        root.getChildren().addAll(backButton, levelLabel, elapsedTimeLabel);
+        root.getChildren().addAll(backButton, laserButton, levelLabel, elapsedTimeLabel);
         return root;
     }
 
@@ -241,8 +242,6 @@ public class ScenePlayGame {
 
         return moveButton;
     }
-
-
 
     public Scene getScenePlayGame() {
         return scenePlayGame;

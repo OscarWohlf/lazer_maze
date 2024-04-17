@@ -96,9 +96,7 @@ public class SceneLevelChoose {
         Button randomButton = new Button("Random");
         randomButton.setOnMouseClicked(event -> {
             Level randomLevel = createRandomLevelScene();
-            System.out.println("The random level is: " + randomLevel);
             ScenePlayGame scenePlayGame = new ScenePlayGame(randomLevel, primaryStage);
-            System.out.println("The scenePlayGame is: " + scenePlayGame);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
 

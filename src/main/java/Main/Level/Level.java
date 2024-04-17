@@ -1,6 +1,7 @@
 package Main.Level;
 
 import Main.Board;
+import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import java.util.List;
 
@@ -61,5 +62,14 @@ public class Level {
         } else {
             return null;
         }
+    }
+
+    public LaserPiece getLaserPiece() {
+        for (Piece piece : inventory) {
+            if (piece instanceof LaserPiece) {
+                return (LaserPiece) piece;
+            }
+        }
+        return (LaserPiece) initialBoard.findFirstPiece(LaserPiece.class);
     }
 }

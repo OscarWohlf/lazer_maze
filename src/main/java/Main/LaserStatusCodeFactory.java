@@ -17,7 +17,6 @@ public class LaserStatusCodeFactory {
                 laserStatusCode = LaserStatusCode.OutOfBounds;
                 break;
 
-
             case "LaserHitsCrashableSideOfPiece":
                 laserStatusCode = LaserStatusCode.LaserCrashed;
                 break;

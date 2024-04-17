@@ -46,7 +46,7 @@ public class ShootLaser {
 
     @When("laserPiece is fired")
     public void laserpieceIsFired() {
-        statusCode = gameEngine.isSolutionCorrect(null);
+        statusCode = gameEngine.isSolutionCorrect();
     }
 
 

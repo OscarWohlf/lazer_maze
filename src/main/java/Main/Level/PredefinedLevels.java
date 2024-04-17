@@ -6,8 +6,6 @@ import Main.Pieces.*;
 import java.util.Map;
 
 public class PredefinedLevels {
-    public final static Level levelOwn1;
-    public final static Level levelOwn2;
     public final static Level level1;
     public final static Level level2;
     public final static Level level3;
@@ -23,10 +21,6 @@ public class PredefinedLevels {
     public final static Level level13;
     public final static Level level14;
     public final static Level level15;
-
-    static {levelOwn1 = createLevelOwn1();
-            levelOwn2 = createLevelOwn2();
-    }
 
     static {
         level1 = createLevel1();
@@ -46,39 +40,6 @@ public class PredefinedLevels {
         level15 = createLevel15();
     }
 
-    private static Level createLevelOwn1() {
-        LevelBuilder builder = new LevelBuilder(3);
-        
-        builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 0);
-        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 1, 4);
-        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 4, 4);
-        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, Orientation.LEFT, 4, 0);
-        builder.initialBoard.placeRotatablePiece(CellBlocker.class, 1, 1);
-        builder.initialBoard.placeNonRotatablePiece(BeamSplitter.class, Orientation.RIGHT, 2, 1);
-        builder.initialBoard.placeRotatablePiece(Checkpoint.class, 3, 1);
-
-        builder.addPieceToInventory(TargetAndMirror.class);
-        builder.addPieceToInventory(TargetAndMirror.class);
-        builder.addPieceToInventory(DoubleMirror.class);
-        builder.addPieceToInventory(BeamSplitter.class);
-
-        return builder.build();
-    }
-
-    private static Level createLevelOwn2() {
-        LevelBuilder builder = new LevelBuilder(3);
-        
-        builder.initialBoard.placeRotatablePiece(CellBlocker.class, 0, 2);
-        builder.initialBoard.placeRotatablePiece(DoubleMirror.class, 2, 2);
-        builder.initialBoard.placeRotatablePiece(LaserPiece.class, 4, 0);
-        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 0, 4);
-
-        builder.addPieceToInventory(TargetAndMirror.class);
-        builder.addPieceToInventory(TargetAndMirror.class);
-
-        return builder.build();
-    }
-
     private static Level createLevel1() {
         LevelBuilder builder = new LevelBuilder(1);
 
@@ -89,7 +50,6 @@ public class PredefinedLevels {
 
         return builder.build();
     }
-
 
     private static Level createLevel2() {
         LevelBuilder builder = new LevelBuilder(1);
