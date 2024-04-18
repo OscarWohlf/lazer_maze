@@ -3,6 +3,7 @@ package View.Controllers;
 
 import Main.Board;
 import Main.GameEngine;
+import Main.LaserFragment;
 import Main.Level.Level;
 import Main.Orientation;
 import Main.Pieces.Piece;
@@ -13,7 +14,11 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
+
+import java.awt.*;
+import java.util.ArrayList;
 
 public class PlayGameController {
     private GameEngine gameEngine;
@@ -60,7 +65,6 @@ public class PlayGameController {
         board.removePiece(row, col);
     }
 
-
     public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
         Dragboard db = imageView.startDragAndDrop(TransferMode.MOVE);
         ClipboardContent content = new ClipboardContent();
@@ -88,7 +92,6 @@ public class PlayGameController {
 
     public boolean isThereAPieceAt(int row, int col) {
         return board.getPiece(row, col) != null;
-
     }
 
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
@@ -97,7 +100,6 @@ public class PlayGameController {
             imageView.setRotate((imageView.getRotate() + 90) % 360);
         }
     }
-
 
     public Board getBoard() {
         return board;

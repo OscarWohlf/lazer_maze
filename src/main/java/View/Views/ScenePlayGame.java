@@ -1,7 +1,7 @@
 package View.Views;
 
+import Main.LaserFragment;
 import Main.Orientation;
-import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.classToPNGPiecesFactory;
 import View.Controllers.PlayGameController;
@@ -11,35 +11,40 @@ import javafx.geometry.Pos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.animation.AnimationTimer;
-import jdk.internal.icu.impl.UBiDiProps;
-import javafx.scene.transform.Rotate;
-import javafx.scene.transform.Translate;
+import java.util.ArrayList;
+import java.util.List;
+
+import java.awt.*;
 
 public class ScenePlayGame {
     private final Stage primaryStage;
     private Scene scenePlayGame;
     private Image image;
     private GridPane laserGameBoard;
-
     private final PlayGameController controller;
+    private Circle laserFragmentCircle;
+    private LaserFragment currentLaserFragment;
+
 
     public ScenePlayGame(Stage primaryStage, PlayGameController controller) {
         this.primaryStage = primaryStage;
         this.controller = controller;
         scenePlayGame = createScenePlayGame();
-        updateCenterPane();
+        // TODO: updateCenterPane();
         updateBoard();
     }
 
@@ -97,10 +102,10 @@ public class ScenePlayGame {
         }
     }
 
-    public GridPane updateCenterPane() {
-
-        return root;
-    }
+//TODO:
+//    public GridPane updateCenterPane() {
+//        return root;
+//    }
 
     public GridPane createCenterPane() {
         GridPane root = new GridPane();
@@ -116,7 +121,7 @@ public class ScenePlayGame {
                 square.setStroke(Color.LIGHTGRAY);
                 square.setStrokeWidth(4);
                 square.setEffect(new DropShadow(10, Color.BLACK));
-                root.add(square, row, col);
+                root.add(square, row, 4-col);
                 squares[row][col] = square;
 
                 int finalRow = row;
@@ -176,12 +181,26 @@ public class ScenePlayGame {
     public HBox topPane() {
         HBox root = new HBox();
 
-        Button backButton = new Button("Return");
+        Point startingLaserPosition = new Point(0, 0); //TODO: Get laser position
+        List<LaserFragment> initialLaserFragmentChildren = new ArrayList<>();
+        initialLaserFragmentChildren.add(new LaserFragment(new Point(0, 0), new ArrayList<>())); // dummy child
+        currentLaserFragment = new LaserFragment(startingLaserPosition, initialLaserFragmentChildren);
+
+        Button backButton = new Button("Back");
+        Button laserShootButton = new Button("Shoot laser");
         backButton.setOnAction(event -> {
             SceneLevelChoose sceneLevelChoose = new SceneLevelChoose(primaryStage);
             primaryStage.setScene(sceneLevelChoose.getLevelScene());
         });
+
+        laserShootButton.setOnAction(event -> {
+            drawLaserFragments(new LaserFragment(currentLaserFragment.getPosition(), currentLaserFragment /* set parent to itself */, currentLaserFragment.getChildren()));
+            moveNextLaserFragment();
+            System.out.println(currentLaserFragment.getPosition());
+        });
+
         HBox.setMargin(backButton, new Insets(20));
+        HBox.setMargin(laserShootButton, new Insets(20));
 
         int levelNum = controller.getGameEngine().getLevelNumber();
         String levelString = "Level " + levelNum;
@@ -203,10 +222,17 @@ public class ScenePlayGame {
         HBox.setMargin(elapsedTimeLabel, new Insets(20));
 
         root.setAlignment(Pos.CENTER);
-        root.getChildren().addAll(backButton, levelLabel, elapsedTimeLabel);
+        root.getChildren().addAll(backButton, laserShootButton, levelLabel, elapsedTimeLabel);
         return root;
     }
 
+    private void moveNextLaserFragment() {
+        if (!currentLaserFragment.getChildren().isEmpty()) {
+            currentLaserFragment = currentLaserFragment.getChildren().getFirst();
+        } else {
+            System.out.println("End of laser beam"); //TODO: Figure something out for this
+        }
+    }
 
     public HBox bottomPane() {
         HBox root = new HBox();
@@ -228,7 +254,21 @@ public class ScenePlayGame {
         return root;
     }
 
+    private void drawLaserFragments(LaserFragment fragment) {
+        for (LaserFragment child : fragment.getChildren()) {
+            drawSingleLaserFragment(child.getPosition().x, child.getPosition().y);
+            drawLaserFragments(child);
+        }
+    }
 
+    private void drawSingleLaserFragment(int row, int col) {
+        Image laserImage = new Image("/arrow.png");
+        ImageView laserImageView = new ImageView(laserImage);
+        laserImageView.setFitWidth(100);
+        laserImageView.setFitHeight(100);
+
+        laserGameBoard.add(laserImageView, row, col);
+    }
 
     public Scene getScenePlayGame() {
         return scenePlayGame;
