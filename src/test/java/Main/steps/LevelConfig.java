@@ -15,7 +15,7 @@ public class LevelConfig {
 
     @Given("level{int} from the game")
     public void levelFromTheGame(int level) {
-        l1 = PredefinedLevels.values()[level-1];
+        l1 = PredefinedLevels.getPredefinedLevels().get(level-1);
     }
     @When("the player tries to choose the level")
     public void thePlayerTriesToChooseTheLevel() {
@@ -38,6 +38,6 @@ public class LevelConfig {
 
     @And("the game engines level has the same amount of target pieces as the level")
     public void theGameEnginesLevelHasTheSameAmountOfTargetPiecesAsTheLevel() {
-        Assert.assertEquals(g1.getLevel().getTargetPiecesToHit(),l1.getTargetPiecesToHit());
+        Assert.assertEquals(g1.getLevel().getTargetsToHit(),l1.getTargetsToHit());
     }
 }
