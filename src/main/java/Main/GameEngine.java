@@ -224,8 +224,8 @@ public class GameEngine {
         }
         return -1;
     }
-    public void saveData(String fileName) {
-        JsonFileWriter writer = new JsonFileWriter("File1");
+    public SaveStatusCodes saveData(String fileName) {
+        JsonFileWriter writer = new JsonFileWriter(fileName);
         writer.setGameData(this.level,this.configuration,this.inventory,this.gameMode,this.campaign);
 
         try {
@@ -234,5 +234,22 @@ public class GameEngine {
             e.printStackTrace();
         }
 
+        return SaveStatusCodes.GameDataLoaded;
+    }
+
+    public void loadData(String fileName) {
+        JsonFileReader reader = new JsonFileReader(fileName);
+
+        try {
+            reader.read();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        this.level = reader.getGameData().getLevel();
+        this.configuration = reader.getGameData().getConfiguration();
+        this.inventory = reader.getGameData().getInventory();
+        this.campaign = reader.getGameData().getCampaign();
+        this.gameMode = reader.getGameData().getGameMode();
     }
 }

@@ -13,7 +13,6 @@ public class Level {
     private final Difficulty difficulty;
     private int targetsToHit;
 
-
     public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int targetsToHit, Difficulty difficulty) {
         this.initialBoard = initialBoard;
         this.solutionBoard = solutionBoard;
