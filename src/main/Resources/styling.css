@@ -20,19 +20,18 @@
 
 .button {
     -fx-padding: 8 15 15 15;
-    -fx-background-insets: 0,0 0 5 0, 0 0 6 0, 0 0 7 0;
-    -fx-background-radius: 8;
+    -fx-background-radius: 20;
     -fx-background-color:
-            linear-gradient(from 0% 93% to 0% 100%, #9b9d9e 0%, #7a7c7d 100%),
-            #7a7c7d,
-            #9b9d9e,
-            radial-gradient(center 50% 50%, radius 100%, #7a7c7d, #9b9d9e);
-    -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.75) , 4,0,0,1 );
+            linear-gradient(to bottom, #a2a7ad, #7d838b),
+            #a2a7ad;
+    -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.4) , 4,0,0,2 );
     -fx-font-weight: bold;
-    -fx-font-size: 2.0em;
-    -fx-font-family: CustomFont;
+    -fx-font-size: 1.5em;
+    -fx-font-family: "Arial";
+    -fx-text-fill: white;
     -fx-alignment: center;
 }
+
 .button:hover {
     -fx-background-color:
             linear-gradient(from 0% 93% to 0% 100%, #9b9d9e 0%, #7a7c7d 100%),
@@ -52,17 +51,15 @@
 
 .Menu-button {
     -fx-padding: 8 15 15 15;
-    -fx-background-insets: 0,0 0 5 0, 0 0 6 0, 0 0 7 0;
-    -fx-background-radius: 8;
+    -fx-background-radius: 20;
     -fx-background-color:
-            linear-gradient(from 0% 93% to 0% 100%, #9b9d9e 0%, #7a7c7d 100%),
-            #7a7c7d,
-            #9b9d9e,
-            radial-gradient(center 50% 50%, radius 100%, #7a7c7d, #9b9d9e);
-    -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.75) , 4,0,0,1 );
+            linear-gradient(to bottom, #a2a7ad, #7d838b),
+            #a2a7ad;
+    -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.4) , 4,0,0,2 );
     -fx-font-weight: bold;
-    -fx-font-size: 1.8em;
-    -fx-font-family: CustomFont;
+    -fx-font-size: 1.5em;
+    -fx-font-family: "Arial";
+    -fx-text-fill: rgba(255, 255, 255, 0.88); /* Text color */
     -fx-alignment: center;
 }
 .Menu-button:hover {
