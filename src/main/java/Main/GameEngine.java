@@ -9,6 +9,7 @@ import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 
 import java.awt.*;
+import java.io.IOException;
 import java.util.List;
 
 public class GameEngine {
@@ -17,9 +18,8 @@ public class GameEngine {
     private Board configuration;
     private List<Piece> inventory;
     private GameModes gameMode;
-    private int targetsHit = 0;
     private Campaign campaign;
-
+    private int targetsHit = 0;
     public GameModeStatusCode checkLevel() {
         if (this.gameMode == GameModes.CampaignMode) {
             return checkLevelCampaignMode();
@@ -224,5 +224,15 @@ public class GameEngine {
         }
         return -1;
     }
+    public void saveData(String fileName) {
+        JsonFileWriter writer = new JsonFileWriter("File1");
+        writer.setGameData(this.level,this.configuration,this.inventory,this.gameMode,this.campaign);
 
+        try {
+            writer.write();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
 }
