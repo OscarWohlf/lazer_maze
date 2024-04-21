@@ -1,8 +1,6 @@
 package Main.Pieces;
 
-import Main.LaserShot;
 import Main.Orientation;
-import com.fasterxml.jackson.annotation.*;
 
 import static Main.Orientation.Rotate90DegreesAntiClockWise;
 import static Main.Orientation.Rotate90DegreesClockWise;
@@ -12,10 +10,17 @@ public class TargetAndMirror extends ReflectivePiece {
     @JsonProperty("isATarget")
     @JsonInclude
     private boolean isATarget;
+
+    public void resetIsTargetHitByLaser() {
+        isTargetHitByLaser = false;
+    }
+
     @JsonIgnore
     public boolean isTargetHitByLaser() {
         return isTargetHitByLaser;
     }
+
+    public boolean isTarget() {
     @JsonIgnore
     public boolean isATarget() {
         return isATarget;
@@ -42,33 +47,28 @@ public class TargetAndMirror extends ReflectivePiece {
     }
 
     @Override
-    public LaserShot[] hitByLaser(Orientation pieceOrientation, LaserShot laser) {
-        isHitByLaser = true;
-        isTargetHitByLaser = pieceOrientation == laser.getOrientation();
+    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
+        isTargetHitByLaser = pieceOrientation == laserOrientation;
         
-        boolean laserHitCrashSite = pieceOrientation.degrees == laser.getOrientation().degrees + 90;
+        boolean laserHitCrashSite = pieceOrientation.degrees == laserOrientation.degrees + 90;
 
-        if (laserHitCrashSite) {
-            laser.setHasCrashed(true);
-        } else {
-            laser = Reflect(pieceOrientation, laser);
-        }
+        if (laserHitCrashSite) return null;
 
-        return new LaserShot[]{laser};
+        if (isTargetHitByLaser) return new Orientation[0];
+
+        return new Orientation[]{Reflect(pieceOrientation, laserOrientation)};
     }
 
     @Override
-    public LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser) {
-        boolean rotateAntiClockWise = orientationOfTheHitPiece.isOppositeTo(laser.getOrientation());
-        
-        if (rotateAntiClockWise)
-            laser.setOrientation(Rotate90DegreesAntiClockWise(laser.getOrientation()));
-        else {
-            laser.setOrientation(Rotate90DegreesClockWise(laser.getOrientation()));
-        }
-        
-        return laser;
-    }
+    public Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation) {
+        boolean rotateAntiClockWise = pieceOrientation.isOppositeTo(laserOrientation);
 
+        Orientation orientation;
+
+        if (rotateAntiClockWise) orientation = Rotate90DegreesAntiClockWise(laserOrientation);
+        else orientation = Rotate90DegreesClockWise(laserOrientation);
+
+        return orientation;
+    }
 }
 

@@ -1,6 +1,5 @@
 package Main.Pieces;
 
-import Main.LaserShot;
 import Main.Orientation;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
@@ -20,5 +19,5 @@ public abstract class ReflectivePiece extends Piece {
         super();
     }
 
-    protected abstract LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser);
+    protected abstract Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation);
 }

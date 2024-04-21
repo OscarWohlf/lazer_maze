@@ -1,6 +1,5 @@
 package Main.Pieces;
 
-import Main.LaserShot;
 import Main.Orientation;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
@@ -16,8 +15,7 @@ public class LaserPiece extends NotATokenPiece {
     }
 
     @Override
-    public LaserShot[] hitByLaser(Orientation pieceOrientation, LaserShot laser) {
-        laser.setHasCrashed(true);
-        return new LaserShot[] {laser};
+    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
+        return new Orientation[0];
     }
 }

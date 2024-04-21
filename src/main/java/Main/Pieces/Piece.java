@@ -1,6 +1,5 @@
 package Main.Pieces;
 
-import Main.LaserShot;
 import Main.Orientation;
 import com.fasterxml.jackson.annotation.*;
 
@@ -13,14 +12,14 @@ import java.util.List;
         @JsonSubTypes.Type(value = LaserPiece.class, name = "LaserPiece") }
 )
 public abstract class Piece {
+
     @JsonProperty("isMovable")
     @JsonInclude
     protected boolean isMovable;
+
     @JsonProperty("isRotatable")
     @JsonInclude
     protected boolean isRotatable;
-    @JsonIgnore
-    protected boolean isHitByLaser;
 
     public Piece() {
         this(true, true);
@@ -31,14 +30,9 @@ public abstract class Piece {
                  @JsonProperty("isRotatable") boolean isRotatable) {
         this.isMovable = isMovable;
         this.isRotatable = isRotatable;
-        this.isHitByLaser = false;
     }
 
-    public abstract LaserShot[] hitByLaser(Orientation pieceOrientation, LaserShot laser);
-
-    public boolean isHitByLaser() {
-        return isHitByLaser;
-    }
+    public abstract Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation);
 
     public boolean isMovable() {
         return isMovable;
