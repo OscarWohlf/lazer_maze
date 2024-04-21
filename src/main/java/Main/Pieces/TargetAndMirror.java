@@ -2,18 +2,21 @@ package Main.Pieces;
 
 import Main.LaserShot;
 import Main.Orientation;
+import com.fasterxml.jackson.annotation.*;
 
 import static Main.Orientation.Rotate90DegreesAntiClockWise;
 import static Main.Orientation.Rotate90DegreesClockWise;
-
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class TargetAndMirror extends ReflectivePiece {
 
+    @JsonProperty("isATarget")
+    @JsonInclude
     private boolean isATarget;
-
+    @JsonIgnore
     public boolean isTargetHitByLaser() {
         return isTargetHitByLaser;
     }
-
+    @JsonIgnore
     public boolean isATarget() {
         return isATarget;
     }
@@ -24,11 +27,15 @@ public class TargetAndMirror extends ReflectivePiece {
         super();
     }
 
-    public TargetAndMirror(boolean isMovable, boolean isRotatable) {
+    public TargetAndMirror(@JsonProperty("isMovable") boolean isMovable,
+                           @JsonProperty("isRotatable") boolean isRotatable) {
         this(isMovable, isRotatable, false);
     }
 
-    public TargetAndMirror(boolean isMovable, boolean isRotatable, boolean isATarget) {
+    @JsonCreator
+    public TargetAndMirror(@JsonProperty("isMovable") boolean isMovable,
+                           @JsonProperty("isRotatable") boolean isRotatable,
+                           @JsonProperty("isATarget") boolean isATarget) {
         super(isMovable, isRotatable);
         this.isATarget = isATarget;
         isTargetHitByLaser = false;

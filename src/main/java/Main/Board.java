@@ -2,6 +2,8 @@ package Main;
 
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import javax.net.ssl.ExtendedSSLSession;
 import java.awt.*;
@@ -10,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Board {
-
+    @JsonProperty("board")
     private final PieceOnBoard[][] board;
     public final static Orientation DEFAULT_ORIENTATION = Orientation.DOWN;
 
@@ -125,14 +127,16 @@ public class Board {
 
     private static class PieceOnBoard {
 
+        @JsonProperty("piece")
         private Piece piece;
+
+        @JsonProperty("orientation")
         private Orientation orientation;
 
-        public PieceOnBoard(Piece piece, Orientation orientation) {
+        public PieceOnBoard(@JsonProperty("piece") Piece piece, @JsonProperty("orientation") Orientation orientation) {
             this.piece = piece;
             this.orientation = orientation;
         }
-
     }
 }
 

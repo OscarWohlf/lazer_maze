@@ -3,6 +3,7 @@ package Main.steps;
 import Main.GameEngine;
 import Main.GameModes;
 import Main.JsonFileReader;
+import Main.JsonFileWriter;
 import Main.Level.PredefinedLevels;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -26,13 +27,17 @@ public class SaveGame {
     }
 
     @Then("the games data has been saved to a file with file name {string}")
-    public void theGamesDataHasBeenSavedToAFileWithFileName(String fileName) {
+    public void theGamesDataHasBeenSavedToAFileWithFileName(String fileName) throws IOException {
         JsonFileReader reader = new JsonFileReader(fileName);
+        JsonFileWriter writer = new JsonFileWriter("test");
+
         try {
             reader.read();
         } catch (IOException e) {
             e.printStackTrace();
         }
+        writer.setGameData(reader.getGameData());
+        writer.write();
         Assert.assertEquals(gameEngine.getLevel(),reader.getGameData().getLevel());
 
     }

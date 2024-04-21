@@ -2,7 +2,9 @@ package Main.Pieces;
 
 import Main.LaserShot;
 import Main.Orientation;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class LaserPiece extends NotATokenPiece {
 
     public LaserPiece(boolean isMovable, boolean isRotatable) {
