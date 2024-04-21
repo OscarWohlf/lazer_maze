@@ -1,5 +1,6 @@
 package Main.steps;
 
+import Main.Campaign.PredefinedCampaigns;
 import Main.GameEngine;
 import Main.GameModes;
 import Main.JsonFileReader;
@@ -19,6 +20,7 @@ public class SaveGame {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameModes.CampaignMode);
         gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(0));
+        gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(0));
     }
 
     @When("the player tries to save the game with file name {string}")

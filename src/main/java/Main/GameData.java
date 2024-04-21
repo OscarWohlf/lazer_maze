@@ -9,7 +9,7 @@ import java.util.List;
 
 public class GameData {
     @JsonProperty("level")
-    private Level level;
+    private int level;
 
     @JsonProperty("configuration")
     private Board configuration;
@@ -24,7 +24,7 @@ public class GameData {
     private Campaign campaign;
 
     @JsonCreator
-    public GameData(@JsonProperty("level") Level level,
+    public GameData(@JsonProperty("level") int level,
                     @JsonProperty("configuration") Board configuration,
                     @JsonProperty("inventory") List<Piece> inventory,
                     @JsonProperty("gameMode") GameModes gameMode,
@@ -36,11 +36,11 @@ public class GameData {
         this.campaign = campaign;
     }
 
-    public Level getLevel() {
+    public int getLevel() {
         return level;
     }
 
-    public void setLevel(Level level) {
+    public void setLevel(int level) {
         this.level = level;
     }
 

@@ -15,7 +15,7 @@ public class JsonFileWriter {
         this.fileName = fileName;
     }
 
-    public void setGameData(Level level, Board configuration, List<Piece> inventory, GameModes gameMode,  Campaign campaign) {
+    public void setGameData(int level, Board configuration, List<Piece> inventory, GameModes gameMode,  Campaign campaign) {
         this.gameData = new GameData(level,configuration,inventory,gameMode,campaign);
     }
     public void setGameData(GameData gameData) {

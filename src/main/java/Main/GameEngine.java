@@ -226,7 +226,7 @@ public class GameEngine {
     }
     public SaveStatusCodes saveData(String fileName) {
         JsonFileWriter writer = new JsonFileWriter(fileName);
-        writer.setGameData(this.level,this.configuration,this.inventory,this.gameMode,this.campaign);
+        writer.setGameData(this.campaign.getCurrentLevel(),this.configuration,this.inventory,this.gameMode,this.campaign);
 
         try {
             writer.write();
@@ -246,10 +246,10 @@ public class GameEngine {
             e.printStackTrace();
         }
 
-        this.level = reader.getGameData().getLevel();
         this.configuration = reader.getGameData().getConfiguration();
         this.inventory = reader.getGameData().getInventory();
         this.campaign = reader.getGameData().getCampaign();
         this.gameMode = reader.getGameData().getGameMode();
+        this.level = reader.getGameData().getCampaign().getLevel(reader.getGameData().getLevel());
     }
 }
