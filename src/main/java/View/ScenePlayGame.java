@@ -6,7 +6,6 @@ import Main.Level.Level;
 import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.classToPNGPiecesFactory;
-import Main.RotationStatusCode;
 import View.Controllers.SceneLevelChooseController;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
@@ -15,7 +14,6 @@ import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.image.WritableImage;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
@@ -25,7 +23,6 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.transform.Rotate;
 import javafx.animation.AnimationTimer;
 
 public class ScenePlayGame {
@@ -146,7 +143,7 @@ public class ScenePlayGame {
         rotateButton.setPrefSize(70, 70);
         rotateButton.setOnAction(event -> {
             Piece piece = board.getPiece(row, col);
-            if ( piece != null && piece.isRotatable() ) {
+            if ( piece != null && piece.getIsRotatable() ) {
                 board.rotatePiece(piece, Orientation.Rotate90DegreesClockWise(board.getOrientationOf(piece)));
                 imageView.setRotate((imageView.getRotate() + 90) % 360);
             }

@@ -3,13 +3,12 @@ package Main.Pieces;
 import Main.Orientation;
 import com.fasterxml.jackson.annotation.*;
 
-import java.util.List;
-
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY)
 @JsonSubTypes({
-        @JsonSubTypes.Type(value = LaserPiece.class, name = "LaserPiece"),
+        @JsonSubTypes.Type(value = NotATokenPiece.class, name = "NotATokenPiece"),
         @JsonSubTypes.Type(value = ReflectivePiece.class, name = "ReflectivePiece"),
-        @JsonSubTypes.Type(value = LaserPiece.class, name = "LaserPiece") }
+        @JsonSubTypes.Type(value = LaserPiece.class, name = "LaserPiece"),
+        @JsonSubTypes.Type(value = Checkpoint.class, name = "Checkpoint")}
 )
 public abstract class Piece {
 
@@ -34,11 +33,11 @@ public abstract class Piece {
 
     public abstract Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation);
 
-    public boolean isMovable() {
+    public boolean getIsMovable() {
         return isMovable;
     }
 
-    public boolean isRotatable() {
+    public boolean getIsRotatable() {
         return isRotatable;
     }
 

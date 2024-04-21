@@ -1,6 +1,7 @@
 package Main.Pieces;
 
 import Main.Orientation;
+import com.fasterxml.jackson.annotation.*;
 
 import static Main.Orientation.Rotate90DegreesAntiClockWise;
 import static Main.Orientation.Rotate90DegreesClockWise;
@@ -19,10 +20,8 @@ public class TargetAndMirror extends ReflectivePiece {
     public boolean isTargetHitByLaser() {
         return isTargetHitByLaser;
     }
-
-    public boolean isTarget() {
     @JsonIgnore
-    public boolean isATarget() {
+    public boolean isTarget() {
         return isATarget;
     }
 

@@ -1,13 +1,16 @@
 package Main.Pieces;
 
 import Main.Orientation;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import static Main.Orientation.Rotate90DegreesAntiClockWise;
 import static Main.Orientation.Rotate90DegreesClockWise;
-
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class BeamSplitter extends ReflectivePiece {
-
-    public BeamSplitter(boolean isMovable, boolean isRotatable) {
+    @JsonCreator
+    public BeamSplitter(@JsonProperty("isMovable") boolean isMovable,@JsonProperty("isRotatable") boolean isRotatable) {
         super(isMovable, isRotatable);
     }
 

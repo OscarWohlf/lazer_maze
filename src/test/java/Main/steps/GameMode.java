@@ -42,7 +42,7 @@ public class GameMode {
     public void aGameInOnLevel(String mode, int level, int campaign) {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameModes.valueOf(mode));
-        gameEngine.setCampaign(campaign);
+        gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
         gameEngine.getCampaign().setCurrentLevel(level);
         gameEngine.setLevel(gameEngine.getCampaign().getLevel(level));
     }
@@ -77,7 +77,7 @@ public class GameMode {
     public void aGameInOnTheFinalLevel(String mode, int campaign) {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameModes.valueOf(mode));
-        gameEngine.setCampaign(campaign);
+        gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
         gameEngine.setLevel(gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getNumberOfLevels()-1));
     }
 

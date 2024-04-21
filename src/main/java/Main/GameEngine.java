@@ -10,6 +10,7 @@ import Main.Pieces.Piece;
 import java.awt.*;
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
 
 public class GameEngine {
 
@@ -93,10 +94,15 @@ public class GameEngine {
         this.level = this.campaign.nextLevel();
     }
 
-    public void setCampaign(int campaign) {
-        this.campaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign - 1);
+    public void setCampaign(Campaign campaign) {
+        this.campaign = campaign;
     }
-
+    public void setInventory(List<Piece> inventory) {
+        this.inventory = inventory;
+    }
+    public List<Piece> getInventory() {
+        return this.inventory;
+    }
     public Campaign getCampaign() {
         return this.campaign;
     }
@@ -115,7 +121,7 @@ public class GameEngine {
     }
     public SaveStatusCodes saveData(String fileName) {
         JsonFileWriter writer = new JsonFileWriter(fileName);
-        writer.setGameData(this.campaign.getCurrentLevel(),this.configuration,this.inventory,this.gameMode,this.campaign);
+        writer.setGameData(this.level,this.configuration,this.inventory,this.gameMode,this.campaign);
 
         try {
             writer.write();
@@ -139,6 +145,6 @@ public class GameEngine {
         this.inventory = reader.getGameData().getInventory();
         this.campaign = reader.getGameData().getCampaign();
         this.gameMode = reader.getGameData().getGameMode();
-        this.level = reader.getGameData().getCampaign().getLevel(reader.getGameData().getLevel());
+        this.level = reader.getGameData().getLevel();
     }
 }

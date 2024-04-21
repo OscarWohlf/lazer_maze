@@ -1,6 +1,7 @@
 package Main;
 
 import Main.Campaign.Campaign;
+import Main.Campaign.PredefinedCampaigns;
 import Main.Level.Level;
 import Main.Pieces.Piece;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -9,7 +10,7 @@ import java.util.List;
 
 public class GameData {
     @JsonProperty("level")
-    private int level;
+    private Level level;
 
     @JsonProperty("configuration")
     private Board configuration;
@@ -24,7 +25,7 @@ public class GameData {
     private Campaign campaign;
 
     @JsonCreator
-    public GameData(@JsonProperty("level") int level,
+    public GameData(@JsonProperty("level") Level level,
                     @JsonProperty("configuration") Board configuration,
                     @JsonProperty("inventory") List<Piece> inventory,
                     @JsonProperty("gameMode") GameModes gameMode,
@@ -36,11 +37,11 @@ public class GameData {
         this.campaign = campaign;
     }
 
-    public int getLevel() {
+    public Level getLevel() {
         return level;
     }
 
-    public void setLevel(int level) {
+    public void setLevel(Level level) {
         this.level = level;
     }
 
@@ -70,9 +71,5 @@ public class GameData {
 
     public Campaign getCampaign() {
         return campaign;
-    }
-
-    public void setCampaign(Campaign campaign) {
-        this.campaign = campaign;
     }
 }

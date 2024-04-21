@@ -5,6 +5,7 @@ import Main.Level.PredefinedLevels;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class PredefinedCampaigns {
     private static final List<Campaign> predefinedCampaigns = new ArrayList<>();
@@ -26,6 +27,13 @@ public class PredefinedCampaigns {
     public static List<Campaign> getPredefinedCampaigns () {
         return predefinedCampaigns;
     }
-
+    public static Campaign getCampaignByName (String campaignName) {
+        for (Campaign campaign : predefinedCampaigns) {
+            if (Objects.equals(campaign.getCampaignName(), campaignName)) {
+                return campaign;
+            }
+        }
+        return null;
+    }
 }
 

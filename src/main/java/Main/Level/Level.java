@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
+import java.util.Objects;
 
 public class Level {
     @JsonProperty("initialBoard")
@@ -74,5 +75,13 @@ public class Level {
 
     public Difficulty getDifficulty() {
         return difficulty;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Level other = (Level) obj;
+        return (this.targetsToHit == other.getTargetsToHit()) && (this.difficulty == other.getDifficulty());
     }
 }

@@ -1,13 +1,10 @@
 package Main;
 
-import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
-import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import javax.net.ssl.ExtendedSSLSession;
 import java.awt.*;
-import java.sql.Array;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,7 +28,7 @@ public class Board {
     public boolean isOccupied(Point point) {
         return isOccupied(point.x, point.y);
     }
-
+    @JsonIgnore
     public List<Piece> getPiecesOnBoard() {
         List<Piece> pieces = new ArrayList<>();
         for (int y = 0; y < board.length; y++) {
@@ -45,7 +42,7 @@ public class Board {
 
     public Board() {
         int size = 5;
-        board = new PieceOnBoard[size][size];
+        board  = new PieceOnBoard[size][size];
     }
 
     public MoveStatusCode placePiece(Piece piece, Orientation orientation, int x, int y) {
@@ -59,7 +56,7 @@ public class Board {
         boolean isPieceOnBoard = (point != null);
 
         if (isPieceOnBoard) {
-            if (!piece.isMovable()) return MoveStatusCode.TriedToMoveFixedPiece;
+            if (!piece.getIsMovable()) return MoveStatusCode.TriedToMoveFixedPiece;
             removePieceAt(point);
         }
 
@@ -68,7 +65,7 @@ public class Board {
     }
 
     public MoveStatusCode rotatePiece(Piece piece, Orientation orientation) {
-        if (!piece.isRotatable()) return MoveStatusCode.NonRotatablePiece;
+        if (!piece.getIsRotatable()) return MoveStatusCode.NonRotatablePiece;
 
         Point point = positionOfPiece(piece);
         if (point == null) return MoveStatusCode.PieceNotOnBoard;
@@ -119,11 +116,11 @@ public class Board {
     public Piece getPiece(Point point) {
         return getPiece(point.x, point.y);
     }
-
+    @JsonIgnore
     private PieceOnBoard getPieceOnBoard(int x, int y) {
         return board[y][x];
     }
-
+    @JsonIgnore
     private PieceOnBoard getPieceOnBoard(Point point) {
         return getPieceOnBoard(point.x, point.y);
     }
