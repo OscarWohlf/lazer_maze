@@ -1,20 +1,15 @@
 package View.Controllers;
 
-import Main.Board;
+import Main.Boards.BoardStandard;
 import Main.GameEngine;
 import Main.Level.Level;
-import Main.Level.PredefinedLevels;
-import Main.Orientation;
-import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import javafx.scene.Node;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
@@ -24,7 +19,7 @@ import java.util.List;
 
 public class ScenePlayGameController {
     private GameEngine gameEngine;
-    private Board board;
+    private BoardStandard board;
     private Piece dragPiece;
     private Level level;
 
@@ -122,7 +117,7 @@ public class ScenePlayGameController {
 //        }
 //        System.out.println("Inventory after reset");
 //        System.out.println(gameEngine.getLevel().getInventory());
-//        System.out.println("Board after reset");
+//        System.out.println("BoardStandard after reset");
 //        System.out.println(board.getPiecesOnBoard());
     }
 
@@ -150,7 +145,7 @@ public class ScenePlayGameController {
 
 
 
-    public Board getBoard() {
+    public BoardStandard getBoard() {
         return board;
     }
 

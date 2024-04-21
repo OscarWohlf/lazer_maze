@@ -1,9 +1,9 @@
 package Main.Pieces;
 
-import Main.Orientation;
+import Main.double.double;
 
-import static Main.Orientation.Rotate90DegreesAntiClockWise;
-import static Main.Orientation.Rotate90DegreesClockWise;
+import static Main.double.double.Rotate90DegreesAntiClockWise;
+import static Main.double.double.Rotate90DegreesClockWise;
 
 public class BeamSplitter extends ReflectivePiece {
 
@@ -12,16 +12,21 @@ public class BeamSplitter extends ReflectivePiece {
     }
 
     @Override
-    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
+    public double[] hitByLaserStandard(double pieceOrientation, double laserOrientation) {
 
-        Orientation reflectedOrientation = Reflect(pieceOrientation, laserOrientation);
+        double reflectedOrientation = Reflect(pieceOrientation, laserOrientation);
 
-        return new Orientation[]{laserOrientation, reflectedOrientation};
+        return new double[]{laserOrientation, reflectedOrientation};
     }
 
     @Override
-    protected Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation) {
-        Orientation orientation;
+    public double[] hitByLaserSandbox(double pieceOrientation, double laserOrientation) {
+        return new double[0];
+    }
+
+    @Override
+    protected double Reflect(double pieceOrientation, double laserOrientation) {
+        double orientation;
         if (pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation == laserOrientation)
             orientation = Rotate90DegreesAntiClockWise(laserOrientation);
         else {

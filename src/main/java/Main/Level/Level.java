@@ -1,20 +1,20 @@
 package Main.Level;
 
-import Main.Board;
+import Main.Boards.BoardStandard;
 import Main.Difficulty;
 import Main.Pieces.Piece;
 import java.util.List;
 
 public class Level {
 
-    private Board initialBoard;
-    private Board solutionBoard;
+    private BoardStandard initialBoard;
+    private BoardStandard solutionBoard;
     private List<Piece> inventory;
     private final Difficulty difficulty;
     private int targetsToHit;
 
 
-    public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int targetsToHit, Difficulty difficulty) {
+    public Level(BoardStandard initialBoard, BoardStandard solutionBoard, List<Piece> inventory, int targetsToHit, Difficulty difficulty) {
         this.initialBoard = initialBoard;
         this.solutionBoard = solutionBoard;
         this.inventory = inventory;
@@ -22,17 +22,17 @@ public class Level {
         this.targetsToHit = targetsToHit;
     }
 
-    public Board getInitialBoard() {
+    public BoardStandard getInitialBoard() {
         return initialBoard;
     }
-    public void setInitialBoard(Board initBoard) {
+    public void setInitialBoard(BoardStandard initBoard) {
         this.initialBoard = initBoard;
     }
 
-    public Board getSolutionBoard() {
+    public BoardStandard getSolutionBoard() {
         return solutionBoard;
     }
-    public void setSolutionBoard(Board solutionBoard) {
+    public void setSolutionBoard(BoardStandard solutionBoard) {
         this.solutionBoard = solutionBoard;
     }
 

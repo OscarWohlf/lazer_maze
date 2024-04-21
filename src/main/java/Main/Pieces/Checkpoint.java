@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import Main.Orientation;
+import Main.double.double;
 
 public class Checkpoint extends Piece {
 
@@ -9,11 +9,16 @@ public class Checkpoint extends Piece {
     }
 
     @Override
-    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
+    public double[] hitByLaserStandard(double pieceOrientation, double laserOrientation) {
         boolean isAligned = pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation == laserOrientation;
 
         if (!isAligned) return null;
 
-        return new Orientation[]{laserOrientation};
+        return new double[]{laserOrientation};
+    }
+
+    @Override
+    public double[] hitByLaserSandbox(double pieceOrientation, double laserOrientation) {
+        return new double[0];
     }
 }

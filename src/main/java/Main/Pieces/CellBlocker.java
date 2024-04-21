@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import Main.Orientation;
+import Main.double.double;
 
 public class CellBlocker extends NotATokenPiece {
 
@@ -9,7 +9,12 @@ public class CellBlocker extends NotATokenPiece {
     }
 
     @Override
-    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
-        return new Orientation[]{laserOrientation};
+    public double[] hitByLaserStandard(double pieceOrientation, double laserOrientation) {
+        return new double[]{laserOrientation};
+    }
+
+    @Override
+    public double[] hitByLaserSandbox(double pieceOrientation, double laserOrientation) {
+        return new double[0];
     }
 }

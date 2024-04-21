@@ -1,6 +1,6 @@
 package Main.Level;
 
-import Main.Board;
+import Main.Boards.BoardStandard;
 import Main.BoardBuilder;
 import Main.Difficulty;
 import Main.Pieces.Piece;
@@ -32,6 +32,6 @@ public class LevelBuilder {
 
     public Level build() {
         //TODO: Create functionality for creating solution board
-        return new Level(initialBoard.build(), new Board(), inventory, piecesToHit, difficulty);
+        return new Level(initialBoard.build(), new BoardStandard(), inventory, piecesToHit, difficulty);
     }
 }

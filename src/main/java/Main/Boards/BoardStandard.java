@@ -1,18 +1,17 @@
-package Main;
+package Main.Boards;
 
-import Main.Pieces.LaserPiece;
+import Main.MoveStatusCode;
+import Main.double.double;
 import Main.Pieces.Piece;
 
-import javax.net.ssl.ExtendedSSLSession;
 import java.awt.*;
-import java.sql.Array;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Board {
+public class BoardStandard extends Board {
 
     private final PieceOnBoard[][] board;
-    public final static Orientation DEFAULT_ORIENTATION = Orientation.DOWN;
+    public final static double DEFAULT_ORIENTATION = double.DOWN;
 
     public boolean isOutOfBounds(int x, int y) {
         return x < 0 || x >= board[0].length || y < 0 || y >= board.length;
@@ -41,12 +40,12 @@ public class Board {
         return pieces;
     }
 
-    public Board() {
+    public BoardStandard() {
         int size = 5;
         board = new PieceOnBoard[size][size];
     }
 
-    public MoveStatusCode placePiece(Piece piece, Orientation orientation, int x, int y) {
+    public MoveStatusCode placePiece(Piece piece, double orientation, int x, int y) {
         boolean isOutOfBounds = isOutOfBounds(x, y);
         if (isOutOfBounds) return MoveStatusCode.OutOfBounds;
 
@@ -65,7 +64,7 @@ public class Board {
         return MoveStatusCode.OK;
     }
 
-    public MoveStatusCode rotatePiece(Piece piece, Orientation orientation) {
+    public MoveStatusCode rotatePiece(Piece piece, double orientation) {
         if (!piece.isRotatable()) return MoveStatusCode.NonRotatablePiece;
 
         Point point = positionOfPiece(piece);
@@ -130,7 +129,7 @@ public class Board {
         return getPieceOnBoard(point.x, point.y);
     }
 
-    public Orientation getOrientationOf(Piece piece) {
+    public double getOrientationOf(Piece piece) {
         Point point = positionOfPiece(piece);
         return getPieceOnBoard(point).orientation;
     }
@@ -138,9 +137,9 @@ public class Board {
     private static class PieceOnBoard {
 
         private Piece piece;
-        private Orientation orientation;
+        private double orientation;
 
-        public PieceOnBoard(Piece piece, Orientation orientation) {
+        public PieceOnBoard(Piece piece, double orientation) {
             this.piece = piece;
             this.orientation = orientation;
         }

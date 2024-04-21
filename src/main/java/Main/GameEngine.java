@@ -1,21 +1,19 @@
 package Main;
 
+import Main.Boards.BoardStandard;
 import Main.Campaign.Campaign;
-import Main.Campaign.PredefinedCampaigns;
 import Main.Verifier.*;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
-import Main.Pieces.TargetAndMirror;
 import View.GameState;
 
-import java.awt.*;
 import java.util.List;
 
 public class GameEngine {
 
     private Level level;
-    private Board configuration;
+    private BoardStandard configuration;
     private List<Piece> inventory;
     private GameModes gameMode;
     private int targetsHit = 0;
@@ -67,7 +65,7 @@ public class GameEngine {
         return level;
     }
 
-    public void setConfiguration(Board configuration) {
+    public void setConfiguration(BoardStandard configuration) {
         this.configuration = configuration;
     }
 

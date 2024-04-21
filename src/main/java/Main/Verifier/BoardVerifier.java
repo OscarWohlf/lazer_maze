@@ -1,7 +1,7 @@
 package Main.Verifier;
 
-import Main.Board;
-import Main.Orientation;
+import Main.Boards.BoardStandard;
+import Main.double.double;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.NotATokenPiece;
 import Main.Pieces.Piece;
@@ -13,7 +13,7 @@ import java.util.List;
 
 public class BoardVerifier {
 
-    public BoardVerifier(Board configuration, int targetsToHit) {
+    public BoardVerifier(BoardStandard configuration, int targetsToHit) {
         this.configuration = configuration;
         this.targetsToHit = targetsToHit;
         laserShots = new ArrayList<>();
@@ -22,7 +22,7 @@ public class BoardVerifier {
         stepCount = 0;
     }
 
-    private final Board configuration;
+    private final BoardStandard configuration;
 
     private final int targetsToHit;
 
@@ -90,7 +90,7 @@ public class BoardVerifier {
     private LaserShot shootLaser() {
         LaserPiece laserPiece = (LaserPiece) configuration.findFirstPiece(LaserPiece.class);
         if (laserPiece == null) return null;
-        Orientation orientation = configuration.getOrientationOf(laserPiece);
+        double orientation = configuration.getOrientationOf(laserPiece);
         Point coordinates = configuration.positionOfPiece(laserPiece);
         return new LaserShot(coordinates, orientation, 0);
     }
@@ -133,19 +133,19 @@ public class BoardVerifier {
     private VerificationStatusCode pieceHit(LaserShot laserShot, List<LaserShot> newLaserShots) {
         Piece piece = configuration.getPiece(laserShot.getCoordinates());
         piecesHitByLaser.add(piece);
-        Orientation[] orientations = piece.hitByLaser(configuration.getOrientationOf(piece), laserShot.getOrientation());
+        double[] orientations = piece.hitByLaserStandard(configuration.getOrientationOf(piece), laserShot.getOrientation());
         if (orientations == null) return VerificationStatusCode.LaserCrashedIntoPiece;
         else if (orientations.length == 0) laserShot.stop();
         else if (orientations.length == 1) laserShot.setOrientation(orientations[0]);
         else {
-            for (Orientation orientation : orientations) {
+            for (double orientation : orientations) {
                 createNewLaserShot(laserShot, newLaserShots, orientation);
             }
         }
         return VerificationStatusCode.Ok;
     }
 
-    private void createNewLaserShot(LaserShot laserShot, List<LaserShot> newLaserShots, Orientation orientation) {
+    private void createNewLaserShot(LaserShot laserShot, List<LaserShot> newLaserShots, double orientation) {
         if (laserShot.getOrientation() != orientation) {
             LaserShot newShot = new LaserShot(laserShot.getCoordinates(), orientation, createNewLaserFragmentId());
             newLaserShots.add(newShot);

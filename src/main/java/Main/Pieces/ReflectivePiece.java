@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import Main.Orientation;
+import Main.double.double;
 
 public abstract class ReflectivePiece extends Piece {
     public ReflectivePiece(boolean isMovable, boolean isRotatable) {
@@ -11,5 +11,7 @@ public abstract class ReflectivePiece extends Piece {
         super();
     }
 
-    protected abstract Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation);
+
+
+    protected abstract double Reflect(double pieceOrientation, double laserOrientation);
 }

@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import Main.Orientation;
+import Main.double.double;
 
 public class LaserPiece extends NotATokenPiece {
 
@@ -13,7 +13,12 @@ public class LaserPiece extends NotATokenPiece {
     }
 
     @Override
-    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
-        return new Orientation[0];
+    public double[] hitByLaserStandard(double pieceOrientation, double laserOrientation) {
+        return new double[0];
+    }
+
+    @Override
+    public double[] hitByLaserSandbox(double pieceOrientation, double laserOrientation) {
+        return new double[0];
     }
 }

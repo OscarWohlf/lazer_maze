@@ -1,9 +1,9 @@
 package Main.Pieces;
 
-import Main.Orientation;
+import Main.double.double;
 
-import static Main.Orientation.Rotate90DegreesAntiClockWise;
-import static Main.Orientation.Rotate90DegreesClockWise;
+import static Main.double.double.Rotate90DegreesAntiClockWise;
+import static Main.double.double.Rotate90DegreesClockWise;
 
 public class TargetAndMirror extends ReflectivePiece {
 
@@ -38,23 +38,28 @@ public class TargetAndMirror extends ReflectivePiece {
     }
 
     @Override
-    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
+    public double[] hitByLaserStandard(double pieceOrientation, double laserOrientation) {
         isTargetHitByLaser = pieceOrientation == laserOrientation;
         
         boolean laserHitCrashSite = pieceOrientation.degrees == laserOrientation.degrees + 90;
 
         if (laserHitCrashSite) return null;
         
-        if (isTargetHitByLaser) return new Orientation[0];
+        if (isTargetHitByLaser) return new double[0];
         
-        return new Orientation[]{Reflect(pieceOrientation, laserOrientation)};
+        return new double[]{Reflect(pieceOrientation, laserOrientation)};
     }
 
     @Override
-    public Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation) {
+    public double[] hitByLaserSandbox(double pieceOrientation, double laserOrientation) {
+        return new double[0];
+    }
+
+    @Override
+    public double Reflect(double pieceOrientation, double laserOrientation) {
         boolean rotateAntiClockWise = pieceOrientation.isOppositeTo(laserOrientation);
 
-        Orientation orientation;
+        double orientation;
 
         if (rotateAntiClockWise) orientation = Rotate90DegreesAntiClockWise(laserOrientation);
         else orientation = Rotate90DegreesClockWise(laserOrientation);

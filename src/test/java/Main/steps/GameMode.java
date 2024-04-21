@@ -1,9 +1,11 @@
 package Main.steps;
 
 import Main.*;
+import Main.Boards.BoardStandard;
 import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedLevels;
+import Main.Orientation.Orientation;
 import Main.Pieces.*;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -54,7 +56,7 @@ public class GameMode {
         builder.placeNonRotatablePiece(LaserPiece.class, Orientation.UP, 1, 1);
         builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 3, 3);
         builder.placeNonRotatablePiece(DoubleMirror.class,Orientation.LEFT,1,3);
-        Board board = builder.build();
+        BoardStandard board = builder.build();
         gameEngine.setConfiguration(board);
     }
 
@@ -92,7 +94,7 @@ public class GameMode {
         builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.UP ,0, 3);
         builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.UP, 4, 3);
 
-        Board board = builder.build();
+        BoardStandard board = builder.build();
         gameEngine.setConfiguration(board);
     }
 
@@ -102,7 +104,7 @@ public class GameMode {
 
         builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 4, 4);
 
-        Board board = builder.build();
+        BoardStandard board = builder.build();
         gameEngine.setConfiguration(board);
     }
 

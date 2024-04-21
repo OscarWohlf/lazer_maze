@@ -1,7 +1,7 @@
 package Main.steps;
 
-import Main.*;
-import Main.Pieces.BeamSplitter;
+import Main.Boards.BoardStandard;
+import Main.Orientation.Orientation;
 import Main.Verifier.*;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.TargetAndMirror;
@@ -15,13 +15,13 @@ import static Main.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCod
 
 public class ShootLaser {
 
-    private Board configuration;
+    private BoardStandard configuration;
     private VerificationResult result;
     private int targetsToHit;
 
     @Given("an empty board configuration")
     public void anEmptyBoardConfiguration() {
-        configuration = new Board();
+        configuration = new BoardStandard();
     }
 
     @And("a laserPiece with orientation = {string} and with position x = {int}, y = {int}")

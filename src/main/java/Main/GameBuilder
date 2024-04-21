@@ -60,11 +60,11 @@ function generatePiecePlacementStrings() {
         placementString += "OnInitialBoard(" + pieceType + ".class";
 
         if (!isRotatable && orientation !== null) {
-            placementString += ", Orientation." + orientation;
+            placementString += ", double." + orientation;
         }
 
         if (isRotatable && orientation !== null) {
-            placementString += ", Orientation." + orientation;
+            placementString += ", double." + orientation;
         }
 
         var row = Math.floor(i / boardSize);

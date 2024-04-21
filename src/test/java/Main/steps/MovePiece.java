@@ -1,9 +1,8 @@
 package Main.steps;
 
-import Main.Board;
+import Main.Boards.BoardStandard;
 import Main.Level.Level;
 import Main.MoveStatusCode;
-import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
 import io.cucumber.java.en.And;
@@ -20,7 +19,7 @@ import static Main.Difficulty.EASY;
 
 public class MovePiece {
     private Level level;
-    private Board board;
+    private BoardStandard board;
     private final Map<String, Piece> pieceMap = new HashMap<>();
     private MoveStatusCode response;
 
@@ -30,8 +29,8 @@ public class MovePiece {
 
     @Given("a level with an empty board")
     public void aLevelWithAnEmptyBoard() {
-        board = new Board();
-        level = new Level(board, new Board(), new ArrayList<>(), 1, EASY);
+        board = new BoardStandard();
+        level = new Level(board, new BoardStandard(), new ArrayList<>(), 1, EASY);
     }
 
     @And("a {string} in the inventory")

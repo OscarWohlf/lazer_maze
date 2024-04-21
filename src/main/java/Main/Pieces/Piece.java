@@ -1,6 +1,8 @@
 package Main.Pieces;
 
-import Main.Orientation;
+import Main.Mode;
+
+import java.awt.geom.Point2D;
 
 public abstract class Piece {
 
@@ -17,7 +19,22 @@ public abstract class Piece {
         this.isRotatable = isRotatable;
     }
 
-    public abstract Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation);
+    public double[] hitByLaser(Mode mode, double pieceOrientation, double laserOrientation) {
+
+        if (mode == Mode.SANDBOX) return hitByLaserSandbox(pieceOrientation, laserOrientation);
+
+
+        return hitByLaserStandard((pieceOrientation), (laserOrientation));
+
+
+    }
+
+    public abstract double[] hitByLaserStandard(double pieceOrientation, double laserOrientation);
+
+    public abstract double[] hitByLaserSandbox(double pieceOrientation, double  laserOrientation);
+
+    public abstract Hitbox createHitBox(Point2D.Double center, double orientation);
+
 
     public boolean isMovable() {
         return isMovable;
