@@ -1,25 +1,41 @@
 package View;
 
+import View.Views.ScenePlayGame;
+import View.Views.SceneStart;
 import javafx.application.Application;
-import javafx.event.Event;
-import javafx.event.EventHandler;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
+
+
 
 public class LaserGameUI extends Application {
     @Override
     public void start(Stage primaryStage) {
-        SceneStart start = new SceneStart(primaryStage);
-        primaryStage.setScene(start.getStartScene());
+
+
+        String style = this.getClass().getResource("/styling.css").toExternalForm();
+
+        SceneStart sceneSTART = new SceneStart(primaryStage);
+        Scene scene = sceneSTART.getStartScene();
+
+        // closes the window if ESC is pressed
+        primaryStage.addEventHandler(KeyEvent.KEY_RELEASED, (KeyEvent event) -> {
+            if (KeyCode.ESCAPE == event.getCode()) {
+                primaryStage.close();
+            }
+        });
+
+        // insert styling later Mathias >:(
+        //scene.getStylesheets().add(style);
+        primaryStage.setScene(scene);
+        primaryStage.setResizable(false);
+        primaryStage.setTitle("Laser Maze");
         primaryStage.show();
     }
+
 
     public static void main(String[] args) {
         launch(args);

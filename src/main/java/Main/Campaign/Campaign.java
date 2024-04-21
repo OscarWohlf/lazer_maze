@@ -15,6 +15,7 @@ public class Campaign {
     private final int numberOfLevels;
     @JsonProperty("currentLevel")
     private int currentLevel = 1;
+    private int lives = 5;
     @JsonProperty("lives")
     private int lives = 3;
     @JsonProperty("campaignName")

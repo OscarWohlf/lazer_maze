@@ -1,6 +1,7 @@
-package View;
+package View.Views;
 
 import View.Controllers.SceneLevelChooseController;
+import View.Views.SceneLevelChoose;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;

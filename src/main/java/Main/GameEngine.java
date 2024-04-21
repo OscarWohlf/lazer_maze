@@ -1,11 +1,11 @@
 package Main;
 
 import Main.Campaign.Campaign;
-import Main.Campaign.PredefinedCampaigns;
 import Main.Verifier.*;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
+import View.GameState;
 
 import java.awt.*;
 import java.io.IOException;
@@ -19,9 +19,10 @@ public class GameEngine {
     private List<Piece> inventory;
     private GameModes gameMode;
     private Campaign campaign;
+    private GameState gameState;
     private int targetsHit = 0;
 
-    public GameModeStatusCode checkLevel() {
+    public GameModeResult checkLevel() {
         if (this.gameMode == GameModes.CampaignMode) {
             return checkLevelCampaignMode();
         } else {
@@ -29,7 +30,7 @@ public class GameEngine {
         }
     }
 
-    public GameModeStatusCode checkLevelCampaignMode() {
+    private GameModeResult checkLevelCampaignMode() {
         VerificationResult laserResponse = checkConfiguration();
         GameModeStatusCode gameModeResponse;
         if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (this.level != campaign.getLevel(campaign.getNumberOfLevels() - 1))) {
@@ -43,19 +44,21 @@ public class GameEngine {
         } else {
             gameModeResponse = GameModeStatusCode.CampaignModeFailed;
         }
-        return gameModeResponse;
+        return new GameModeResult(gameModeResponse, laserResponse.laser);
     }
 
-    public GameModeStatusCode checkLevelRandomMode() {
+    private GameModeResult checkLevelRandomMode() {
         VerificationResult response = checkConfiguration();
+        GameModeStatusCode statusCode;
         if (response.statusCode == VerificationStatusCode.Ok) {
-            return GameModeStatusCode.RandomLevelCompleted;
+            statusCode =  GameModeStatusCode.RandomLevelCompleted;
         } else {
-            return GameModeStatusCode.RandomLevelFailed;
+            statusCode = GameModeStatusCode.RandomLevelFailed;
         }
+        return new GameModeResult(statusCode, response.laser);
     }
 
-    public VerificationResult checkConfiguration() {
+    private VerificationResult checkConfiguration() {
 
         BoardVerifier verifier = new BoardVerifier(configuration, level.getTargetsToHit());
 
@@ -84,9 +87,20 @@ public class GameEngine {
         this.level = this.campaign.getLevel(1);
     }
 
+    public GameModes getGameMode() {
+        return this.gameMode;
+    }
+
     public void selectGameMode(GameModes gameMode, Difficulty difficulty) {
         this.setGameMode(gameMode);
         this.setLevel(PredefinedLevels.getRandomLevelOfDifficulty(difficulty));
+    }
+
+    public void switchGameMode(GameModes newGameMode) {
+        if (newGameMode != GameModes.CampaignMode) {
+            gameState.resetCampaign();
+        }
+        this.gameMode = newGameMode;
     }
 
 
