@@ -1,51 +1,42 @@
 package View.Controllers;
 
-import Main.Board;
-import Main.GameEngine;
-import Main.GameModeResult;
+import Main.*;
 import Main.Level.Level;
-import Main.Level.PredefinedLevels;
-import Main.Orientation;
-import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
-import Main.Verifier.BoardVerifier;
 import Main.Verifier.LaserFragment;
-import View.Views.ScenePlayGame;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.event.ActionEvent;
 import javafx.scene.Node;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.shape.Line;
-import javafx.scene.shape.Shape;
+import javafx.scene.shape.Polyline;
+import javafx.scene.paint.Color;
 
 import java.awt.*;
-import java.util.ArrayList;
+import java.util.*;
 import java.util.List;
 
 public class ScenePlayGameController {
     private GameEngine gameEngine;
     private Board board;
     private Piece dragPiece;
-    private Level level;
-
+    private List<Pair<Double, Double>> laserPairs;
+    private Map<Integer, List<Pair<Double, Double>>> laserFragments;
     private List<Piece> originalPiecesOnBoard;
-
 
     public ScenePlayGameController(Level level) {
         gameEngine = new GameEngine();
         gameEngine.setLevel(level);
         board = level.getInitialBoard();
         gameEngine.setConfiguration(board);
+        laserPairs = new ArrayList<>();
+        laserFragments = new HashMap<>();
     }
 
     public List<Piece> getOriginalPiecesOnBoard() {
@@ -82,6 +73,15 @@ public class ScenePlayGameController {
         event.consume();
     }
 
+    public List<Integer> getSortedFragmentKeys() {
+        List<Integer> keys = new ArrayList<>(laserFragments.keySet());
+        Collections.sort(keys); // Sort keys by time step
+        return keys;
+    }
+
+    public List<Pair<Double, Double>> getTracePairsForFragment(int fragmentKey) {
+        return laserFragments.getOrDefault(fragmentKey, new ArrayList<>());
+    }
 
     public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
         Dragboard db = imageView.startDragAndDrop(TransferMode.MOVE);
@@ -127,8 +127,26 @@ public class ScenePlayGameController {
 
     public void shootLaser(ActionEvent event) {
         GameModeResult result = gameEngine.checkLevel();
-        System.out.println(board);
-        System.out.println(result.laser);
+        processLaserTraces(result);
+    }
+
+    public void processLaserTraces(GameModeResult result) {
+        for (LaserFragment fragment : result.laser.getFragments()) {
+            int fragmentId = fragment.getDrawnAtTimeStep();
+            List<Pair<Double, Double>> tracePairs = new ArrayList<>();
+
+            System.out.println("Processing fragment with ID: " + fragmentId);
+
+            List<Double> trace = fragment.getTrace();
+            for (int i = 0; i < trace.size() - 1; i += 2) {
+                Pair<Double, Double> pair = new Pair<>(trace.get(i), trace.get(i + 1)); // Create a pair
+                tracePairs.add(pair);
+                laserPairs.add(pair);
+            }
+
+            laserFragments.put(fragmentId, tracePairs);
+            System.out.println(laserFragments);
+        }
     }
 
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
@@ -137,7 +155,6 @@ public class ScenePlayGameController {
             imageView.setRotate((imageView.getRotate() + 90) % 360);
         }
     }
-
 
     public void matchPictureWithPieceOrientation(ImageView imageView, Piece piece) {
         switch (board.getOrientationOf(piece)) {
@@ -155,7 +172,6 @@ public class ScenePlayGameController {
                 break;
         }
     }
-
 
     public boolean isThereAPieceAt(int row, int col) {
         return board.getPiece(row, col) != null;
@@ -177,4 +193,5 @@ public class ScenePlayGameController {
     public GameEngine getGameEngine() {
         return gameEngine;
     }
+
 }

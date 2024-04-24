@@ -1,6 +1,7 @@
 package View.Views;
 
 import Main.Campaign.Campaign;
+import Main.Pair;
 import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
@@ -21,12 +22,16 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
+import javafx.scene.shape.Polyline;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.animation.AnimationTimer;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class ScenePlayGame {
@@ -145,10 +150,9 @@ public class ScenePlayGame {
                 }
             }
         }
+
         return root;
     }
-
-
 
     private static StackPane makeIndicatorForTargetAndMirrorPieces(ImageView imageView) {
         StackPane stackPane = new StackPane();
@@ -311,12 +315,11 @@ public class ScenePlayGame {
 
     private Button getShootLaser() {
         Button shootLaser = new Button("Shoot laser!");
-        shootLaser.setOnAction(controller::shootLaser);
-        shootLaser.setOnAction(event -> {
-            shootLaser.setOnAction(controller::shootLaser);
-            drawRedDots();
-        });
 
+        shootLaser.setOnAction(event -> {
+            controller.shootLaser(event); // Shoot the laser and process the laser fragments
+            drawLaserFragments(); // Now draw the fragments
+        });
 
         VBox.setMargin(shootLaser, new Insets(20));
         return shootLaser;
@@ -343,26 +346,34 @@ public class ScenePlayGame {
         }
     }
 
+    public void drawLaserFragments() {
+        StackPane laserOverlay = new StackPane(); // New overlay for laser drawing
+        List<Integer> sortedKeys = controller.getSortedFragmentKeys(); // Get the sorted keys
 
-    private void drawRedDots() {
-        // Define the coordinates for the red dots
-        int[][] dotCoordinates = {
-                {2, 2}, // First dot
-                {1, 2}, // Second dot
-                {3, 3}  // Third dot (example)
-        };
-
-        // Loop through the dotCoordinates array and draw red dots at each specified position
-        for (int[] coordinates : dotCoordinates) {
-            Circle redDot = new Circle(5);
-            redDot.setFill(Color.RED); // Set the fill color to red
-            GridPane.setColumnIndex(redDot, coordinates[0]); // Set the column index
-            GridPane.setRowIndex(redDot, coordinates[1]);    // Set the row index
-            laserGameBoard.getChildren().add(redDot);  // Add the red dot to the grid pane
+        for (Integer key : sortedKeys) {
+            List<Pair<Double, Double>> tracePairs = controller.getTracePairsForFragment(key); // Get trace pairs
+            if (tracePairs != null && !tracePairs.isEmpty()) {
+                Polyline polyline = createLaserPolyline(tracePairs); // Create the polyline
+                laserOverlay.getChildren().add(polyline); // Add the polyline to the overlay
+            }
         }
+
+        BorderPane root = (BorderPane) scenePlayGame.getRoot(); // Access the root layout
+        root.getChildren().add(laserOverlay); // Add the overlay to the root
+        StackPane.setAlignment(laserOverlay, Pos.CENTER); // Center the overlay
+        System.out.println("I DREW A LINE");
     }
 
-
+    public Polyline createLaserPolyline(List<Pair<Double, Double>> tracePairs) {
+        Polyline polyline = new Polyline(); // Create a new polyline
+        polyline.setStroke(Color.RED);
+        for (Pair<Double, Double> pair : tracePairs) {
+            double x = pair.getFirst();
+            double y = pair.getSecond();
+            polyline.getPoints().addAll(x, y); // Add the points to the polyline
+        }
+        return polyline;
+    }
 
     public Scene getScenePlayGame() {
         return scenePlayGame;

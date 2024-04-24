@@ -25,12 +25,16 @@ public class LaserFragment {
         return trace;
     }
 
+    public int getDrawnAtTimeStep() {
+        return drawnAtTimeStep;
+    }
+
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();
-        builder.append("LaserFragment drawn at time step ");
+        // builder.append("LaserFragment drawn at time step ");
         builder.append(drawnAtTimeStep);
-        builder.append(" with trace: ");
+        // builder.append(" with trace: ");
         for (int i = 0; i < trace.size(); i += 2) {
             builder.append("\n");
             builder.append("(");
