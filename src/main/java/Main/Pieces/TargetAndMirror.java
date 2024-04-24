@@ -27,9 +27,6 @@ public class TargetAndMirror extends ReflectivePiece {
 
     private boolean isTargetHitByLaser;
 
-    public TargetAndMirror() {
-        super();
-    }
 
     public TargetAndMirror(@JsonProperty("isMovable") boolean isMovable,
                            @JsonProperty("isRotatable") boolean isRotatable) {
