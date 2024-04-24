@@ -143,10 +143,8 @@ public class Board {
     }
 
     private static class PieceOnBoard {
-
-        Piece piece;
         @JsonProperty("piece")
-        private Piece piece;
+        Piece piece;
 
         @JsonProperty("orientation")
         private Orientation orientation;
@@ -167,6 +165,7 @@ public class Board {
         public PieceOnBoard(int x, int y, Piece piece, Orientation orientation) {
             this.x = x;
             this.y = y;
+        }
         public PieceOnBoard(@JsonProperty("piece") Piece piece, @JsonProperty("orientation") Orientation orientation) {
             this.piece = piece;
             this.orientation = orientation;
@@ -175,5 +174,4 @@ public class Board {
 
 
     }
-}
 

@@ -129,7 +129,7 @@ public class ScenePlayGame {
                     imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
                     System.out.println(controller.getBoard().getOrientationOf(piece));
 
-                    if (piece.isRotatable()) {
+                    if (piece.getIsRotatable()) {
                         controller.setBorderForRotatablePiece(imageView);
                         imageView.setOnMouseClicked(event -> {
                             controller.rotatePieceOnMouseClick(piece, imageView);

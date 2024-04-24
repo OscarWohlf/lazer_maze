@@ -150,7 +150,7 @@ public class ScenePlayGameController {
     }
 
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
-        if (piece != null && piece.isRotatable()) {
+        if (piece != null && piece.getIsRotatable()) {
             board.rotatePiece(piece, Orientation.Rotate90DegreesClockWise(board.getOrientationOf(piece)));
             imageView.setRotate((imageView.getRotate() + 90) % 360);
             System.out.println(board.getOrientationOf(piece));
