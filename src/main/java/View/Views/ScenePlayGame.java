@@ -36,7 +36,7 @@ import java.util.Stack;
 public class ScenePlayGame {
     protected Stage primaryStage;
     protected Scene scenePlayGame;
-    protected StackPane laserGameBoard;
+    protected GridPane laserGameBoard;
     protected StackPane laserGameSandbox;
     protected ScenePlayGameStandardController controller;
     protected GameState gameState;
@@ -49,7 +49,7 @@ public class ScenePlayGame {
         this.primaryStage = primaryStage;
         this.controller = controller;
         this.gameState = gameState;
-        this.laserGameBoard = new StackPane();
+        this.laserGameBoard = new GridPane();
         this.laserGameSandbox = new StackPane();
         scenePlayGame = createScenePlayGame();
         controller.setOriginalPiecesOnBoard(controller.getBoard().getPiecesOnBoard());
@@ -307,33 +307,35 @@ public class ScenePlayGame {
 
 
     private void drawLaserFragment() {
-
-        Polyline pline = new Polyline();
-        pline.setStroke(Color.RED);
-        pline.setStrokeWidth(7);
-        pline.setFill(null);
-
+        int pieceSize = 80;
         for (int i = 0; i < laserDraw.size() / 2 - 1; i++) {
-            int row = (int) (4 - laserDraw.get(i * 2 + 1));
-            int col = (int) (0 + laserDraw.get(i * 2));
+            int row1 = (int) (4 - laserDraw.get(i * 2 + 1));
+            int col1 = (int) (0 + laserDraw.get(i * 2));
+            int row2 = (int) (4 - laserDraw.get((i + 1) * 2 + 1));
+            int col2 = (int) (0 + laserDraw.get((i + 1) * 2));
 
-//            pline.getPoints().addAll(new Double[] {
-//                    0.0, 0.0,
-//                    500.0, 500.0,
-//                    500.0, 0.0,
-//                    250.0, 200.0
-//
-//            });
             if (isWithInGridPaneCoordinates(laserDraw.get(i * 2 + 1), laserDraw.get(i * 2))) {
-                pline.getPoints().addAll(
-                        gridXToPixels(1), gridYToPixels(3),
-                        gridXToPixels(3), gridYToPixels(3)
-                );
+                // Calculate the center coordinates of the cells
+                double x1 = col1 * pieceSize + pieceSize / 2;
+                double y1 = row1 * pieceSize + pieceSize / 2;
+                double x2 = col2 * pieceSize + pieceSize / 2;
+                double y2 = row2 * pieceSize + pieceSize / 2;
+
+                // Create a new polyline for each segment
+                Polyline polyline = new Polyline();
+                polyline.getPoints().addAll(x1, y1, x2, y2);
+                polyline.setStroke(Color.RED);
+                polyline.setStrokeWidth(10);
+                polyline.setFill(null);
+
+                // Add the polyline to the correct grid cell
+                StackPane pane = new StackPane();
+                pane.getChildren().add(polyline);
+
+                laserGameBoard.getChildren().add(polyline);
+                //laserGameBoard.add(pane, col1, row1);
             }
         }
-
-        laserGameBoard.getChildren().addAll(pline);
-        //StackPane.setAlignment(pline, Pos.TOP_LEFT);
     }
 
 

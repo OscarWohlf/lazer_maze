@@ -89,7 +89,7 @@ public class ScenePlayGameStandardController {
     }
 
 
-    public void resetBoard(StackPane laserGameBoard) {
+    public void resetBoard(GridPane laserGameBoard) {
         List<Piece> currentPiecesOnBoard = board.getPiecesOnBoard();
         List<Piece> piecesFromInventory = new ArrayList<>(currentPiecesOnBoard);
         piecesFromInventory.removeAll(getOriginalPiecesOnBoard());

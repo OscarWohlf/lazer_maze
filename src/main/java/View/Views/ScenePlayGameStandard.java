@@ -43,13 +43,10 @@ public class ScenePlayGameStandard extends ScenePlayGame {
     }
 
 
-    private StackPane createCenterPane() {
+    private GridPane createCenterPane() {
         GridPane root = new GridPane();
         final int size = 5;
 
-        StackPane stackPane = new StackPane();
-        stackPane.getChildren().add(root);
-        stackPane.setPrefSize(650, 650);
 
         Rectangle[][] squares = new Rectangle[size][size];
         for (int row = 0; row < size; row++) {
@@ -103,7 +100,7 @@ public class ScenePlayGameStandard extends ScenePlayGame {
             }
         }
 
-        return stackPane;
+        return root;
     }
 
 
