@@ -2,6 +2,8 @@ package View.Views;
 
 import Main.Level.Level;
 import Main.Pieces.LaserPiece;
+import Main.Pieces.Piece;
+import Main.Pieces.TargetAndMirror;
 import Main.Pieces.classToPNGPiecesFactory;
 import View.Controllers.ScenePlayGameSandboxController;
 import View.Controllers.ScenePlayGameStandardController;
@@ -20,6 +22,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Stack;
 
 
@@ -52,8 +56,8 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         root.setCenter(laserGameSandbox);
         root.setTop(topPane());
         root.setRight(rightPane());
+        root.setBottom(bottomPane());
 
-        //configureSizeOfWindow();
         primaryStage.show();
 
         return scenePlayGameSandbox;
@@ -61,7 +65,7 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
     private StackPane createSandboxBoard() {
         // make user choose how big they want the pieces :OOO
-        int pieceSize = 80;
+        int pieceSize = 94 ;
 
         int actionsWidth = 200;
         int inventoryHeight = 200;
@@ -78,34 +82,19 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
         ImageView[] imageViews = new ImageView[3]; // Change the size according to your needs
 
-        // Create images and image views, and set their properties
         for (int i = 0; i < imageViews.length; i++) {
             Image targetPieceImage = new Image("file:src/main/Resources/Pieces/TargetAndMirrorPiece.png");
             imageViews[i] = new ImageView(targetPieceImage);
             imageViews[i].setFitWidth(pieceSize);
             imageViews[i].setFitHeight(pieceSize);
-            imageViews[i].setTranslateX(-200 + 50*i); // Move 200 pixels to the left
-            imageViews[i].setTranslateY(200); // Adjust vertical position based on index
-
+            imageViews[i].setTranslateX(-200 + 100*i);
+            imageViews[i].setTranslateY(200); //
             // Apply event handlers to each image view
             sandboxController.handleImageDropOnCanvas(imageViews[i], canvas);
             sandboxController.rotatePieceOnMouseScroll(imageViews[i]);
             sandboxController.movePieceOnDragAndDrop(imageViews[i]);
             stackPane.getChildren().add(imageViews[i]);
         }
-
-//        PITCH THE GREAT IDEA TO ALL OF THEM. BRILLIANT WORKAROUND B-) Fuck Goblins
-//        stackPane.setOnDragDropped(event -> {
-//            // this finds the pixels, could be useful for drawing the laser from the laserpiece
-//            double x = event.getX() - (double) pieceSize / 2;
-//            double y = (event.getY() - (double) pieceSize / 2);
-//            System.out.println("x coord: " + x + "y coord: " + y);
-//            gc.drawImage(targetPieceImage,x, y, pieceSize, pieceSize);
-//            event.setDropCompleted(true);
-//            event.consume();
-//        });
-
-        // Bottom layer first
 
 
         setBorderForCanvas(canvas);

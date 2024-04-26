@@ -20,6 +20,7 @@ import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
@@ -372,21 +373,21 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     }
 
     private LaserGameButtons createLevelButton(int levelNumber) {
-        LaserGameButtons levelButton = new LaserGameButtons("Level " + levelNumber);
-        levelButton.setOnMouseClicked(event -> {
-            Level level = PredefinedLevels.stringToLevel(levelButton.getText()); //TODO: Move this logic to controller
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(level), gameState);
-            primaryStage.setScene(scenePlayGame.getScenePlayGame());
-        });
-        return levelButton;
-
-//        Button levelButtonSandbox = new Button("Level " + levelNumber);
-//        levelButtonSandbox.setOnMouseClicked(event -> {
-//            Level level = PredefinedLevels.stringToLevel(levelButtonSandbox.getText()); //TODO: Move this logic to controller
-//            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameSandboxController(level), gameState);
-//            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
+//        LaserGameButtons levelButton = new LaserGameButtons("Level " + levelNumber);
+//        levelButton.setOnMouseClicked(event -> {
+//            Level level = PredefinedLevels.stringToLevel(levelButton.getText()); //TODO: Move this logic to controller
+//            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(level), gameState);
+//            primaryStage.setScene(scenePlayGame.getScenePlayGame());
 //        });
-//        return levelButtonSandbox;
+//        return levelButton;
+
+        LaserGameButtons levelButtonSandbox = new LaserGameButtons("Level " + levelNumber);
+        levelButtonSandbox.setOnMouseClicked(event -> {
+            Level level = PredefinedLevels.stringToLevel(levelButtonSandbox.getText()); //TODO: Move this logic to controller
+            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameSandboxController(level), gameState);
+            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
+        });
+        return levelButtonSandbox;
     }
 
     private ScrollPane createScrollPane(VBox content) {
