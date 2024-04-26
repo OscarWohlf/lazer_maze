@@ -17,7 +17,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -35,8 +34,8 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
     private ScenePlayGameSandboxController sandboxController;
 
-    public ScenePlayGameSandbox(Stage primaryStage, ScenePlayGameSandboxController controller, GameState gameState) {
-        super(primaryStage, controller, gameState);
+    public ScenePlayGameSandbox(Stage primaryStage, ScenePlayGameSandboxController controller) {
+        super(primaryStage, controller);
         this.sandboxController = controller;
         scenePlayGameSandbox = createScenePlayGameSandbox();
 
@@ -109,7 +108,6 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         borderEffect.setHeight(30);
         canvas.setEffect(borderEffect);
     }
-
 
 
     public Scene getScenePlayGameSandbox() {
