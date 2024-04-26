@@ -96,7 +96,10 @@ public class BoardVerifier {
 
     private boolean isTokenNotHit(Piece piece) {
         if (piece instanceof NotATokenPiece) return false;
+        if (piece instanceof LaserPiece) return false;
+
         return !piecesHitByLaser.contains(piece);
+
     }
 
     private void setInitialValuesOfAttributes(LaserShot shot) {
@@ -162,8 +165,8 @@ public class BoardVerifier {
     }
 
     private VerificationStatusCode pieceHit(Piece piece,LaserShot laserShot, List<LaserShot> newLaserShots) {
-        piecesHitByLaser.add(piece);
 
+        piecesHitByLaser.add(piece);
 
         Orientation[] orientations = configuration.getOrientationsAfterPieceIsHit(piece, laserShot);
 

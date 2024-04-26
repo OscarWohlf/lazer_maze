@@ -26,7 +26,7 @@ public class PieceFactory {
             case "LaserPiece":
                 piece = new LaserPiece(isMovable, isRotatable);
                 break;
-            case "DoubleMirrorPiece":
+            case "DoubleMirror":
                 piece = new DoubleMirror(isMovable, isRotatable);
                 break;
             case "Checkpoint":
@@ -35,6 +35,12 @@ public class PieceFactory {
         }
         return piece;
     }
+
+
+    public static Piece StringToPiece(String pieceName) {
+        return StringToPiece(pieceName,true,true,false);
+    }
+
 
     public static Piece CreatePieceFromClassType(Class<? extends Piece> PieceType, boolean isMovable, boolean isRotatable, boolean isATarget) {
         try {
@@ -52,5 +58,15 @@ public class PieceFactory {
     public static Piece CreatePieceFromClassType(Class<? extends Piece> PieceType, boolean isMovable, boolean isRotatable) {
         return CreatePieceFromClassType(PieceType, isMovable, isRotatable, false);
     }
+
+
+    public static Piece StringToPieceNonRotatablePiece(String pieceName) {
+        return StringToPiece(pieceName,false,false,false);
+    }
+
+    public static Piece StringToPieceNonMoveablePiece(String pieceName) {
+        return StringToPiece(pieceName,false,false,false);
+    }
+
 
 }

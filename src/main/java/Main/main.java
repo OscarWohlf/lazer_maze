@@ -7,7 +7,5 @@ public class main {
 
         SandboxBoard configuration = new SandboxBoard();
 
-
-
     }
 }

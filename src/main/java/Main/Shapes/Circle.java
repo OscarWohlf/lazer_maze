@@ -3,8 +3,7 @@ package Main.Shapes;
 import Main.Orientations.*;
 import Main.Point;
 
-import static Main.Boards.SandboxBoard.sitbox_radius;
-
+import static Main.Settings.getSettings;
 
 
 public class Circle extends Shape {
@@ -15,7 +14,7 @@ public class Circle extends Shape {
 
     public Circle(Point center) {
         super.center = center;
-        this.radius = sitbox_radius;
+        this.radius = getSettings().SITBOX_RADIUS;
     }
 
 

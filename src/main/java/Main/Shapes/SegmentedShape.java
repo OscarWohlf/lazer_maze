@@ -6,7 +6,7 @@ import Main.Point;
 import java.util.ArrayList;
 import java.util.List;
 
-import static Main.Constants.*;
+import static Main.Settings.*;
 import static Main.Shapes.LineSegment.findCornerCoordinatesOfSegment;
 
 
@@ -29,7 +29,7 @@ public class SegmentedShape extends Shape {
     }
 
     private void createTriangle(Point center) {
-        Point[] cornerPoints =  findCornerCoordinatesOfSegment(center, new Orientation(DEFAULT_ORIENTATION_HITBOX.value));
+        Point[] cornerPoints =  findCornerCoordinatesOfSegment(center, new Orientation(getSettings().DEFAULT_ORIENTATION_HITBOX));
         Point A = cornerPoints[0];
         Point C = cornerPoints[1];
         Point B = new Point(cornerPoints[0].x,cornerPoints[1].y);
@@ -37,7 +37,7 @@ public class SegmentedShape extends Shape {
     }
 
     private void createSquare(Point center) {
-        Point[] cornerPoints =  findCornerCoordinatesOfSegment(center, new Orientation(DEFAULT_ORIENTATION_HITBOX.value));
+        Point[] cornerPoints =  findCornerCoordinatesOfSegment(center, new Orientation(getSettings().DEFAULT_ORIENTATION_HITBOX));
         Point A = cornerPoints[0];
         Point C = cornerPoints[1];
         Point B = new Point(cornerPoints[0].x,cornerPoints[1].y);
@@ -46,7 +46,7 @@ public class SegmentedShape extends Shape {
     }
 
     private void createRectangle(Point center) {
-        Point[] cornerPoints =  findCornerCoordinatesOfSegment(center, new Orientation(DEFAULT_ORIENTATION_HITBOX.value+ DEFUALT_ORIENTATION_RECTANGULAR_HITBOX.value));
+        Point[] cornerPoints =  findCornerCoordinatesOfSegment(center, new Orientation(getSettings().DEFAULT_ORIENTATION_HITBOX + getSettings().DEFAULT_ORIENTATION_RECTANGULAR_HITBOX));
         Point B = cornerPoints[1];
         Point D = cornerPoints[0];
         Point A = new Point(cornerPoints[1].x,cornerPoints[0].y);
@@ -78,7 +78,7 @@ public class SegmentedShape extends Shape {
                 double intersectionX = segment.calculateIntersectionX(point);
 
                 // Check if the intersection point is exactly the same as the test point
-                if (Math.abs(intersectionX - point.x) < TOLERANCE.value) {
+                if (Math.abs(intersectionX - point.x) < getSettings().TOLERENCE) {
                     return false;
                 }
 

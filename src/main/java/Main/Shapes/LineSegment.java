@@ -2,10 +2,7 @@ package Main.Shapes;
 
 import Main.Orientations.*;
 import Main.Point;
-
-import static Main.Boards.SandboxBoard.sitbox_radius;
-import static Main.Constants.DEFAULT_ORIENTATION_HITBOX;
-import static Main.Constants.TOLERANCE;
+import static Main.Settings.*;
 
 
 public class LineSegment extends Shape {
@@ -25,8 +22,8 @@ public class LineSegment extends Shape {
     public LineSegment(Point center) {
         this.center = center;
 
-        double r = sitbox_radius;
-        Orientation orientation = new Orientation(DEFAULT_ORIENTATION_HITBOX.value);
+        double r = getSettings().SITBOX_RADIUS;
+        Orientation orientation = new Orientation(getSettings().DEFAULT_ORIENTATION_HITBOX);
 
         Point[] corners = findCornerCoordinatesOfSegment(center, orientation);
 
@@ -49,7 +46,7 @@ public class LineSegment extends Shape {
 
     public static Point[] findCornerCoordinatesOfSegment(Point center, Orientation orientation) {
 
-        double r = sitbox_radius;
+        double r = getSettings().getSettings().SITBOX_RADIUS;
 
         double x =  (center.x + r * Math.cos(Math.toRadians(orientation.degrees)));
         double y =  (center.y + r * Math.sin(Math.toRadians(orientation.degrees)));
@@ -133,7 +130,7 @@ public class LineSegment extends Shape {
         double crossProduct = v1x * v2y - v1y * v2x;
 
         // Check if the point is colinear with the line segment
-        if (Math.abs(crossProduct) > TOLERANCE.value) { // Using epsilon for numerical stability
+        if (Math.abs(crossProduct) > getSettings().TOLERENCE) { // Using epsilon for numerical stability
             return false; // Point is not colinear with the line segment
         }
 

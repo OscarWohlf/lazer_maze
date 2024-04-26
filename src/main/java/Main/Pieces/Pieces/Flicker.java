@@ -16,8 +16,8 @@ public class Flicker extends NotATokenPiece {
     }
 
     @Override
-    public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientatio) {
-        return hitByLaser(mode,null,laserOrientation,sideOrPieceOrientatio);
+    public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+        return hitByLaser(mode,null,laserOrientation,sideOrPieceOrientation);
     }
     public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
 

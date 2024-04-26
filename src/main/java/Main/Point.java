@@ -1,6 +1,7 @@
 package Main;
 
-import static Main.Constants.TOLERANCE;
+
+import static Main.Settings.getSettings;
 
 public class Point {
 
@@ -38,7 +39,7 @@ public class Point {
         double deltaX = Math.abs(x - other.x);
         double deltaY = Math.abs(y - other.y);
 
-        return deltaX <= TOLERANCE.value && deltaY <= TOLERANCE.value;
+        return deltaX <= getSettings().TOLERENCE && deltaY <=  getSettings().TOLERENCE ;
     }
 }
 

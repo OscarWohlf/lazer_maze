@@ -15,14 +15,12 @@ import Main.Verifier.LaserShot;
 import java.util.ArrayList;
 import java.util.List;
 
-import static Main.Constants.*;
+import static Main.Settings.*;
 import static Main.GameMode.SandboxMode;
 
 
 public class SandboxBoard extends Board {
 
-
-    public static double sitbox_radius= SITBOX_RADIUS.value;
     private final ArrayList<PieceOnBoard> piecesOnBoard;
 
 
@@ -45,39 +43,38 @@ public class SandboxBoard extends Board {
     }
 
     public MoveStatusCode placePiece(Piece piece, Orientation orientation, Point coordinate) {
-        Point old_coordinates = getPositionOfPiece(piece);
-
-        boolean isPieceOnBoard = (old_coordinates != null);
-
 
         boolean isOutOfBounds = isOutOfBounds(coordinate);
         if (isOutOfBounds) return MoveStatusCode.OutOfBounds;
 
-
-
-        Circle sitbox = new Circle(coordinate);
-        boolean isPositionOccupied = isPositionOccupied(sitbox);
-        if (isPositionOccupied) return MoveStatusCode.OccupiedPosition;
-
+        Point old_coordinates = getPositionOfPiece(piece);
+        boolean isPieceOnBoard = (old_coordinates != null);
 
         if (isPieceOnBoard) {
             if (!piece.isMovable()) return MoveStatusCode.TriedToMoveFixedPiece;
             removePieceAt(old_coordinates);
         }
 
+        Circle sitbox = new Circle(coordinate);
+        boolean isPositionOccupied = isPositionOccupied(sitbox);
+        if (isPositionOccupied) return MoveStatusCode.OccupiedPosition;
+
+
+
+
 
         piecesOnBoard.add(new PieceOnBoard(piece, orientation, coordinate));
         return MoveStatusCode.OK;
     }
     public MoveStatusCode placePiece(Piece piece, Point coordinate) {
-        return placePiece(piece, new Orientation(DEFAULT_ORIENTATION_OF_PIECE.value),coordinate);
+        return placePiece(piece, new Orientation(getSettings().DEFAULT_ORIENTATION_HITBOX),coordinate);
     }
     public MoveStatusCode placePiece(Piece piece, Orientation orientation, double x, double y) {
         return placePiece(piece,orientation ,new Point(x,y));
 
     }
     public MoveStatusCode placePiece(Piece piece, double x, double y) {
-        return placePiece(piece, new Orientation(DEFAULT_ORIENTATION_OF_PIECE.value), new Point(x,y));
+        return placePiece(piece, new Orientation(getSettings().DEFAULT_ORIENTATION_OF_PIECE), new Point(x,y));
     }
 
 
@@ -91,7 +88,7 @@ public class SandboxBoard extends Board {
 
 
     public boolean isOutOfBounds(double x, double y) {
-        return x < 0  || x >= BOARD_HEIGHT.value || y < 0  || y >= BOARD_HEIGHT.value;
+        return x < 0  || x >= getSettings().BOARD_LENGTH || y < 0  || y >= getSettings().BOARD_HEIGHT;
     }
     public boolean isOutOfBounds(Point point) {
         return isOutOfBounds(point.x, point.y);
