@@ -65,14 +65,12 @@ public class Level {
     }
 
     @Override
-    @Override
     public int hashCode() {
         int result = 7;
         int c1,c2,c3;
         c1 = this.targetsToHit;
         c2 = this.difficulty.hashCode();
-        c3 = this.getPiece().hashCode();
-        result = 37*result* (c1+c2+c3);
+        result = 37*result* (c1+c2);
         return result;
     }
 
