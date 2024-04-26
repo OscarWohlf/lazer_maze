@@ -72,7 +72,7 @@ public class ScenePlayGameStandardController {
                 });
 
                 scenePlayGameStandard.setBorderForRotatablePiece(imageView);
-                this.scenePlayGameStandard.alignImageView(imageView);
+                scenePlayGameStandard.alignImageView(imageView);
                 scenePlayGameStandard.fitImagesToSquares(square, imageView);
 
                 board.placePiece(pieceToPlace, finalRow, 4 - finalCol);
