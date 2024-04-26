@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 
 import static Main.GameMode.StandardMode;
 
-public class BoardStandard extends Board {
+public class StandardBoard extends Board {
 
     private final List<PieceOnBoard> board = new ArrayList<>();
     private final int size = 5;

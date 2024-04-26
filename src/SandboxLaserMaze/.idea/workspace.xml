@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="76e11652-999f-426a-8b5e-b899b3c34083" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
+  <component name="ProjectId" id="2fRnjD12h3wLudvIxeEE7R3DkWB" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "Cucumber Java.Feature: MoveAndRotatePiecesSandbox.executor": "Run",
+    "Cucumber Java.Feature: ShootLaserSandbox.executor": "Run",
+    "Cucumber Java.Scenario: Attempt to move a non-moveable piece on the board.executor": "Run",
+    "Cucumber Java.Scenario: Attempt to place a piece in occupied area..executor": "Run",
+    "Cucumber Java.Scenario: Attempt to place a piece on an occupied area..executor": "Run",
+    "Cucumber Java.Scenario: Attempt to place a piece ontop of another piece..executor": "Run",
+    "Cucumber Java.Scenario: Attempt to place piece outside of map.executor": "Run",
+    "Cucumber Java.Scenario: Attempt to place right beside other piece..executor": "Run",
+    "Cucumber Java.Scenario: Attempt to rotate a non-rotatable piece on the board.executor": "Run",
+    "Cucumber Java.Scenario: Attempt to rotate a piece that is not on the board..executor": "Run",
+    "Cucumber Java.Scenario: Attempting to spawn laser when no laserPiece is on the board.executor": "Run",
+    "Cucumber Java.Scenario: Move a moveable piece on the board.executor": "Run",
+    "Cucumber Java.Scenario: Place piece by another piece..executor": "Run",
+    "Cucumber Java.Scenario: Place piece on empty board (1).executor": "Run",
+    "Cucumber Java.Scenario: Place piece on empty board.executor": "Run",
+    "Cucumber Java.Scenario: Rotate a piece on the board.executor": "Run",
+    "Cucumber Java.Scenario: Shooting laser from a laser Piece.executor": "Debug",
+    "Cucumber Java.Scenario: Spawning the laser.executor": "Run",
+    "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "extract.method.default.visibility": "private",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/User/IdeaProjects/SandboxLaserMaze/src/main/java/Main",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="Main.Shapes" />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\User\IdeaProjects\SandboxLaserMaze\src\main\java\Main" />
+      <recent name="C:\Users\User\IdeaProjects\SandboxLaserMaze\src\main\java\Main\Verifier2" />
+      <recent name="C:\Users\User\IdeaProjects\SandboxLaserMaze\src\main\java" />
+      <recent name="C:\Users\User\IdeaProjects\SandboxLaserMaze\src\main" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\User\IdeaProjects\SandboxLaserMaze\src" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="Main.Verifier" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="Feature: MoveAndRotatePiecesSandbox" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+      <option name="CUCUMBER_CORE_VERSION" value="5" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/MoveAndRotatePiecesSandbox.feature" />
+      <option name="GLUE" value="MainStepsforSandbox" />
+      <option name="MAIN_CLASS_NAME" value="io.cucumber.core.cli.Main" />
+      <module name="SandboxLaserMaze" />
+      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvm5SMFormatter" />
+      <option name="SUGGESTED_NAME" value="Feature: MoveAndRotatePiecesSandbox" />
+      <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="io.cucumber.core.cli.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Scenario: Attempt to place a piece in occupied area." type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+      <option name="CUCUMBER_CORE_VERSION" value="5" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/MoveAndRotatePiecesSandbox.feature" />
+      <option name="GLUE" value="MainStepsforSandbox" />
+      <option name="MAIN_CLASS_NAME" value="io.cucumber.core.cli.Main" />
+      <module name="SandboxLaserMaze" />
+      <option name="NAME_FILTER" value="^Attempt to place a piece in occupied area\.$" />
+      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvm5SMFormatter --name &quot;^Attempt to place a piece in occupied area\.$&quot;" />
+      <option name="SUGGESTED_NAME" value="Scenario: Attempt to place a piece in occupied area." />
+      <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="io.cucumber.core.cli.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Scenario: Attempt to place piece outside of map" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+      <option name="CUCUMBER_CORE_VERSION" value="5" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/MoveAndRotatePiecesSandbox.feature" />
+      <option name="GLUE" value="MainStepsforSandbox" />
+      <option name="MAIN_CLASS_NAME" value="io.cucumber.core.cli.Main" />
+      <module name="SandboxLaserMaze" />
+      <option name="NAME_FILTER" value="^Attempt to place piece outside of map$" />
+      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvm5SMFormatter --name &quot;^Attempt to place piece outside of map$&quot;" />
+      <option name="SUGGESTED_NAME" value="Scenario: Attempt to place piece outside of map" />
+      <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="io.cucumber.core.cli.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Scenario: Attempting to spawn laser when no laserPiece is on the board" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+      <option name="CUCUMBER_CORE_VERSION" value="5" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ShootLaserSandbox.feature" />
+      <option name="GLUE" value="MainStepsforSandbox" />
+      <option name="MAIN_CLASS_NAME" value="io.cucumber.core.cli.Main" />
+      <module name="SandboxLaserMaze" />
+      <option name="NAME_FILTER" value="^Attempting to spawn laser when no laserPiece is on the board$" />
+      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvm5SMFormatter --name &quot;^Attempting to spawn laser when no laserPiece is on the board$&quot;" />
+      <option name="SUGGESTED_NAME" value="Scenario: Attempting to spawn laser when no laserPiece is on the board" />
+      <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="io.cucumber.core.cli.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Scenario: Shooting laser from a laser Piece" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+      <option name="CUCUMBER_CORE_VERSION" value="5" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ShootLaserSandbox.feature" />
+      <option name="GLUE" value="MainStepsforSandbox" />
+      <option name="MAIN_CLASS_NAME" value="io.cucumber.core.cli.Main" />
+      <module name="SandboxLaserMaze" />
+      <option name="NAME_FILTER" value="^Shooting laser from a laser Piece$" />
+      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvm5SMFormatter --name &quot;^Shooting laser from a laser Piece$&quot;" />
+      <option name="SUGGESTED_NAME" value="Scenario: Shooting laser from a laser Piece" />
+      <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="io.cucumber.core.cli.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Cucumber Java.Feature: MoveAndRotatePiecesSandbox" />
+        <item itemvalue="Cucumber Java.Scenario: Shooting laser from a laser Piece" />
+        <item itemvalue="Cucumber Java.Scenario: Attempting to spawn laser when no laserPiece is on the board" />
+        <item itemvalue="Cucumber Java.Scenario: Attempt to place piece outside of map" />
+        <item itemvalue="Cucumber Java.Scenario: Attempt to place a piece in occupied area." />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="jdk-21.0.2-openjdk-21.0.2-4caba194b151-4f524021" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="76e11652-999f-426a-8b5e-b899b3c34083" name="Changes" comment="" />
+      <created>1713772894554</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1713772894554</updated>
+      <workItem from="1713772895587" duration="7607000" />
+      <workItem from="1713780524128" duration="1535000" />
+      <workItem from="1713782072588" duration="5889000" />
+      <workItem from="1713787977938" duration="23567000" />
+      <workItem from="1713938809305" duration="43584000" />
+      <workItem from="1714019809725" duration="17735000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/src/main/java/Main/Pieces/DoubleMirror.java</url>
+          <line>28</line>
+          <properties class="Main.Pieces.DoubleMirror" method="Reflect">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="209" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/Main/Pieces/DoubleMirror.java</url>
+          <line>33</line>
+          <option name="timeStamp" value="225" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+    <pin-to-top-manager>
+      <pinned-members>
+        <PinnedItemInfo parentTag="Main.Orientation" memberName="value" />
+        <PinnedItemInfo parentTag="Main.SandboxBoard" memberName="piecesOnBoard" />
+        <PinnedItemInfo parentTag="Main.SandboxBoard$PieceOnBoard" memberName="orientation" />
+        <PinnedItemInfo parentTag="Main.SandboxBoard$PieceOnBoard" memberName="coordinates" />
+        <PinnedItemInfo parentTag="Main.SandboxBoard$PieceOnBoard" memberName="piece" />
+        <PinnedItemInfo parentTag="Main.Shapes.SegmentedShape" memberName="segments" />
+      </pinned-members>
+    </pin-to-top-manager>
+    <watches-manager>
+      <configuration name="Application">
+        <watch expression="rectangle" />
+        <watch expression="rectangle.segments" />
+      </configuration>
+    </watches-manager>
+  </component>
+</project>

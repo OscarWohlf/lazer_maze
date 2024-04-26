@@ -1,6 +1,6 @@
 package Main.steps;
 
-import Main.Boards.BoardStandard;
+import Main.Boards.StandardBoard;
 import Main.Level.Level;
 import Main.MoveStatusCode;
 import Main.Orientations.*;
@@ -16,7 +16,7 @@ import static Main.Difficulty.EASY;
 
 public class MovePiece {
     private Level level;
-    private BoardStandard board;
+    private StandardBoard board;
     private MoveStatusCode response;
 
     private Piece piece;
@@ -25,7 +25,7 @@ public class MovePiece {
 
     @Given("a level with an empty board")
     public void aLevelWithAnEmptyBoard() {
-        board = new BoardStandard();
+        board = new StandardBoard();
         level = new Level(board, new ArrayList<>(), 1, EASY);
     }
 

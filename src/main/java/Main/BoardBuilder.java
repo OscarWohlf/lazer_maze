@@ -1,17 +1,22 @@
 package Main;
 
-import Main.Boards.Board;
+import Main.Boards.*;
+import Main.Boards.SandboxBoard;
 import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
 import Main.Pieces.Pieces.TargetAndMirror;
 
+import static Main.GameMode.SandboxMode;
+
 public class BoardBuilder {
 
     private final Board board;
 
-    public BoardBuilder() {
-        board = new Board();
+    public BoardBuilder(GameMode mode) {
+
+        if (mode == SandboxMode) board = new SandboxBoard();
+        else board = new StandardBoard();
     }
 
     public void placeNonRotatableTargetAndMirrorPiece(boolean mustBeHit, Orientation orientation, double x, double y) {

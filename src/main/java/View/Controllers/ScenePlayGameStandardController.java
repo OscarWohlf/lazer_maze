@@ -9,7 +9,7 @@ import Main.Orientations.*;
 import Main.Pieces.Piece;
 
 
-
+import Main.Pieces.Pieces.TargetAndMirror;
 import View.Views.ScenePlayGameStandard;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
@@ -139,21 +139,19 @@ public class ScenePlayGameStandardController {
     }
 
 
+    //TODO maybe combine or completly trash this bc orientation is fine.
     public void matchPictureWithPieceOrientation(ImageView imageView, Piece piece) {
 
         Orientation orientation = board.getOrientationOf(piece);
 
-        if
-
-
-        switch ((int) orientation.degrees) {
-            case ((int) LEFT.degrees):
+        switch (orientationToOrientationENUM(orientation)) {
+            case UP:
                 imageView.setRotate((imageView.getRotate() + 90) % 360);
                 break;
-            case UP.degrees:
+            case LEFT:
                 imageView.setRotate((imageView.getRotate() + 180) % 360);
                 break;
-            case RIGHT.degrees:
+            case RIGHT:
                 imageView.setRotate((imageView.getRotate() - 90) % 360);
                 break;
             default:

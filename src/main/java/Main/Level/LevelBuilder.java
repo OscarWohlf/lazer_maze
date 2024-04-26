@@ -2,6 +2,7 @@ package Main.Level;
 
 import Main.BoardBuilder;
 import Main.Difficulty;
+import Main.GameMode;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
 
@@ -16,9 +17,9 @@ public class LevelBuilder {
     private final int piecesToHit;
     private final Difficulty difficulty;
 
-    public LevelBuilder(int targetPiecesToHit, Difficulty difficulty) {
+    public LevelBuilder(int targetPiecesToHit, Difficulty difficulty, GameMode mode) {
         this.piecesToHit = targetPiecesToHit;
-        initialBoard = new BoardBuilder();
+        initialBoard = new BoardBuilder(mode);
         inventory = new ArrayList<>();
         this.difficulty = difficulty;
     }

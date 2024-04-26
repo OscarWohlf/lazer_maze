@@ -1,6 +1,7 @@
 package View.Views;
 
 import Main.Pieces.*;
+import Main.Pieces.Pieces.TargetAndMirror;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
 import javafx.scene.Scene;
