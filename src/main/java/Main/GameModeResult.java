@@ -1,5 +1,6 @@
 package Main;
 
+import StatusCodes.GameModeStatusCode;
 import Main.Verifier.Laser;
 
 public class GameModeResult {

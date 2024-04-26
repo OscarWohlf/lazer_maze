@@ -1,6 +1,8 @@
 package Main;
 
 import Main.Campaign.Campaign;
+import StatusCodes.GameModeStatusCode;
+import StatusCodes.SaveStatusCodes;
 import Main.Verifier.*;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
@@ -11,7 +13,7 @@ import SavedGames.JsonFileWriter;
 import java.io.IOException;
 import java.util.List;
 
-import static Main.SaveStatusCodes.GameDataLoaded;
+import static StatusCodes.SaveStatusCodes.GameDataLoaded;
 
 public class GameEngine {
 

@@ -21,7 +21,6 @@ import javafx.scene.shape.Rectangle;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Stack;
 
 public class ScenePlayGameStandardController {
     private GameEngine gameEngine;

@@ -2,7 +2,7 @@ package Main.steps;
 
 import Main.Board;
 import Main.Level.Level;
-import Main.MoveStatusCode;
+import StatusCodes.MoveStatusCode;
 import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;

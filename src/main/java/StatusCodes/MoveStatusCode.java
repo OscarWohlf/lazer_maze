@@ -1,4 +1,4 @@
-package Main;
+package StatusCodes;
 
 public enum MoveStatusCode {
     OK,
