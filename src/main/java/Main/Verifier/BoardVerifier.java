@@ -1,30 +1,47 @@
 package Main.Verifier;
 
-import Main.Board;
-import Main.Orientation;
-import Main.Pieces.LaserPiece;
+import Main.Boards.*;
+
+import Main.GameMode;
+
+import Main.Orientations.Orientation;
 import Main.Pieces.NotATokenPiece;
 import Main.Pieces.Piece;
-import Main.Pieces.TargetAndMirror;
+import Main.Pieces.Pieces.LaserPiece;
+import Main.Pieces.Pieces.TargetAndMirror;
+import Main.Point;
 
-import java.awt.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
+import static Main.GameMode.SandboxMode;
+import static Main.GameMode.StandardMode;
+
 public class BoardVerifier {
 
-    public BoardVerifier(Board configuration, int targetsToHit) {
+    public BoardVerifier(Board configuration, double targetsToHit) {
         this.configuration = configuration;
         this.targetsToHit = targetsToHit;
         laserShots = new ArrayList<>();
         fragments = new ArrayList<>();
         piecesHitByLaser = new ArrayList<>();
         stepCount = 0;
+
+        if (configuration instanceof SandboxBoard) {
+            this.mode = SandboxMode;
+        }
+        else {
+            this.mode = StandardMode;
+        }
+
     }
 
+
+    private final GameMode mode;
     private final Board configuration;
 
-    private final int targetsToHit;
+    private final double targetsToHit;
 
     private final List<LaserShot> laserShots;
 
@@ -36,6 +53,7 @@ public class BoardVerifier {
 
     public VerificationResult verifyConfiguration() {
         LaserShot shot = shootLaser();
+
         if (shot == null) return new VerificationResult(VerificationStatusCode.NoLaserPiece, null);
 
         VerificationStatusCode expandLaserStatusCode = expandLaser(shot);
@@ -54,7 +72,7 @@ public class BoardVerifier {
     }
 
     private VerificationStatusCode verifyPath() {
-        int targetsHit = 0;
+        double targetsHit = 0;
 
         List<Piece> pieces = configuration.getPiecesOnBoard();
 
@@ -87,13 +105,22 @@ public class BoardVerifier {
         initialFragment.addLaser(shot);
     }
 
+
+
     private LaserShot shootLaser() {
+
         LaserPiece laserPiece = (LaserPiece) configuration.findFirstPiece(LaserPiece.class);
         if (laserPiece == null) return null;
+
         Orientation orientation = configuration.getOrientationOf(laserPiece);
-        Point coordinates = configuration.positionOfPiece(laserPiece);
+        Point coordinates = configuration.getLasersFirstPosition(laserPiece);
+
+
         return new LaserShot(coordinates, orientation, 0);
     }
+
+
+
 
     private VerificationStatusCode expandLaser(LaserShot shot) {
         setInitialValuesOfAttributes(shot);
@@ -121,8 +148,12 @@ public class BoardVerifier {
                 return VerificationStatusCode.LaserOutOfBounds;
             }
 
-            if (isPieceHit(laserShot)) {
-                VerificationStatusCode result = pieceHit(laserShot, newLaserShots);
+
+            Piece piece = configuration.getPiece(laserShot.getCoordinates());
+            boolean isPieceHit = piece != null;
+            boolean wasPieceHitLast = (piece == laserShot.getLastPieceHit());
+            if (isPieceHit & !wasPieceHitLast && !NotATokenPiece.class.isAssignableFrom(piece.getClass())) {
+                VerificationStatusCode result = pieceHit(piece,laserShot, newLaserShots);
                 if (result != VerificationStatusCode.Ok) return result;
             }
         }
@@ -130,10 +161,13 @@ public class BoardVerifier {
         return VerificationStatusCode.Ok;
     }
 
-    private VerificationStatusCode pieceHit(LaserShot laserShot, List<LaserShot> newLaserShots) {
-        Piece piece = configuration.getPiece(laserShot.getCoordinates());
+    private VerificationStatusCode pieceHit(Piece piece,LaserShot laserShot, List<LaserShot> newLaserShots) {
         piecesHitByLaser.add(piece);
-        Orientation[] orientations = piece.hitByLaser(configuration.getOrientationOf(piece), laserShot.getOrientation());
+
+
+        Orientation[] orientations = configuration.getOrientationsAfterPieceIsHit(piece, laserShot);
+
+
         if (orientations == null) return VerificationStatusCode.LaserCrashedIntoPiece;
         else if (orientations.length == 0) laserShot.stop();
         else if (orientations.length == 1) laserShot.setOrientation(orientations[0]);
@@ -166,9 +200,6 @@ public class BoardVerifier {
         }
     }
 
-    private boolean isPieceHit(LaserShot shot) {
-        return configuration.isOccupied(shot.getCoordinates());
-    }
 
     private boolean isOutOfBounds(LaserShot shot) {
         return configuration.isOutOfBounds(shot.getCoordinates());

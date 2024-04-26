@@ -1,5 +1,7 @@
 package Main.Pieces;
 
+import Main.Pieces.Pieces.*;
+
 import java.lang.reflect.InvocationTargetException;
 
 public class PieceFactory {

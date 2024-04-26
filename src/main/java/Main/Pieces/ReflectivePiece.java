@@ -1,20 +1,14 @@
 package Main.Pieces;
 
-import Main.Orientation;
-import com.fasterxml.jackson.annotation.*;
+import Main.Orientations.*;
 
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
-@JsonSubTypes({
-        @JsonSubTypes.Type(value = DoubleMirror.class, name = "DoubleMirror"),
-        @JsonSubTypes.Type(value = TargetAndMirror.class, name = "TargetAndMirror"),
-        @JsonSubTypes.Type(value = BeamSplitter.class, name = "BeamSplitter") }
-)
+
 
 public abstract class ReflectivePiece extends Piece {
-    @JsonCreator
-    public ReflectivePiece(@JsonProperty("isMovable") boolean isMovable,@JsonProperty("isRotatable") boolean isRotatable) {
+
+    public ReflectivePiece (boolean isMovable, boolean isRotatable) {
         super(isMovable, isRotatable);
     }
-
-    protected abstract Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation);
+    protected abstract Orientation Reflect(Orientation sideOrPieceOrientation, Orientation laserOrientation);
 }
+

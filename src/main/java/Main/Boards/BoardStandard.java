@@ -1,19 +1,28 @@
-package Main;
+package Main.Boards;
 
+import Main.MoveStatusCode;
+import Main.Orientations.*;
 import Main.Pieces.Piece;
+import Main.Pieces.Pieces.LaserPiece;
+import Main.Point;
+import Main.Verifier.LaserShot;
 
-import java.awt.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class Board {
+import static Main.GameMode.StandardMode;
+
+public class BoardStandard extends Board {
 
     private final List<PieceOnBoard> board = new ArrayList<>();
     private final int size = 5;
-    public final static Orientation DEFAULT_ORIENTATION = Orientation.DOWN;
+    public final static Orientation DEFAULT_ORIENTATION = new Orientation(OrientationENUM.DOWN.degrees);
 
-    public boolean isOutOfBounds(int x, int y) {
+
+
+    public boolean isOutOfBounds(double x, double y) {
         return x < 0 || x >= size || y < 0 || y >= size;
     }
 
@@ -21,7 +30,7 @@ public class Board {
         return isOutOfBounds(point.x, point.y);
     }
 
-    public boolean isOccupied(int x, int y) {
+    public boolean isOccupied(double x, double y) {
         return getPieceOnBoard(x, y) != null;
     }
 
@@ -34,14 +43,14 @@ public class Board {
         return board.stream().map(pieceOnBoard -> pieceOnBoard.piece).collect(Collectors.toList());
     }
 
-    public MoveStatusCode placePiece(Piece piece, Orientation orientation, int x, int y) {
+    public MoveStatusCode placePiece(Piece piece, Orientation orientation, double x, double y) {
         boolean isOutOfBounds = isOutOfBounds(x, y);
         if (isOutOfBounds) return MoveStatusCode.OutOfBounds;
 
         boolean isPositionOccupied = getPieceOnBoard(x, y) != null;
         if (isPositionOccupied) return MoveStatusCode.OccupiedPosition;
 
-        Point point = positionOfPiece(piece);
+        Point point = getPositionOfPiece(piece);
         boolean isPieceOnBoard = (point != null);
 
         if (isPieceOnBoard) {
@@ -57,7 +66,7 @@ public class Board {
     public MoveStatusCode rotatePiece(Piece piece, Orientation orientation) {
         if (!piece.getIsRotatable()) return MoveStatusCode.NonRotatablePiece;
 
-        Point point = positionOfPiece(piece);
+        Point point = getPositionOfPiece(piece);
         if (point == null) return MoveStatusCode.PieceNotOnBoard;
 
         PieceOnBoard pieceOnBoard = getPieceOnBoard(point);
@@ -66,11 +75,11 @@ public class Board {
         return MoveStatusCode.OK;
     }
 
-    public MoveStatusCode placePiece(Piece piece, int x, int y) {
+    public MoveStatusCode placePiece(Piece piece, double x, double y) {
         return placePiece(piece, DEFAULT_ORIENTATION, x, y);
     }
 
-    public Point positionOfPiece(Piece piece) {
+    public Point getPositionOfPiece(Piece piece) {
         for (PieceOnBoard pieceOnBoard : board) {
             if (pieceOnBoard.piece == piece) return pieceOnBoard.getPosition();
         }
@@ -84,15 +93,15 @@ public class Board {
         return null;
     }
 
-    private void removePieceAt(Point point) {
+    public void removePieceAt(Point point) {
         board.removeIf(pieceOnBoard -> pieceOnBoard.getPosition().equals(point));
     }
 
-    public void removePieceAt(int x, int y) {
+    public void removePieceAt(double x, double y) {
         removePieceAt(new Point(x, y));
     }
 
-    public Piece getPiece(int x, int y) {
+    public Piece getPiece(double x, double y) {
         PieceOnBoard pieceOnBoard = getPieceOnBoard(x, y);
         if (pieceOnBoard == null) return null;
         return pieceOnBoard.piece;
@@ -102,7 +111,7 @@ public class Board {
         return getPiece(point.x, point.y);
     }
 
-    private PieceOnBoard getPieceOnBoard(int x, int y) {
+    private PieceOnBoard getPieceOnBoard(double x, double y) {
         for (PieceOnBoard pieceOnBoard : board) {
             if (pieceOnBoard.x == x && pieceOnBoard.y == y) return pieceOnBoard;
         }
@@ -114,23 +123,33 @@ public class Board {
     }
 
     public Orientation getOrientationOf(Piece piece) {
-        Point point = positionOfPiece(piece);
+        Point point = getPositionOfPiece(piece);
         return getPieceOnBoard(point).orientation;
+    }
+
+    @Override
+    public Orientation[] getOrientationsAfterPieceIsHit(Piece piece, LaserShot laserShot) {
+        return piece.hitByLaser(StandardMode, getOrientationOf(piece), laserShot.getOrientation());
+    }
+
+    @Override
+    public Point getLasersFirstPosition(LaserPiece laserPiece) {
+        return getPositionOfPiece(laserPiece);
     }
 
     @Override
     public String toString() {
         PieceOnBoard[][] boardArray = new PieceOnBoard[size][size];
         for (PieceOnBoard pieceOnBoard : board) {
-            boardArray[4-pieceOnBoard.y][pieceOnBoard.x] = pieceOnBoard;
+            boardArray[4-(int) pieceOnBoard.y][(int) pieceOnBoard.x] = pieceOnBoard;
         }
 
         StringBuilder sb = new StringBuilder();
         sb.append("Board:\n");
-        for (int y = 0; y < size; y++) {
+        for (double y = 0; y < size; y++) {
             sb.append(4-y).append(" ");
-            for (int x = 0; x < size; x++) {
-                PieceOnBoard pieceOnBoard = boardArray[y][x];
+            for (double x = 0; x < size; x++) {
+                PieceOnBoard pieceOnBoard = boardArray[(int) y][(int) x];
                 sb.append(pieceOnBoard == null ? " " : pieceOnBoard.piece.getClass().getSimpleName().charAt(0));
                 sb.append(" ");
             }
@@ -140,13 +159,21 @@ public class Board {
         return sb.toString();
     }
 
-    private static class PieceOnBoard {
+
+
+
+
+
+
+
+
+    static class PieceOnBoard {
 
         Piece piece;
         private Orientation orientation;
 
-        private int x;
-        private int y;
+        private double x;
+        private double y;
 
         public Point getPosition() {
             return new Point(x, y);
@@ -158,7 +185,7 @@ public class Board {
                     "PieceOnBoard: " + piece.getClass();
         }
 
-        public PieceOnBoard(int x, int y, Piece piece, Orientation orientation) {
+        public PieceOnBoard(double x, double y, Piece piece, Orientation orientation) {
             this.x = x;
             this.y = y;
             this.piece = piece;

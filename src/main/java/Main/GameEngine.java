@@ -1,5 +1,7 @@
 package Main;
 
+import Main.Boards.Board;
+import Main.Boards.Board;
 import Main.Campaign.Campaign;
 import Main.Verifier.*;
 import Main.Level.Level;
@@ -16,13 +18,13 @@ public class GameEngine {
     private Level level;
     private Board configuration;
     private List<Piece> inventory;
-    private GameModes gameMode;
+    private GameMode gameMode;
     private Campaign campaign;
 
     public GameModeResult checkLevel() {
-        if (this.gameMode == GameModes.CampaignMode) {
+        if (this.gameMode == GameMode.CampaignMode) {
             return checkLevelCampaignMode();
-        } else if (this.gameMode == GameModes.SpecificLevelMode) {
+        } else if (this.gameMode == GameMode.SpecificLevelMode) {
             return checkLevelSpecificMode();
         }
             else {
@@ -87,27 +89,27 @@ public class GameEngine {
         this.level = level;
     }
 
-    public void setGameMode(GameModes gameMode) {
+    public void setGameMode(GameMode gameMode) {
         this.gameMode = gameMode;
     }
 
-    public void selectGameMode(GameModes gameMode, Campaign campaign) {
+    public void selectGameMode(GameMode gameMode, Campaign campaign) {
         this.gameMode = gameMode;
         this.campaign = campaign;
         this.level = this.campaign.getLevel(1);
     }
 
-    public void selectGameMode(GameModes gameMode, Level level) {
+    public void selectGameMode(GameMode gameMode, Level level) {
         this.gameMode = gameMode;
         this.level = level;
     }
 
-    public void selectGameMode(GameModes gameMode, Difficulty difficulty) {
+    public void selectGameMode(GameMode gameMode, Difficulty difficulty) {
         this.gameMode = gameMode;
         this.level = PredefinedLevels.getRandomLevelOfDifficulty(difficulty);
     }
 
-    public GameModes getGameMode() {
+    public GameMode getGameMode() {
         return this.gameMode;
     }
 

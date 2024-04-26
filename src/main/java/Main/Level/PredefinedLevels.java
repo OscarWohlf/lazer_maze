@@ -1,7 +1,7 @@
 package Main.Level;
 
 import Main.Difficulty;
-import Main.Orientation;
+import Main.Orientations.*;
 import Main.Pieces.*;
 import java.util.ArrayList;
 import java.util.List;

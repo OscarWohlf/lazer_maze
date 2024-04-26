@@ -1,5 +1,7 @@
 package Main;
 
+import Main.Boards.Board;
+import Main.Boards.Board;
 import Main.Campaign.Campaign;
 import Main.Level.Level;
 import Main.Pieces.Piece;
@@ -18,7 +20,7 @@ public class GameData {
     private List<Piece> inventory;
 
     @JsonProperty("gameMode")
-    private GameModes gameMode;
+    private GameMode gameMode;
 
     @JsonProperty("campaign")
     private Campaign campaign;
@@ -27,7 +29,7 @@ public class GameData {
     public GameData(@JsonProperty("level") Level level,
                     @JsonProperty("configuration") Board configuration,
                     @JsonProperty("inventory") List<Piece> inventory,
-                    @JsonProperty("gameMode") GameModes gameMode,
+                    @JsonProperty("gameMode") GameMode gameMode,
                     @JsonProperty("campaign") Campaign campaign) {
         this.level = level;
         this.configuration = configuration;
@@ -60,7 +62,7 @@ public class GameData {
         this.inventory = inventory;
     }
 
-    public GameModes getGameMode() {
+    public GameMode getGameMode() {
         return gameMode;
     }
 

@@ -1,4 +1,6 @@
 package Main;
+import Main.Boards.Board;
+import Main.Boards.Board;
 import Main.Campaign.Campaign;
 import Main.Level.Level;
 import Main.Pieces.Piece;
@@ -14,7 +16,7 @@ public class JsonFileWriter {
         this.fileName = fileName;
     }
 
-    public void setGameData(Level level, Board configuration, List<Piece> inventory, GameModes gameMode, Campaign campaign) {
+    public void setGameData(Level level, Board configuration, List<Piece> inventory, GameMode gameMode, Campaign campaign) {
         this.gameData = new GameData(level,configuration,inventory,gameMode,campaign);
     }
     public void write() throws IOException {

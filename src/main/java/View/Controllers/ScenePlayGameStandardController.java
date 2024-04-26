@@ -1,16 +1,18 @@
 package View.Controllers;
 
-import Main.Board;
+import Main.*;
+import Main.Boards.*;
 import Main.GameEngine;
 import Main.GameModeResult;
 import Main.Level.Level;
-import Main.Orientation;
+import Main.Orientations.*;
 import Main.Pieces.Piece;
-import Main.Pieces.TargetAndMirror;
+
+
+
 import View.Views.ScenePlayGameStandard;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
-import javafx.event.ActionEvent;
 import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -18,9 +20,11 @@ import javafx.scene.input.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.shape.Rectangle;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+
+import static Main.Orientations.OrientationENUM.*;
+
 
 public class ScenePlayGameStandardController {
     private GameEngine gameEngine;
@@ -36,6 +40,7 @@ public class ScenePlayGameStandardController {
         gameEngine = new GameEngine();
         gameEngine.setLevel(level);
         board = level.getInitialBoard();
+
         gameEngine.setConfiguration(board);
     }
 
@@ -135,14 +140,20 @@ public class ScenePlayGameStandardController {
 
 
     public void matchPictureWithPieceOrientation(ImageView imageView, Piece piece) {
-        switch (board.getOrientationOf(piece)) {
-            case LEFT:
+
+        Orientation orientation = board.getOrientationOf(piece);
+
+        if
+
+
+        switch ((int) orientation.degrees) {
+            case ((int) LEFT.degrees):
                 imageView.setRotate((imageView.getRotate() + 90) % 360);
                 break;
-            case UP:
+            case UP.degrees:
                 imageView.setRotate((imageView.getRotate() + 180) % 360);
                 break;
-            case RIGHT:
+            case RIGHT.degrees:
                 imageView.setRotate((imageView.getRotate() - 90) % 360);
                 break;
             default:

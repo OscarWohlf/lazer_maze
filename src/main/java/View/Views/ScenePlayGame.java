@@ -1,8 +1,10 @@
 package View.Views;
 
 import Main.Campaign.Campaign;
-import Main.Orientation;
+import Main.Orientations.*;
 import Main.Pieces.*;
+import Main.Pieces.Pieces.LaserPiece;
+import Main.Point;
 import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
@@ -28,7 +30,6 @@ import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
 import javafx.util.Duration;
 
-import java.awt.*;
 import java.util.List;
 
 
@@ -280,7 +281,7 @@ public class ScenePlayGame {
 
         for (Piece piece : controller.getBoard().getPiecesOnBoard())
             if (piece instanceof LaserPiece) {
-                Point laserPiecePoint = controller.getBoard().positionOfPiece(piece);
+                Point laserPiecePoint = controller.getBoard().getPositionOfPiece(piece);
                 System.out.println(laserPiecePoint);
                 Point laserPiecePointPixels = gridCoordinatesToPixels(laserPiecePoint.y, laserPiecePoint.x, pieceSize);
                 System.out.println(laserPiecePointPixels);
@@ -292,7 +293,7 @@ public class ScenePlayGame {
             }
     }
 
-    private Point gridCoordinatesToPixels(int row, int col, double pieceSize) {
+    private Point gridCoordinatesToPixels(double row, double col, double pieceSize) {
         double squareSize = laserGameBoard.getWidth() / 5;
         double x = col * squareSize + squareSize / 2 - pieceSize / 2;
         double y = (4 - row) * squareSize + (squareSize - pieceSize) / 2;

@@ -3,7 +3,7 @@ package View.Views;
 import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Difficulty;
-import Main.GameModes;
+import Main.GameMode;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 
@@ -17,13 +17,10 @@ import javafx.collections.FXCollections;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -279,7 +276,7 @@ public class LevelChoosePane extends AnchorPane {
             Campaign selectedCampaign = campaignComboBox.getTypedValue();
             GameState gameState = new GameState();
             gameState.setCampaign(selectedCampaign);
-            controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
+            controller.getGameEngine().selectGameMode(GameMode.CampaignMode, selectedCampaign);
             Level firstCampaignLevel = controller.getGameEngine().getLevel();
             ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(firstCampaignLevel), gameState);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
@@ -294,7 +291,7 @@ public class LevelChoosePane extends AnchorPane {
 
         difficultyRandomComboBox.setOnAction(event -> {
             Difficulty selectedDifficulty = difficultyRandomComboBox.getTypedValue();
-            controller.getGameEngine().selectGameMode(GameModes.RandomLevelMode, selectedDifficulty);
+            controller.getGameEngine().selectGameMode(GameMode.RandomLevelMode, selectedDifficulty);
             Level randomLevel = controller.getGameEngine().getLevel();
             ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(randomLevel), gameState);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
