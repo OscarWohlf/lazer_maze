@@ -7,7 +7,7 @@ import java.lang.reflect.InvocationTargetException;
 public class PieceFactory {
 
 
-    public static Piece StringToPiece(String PieceName, boolean isMovable, boolean isRotatable, boolean MustBeHit) {
+    public static Piece stringToPiece(String PieceName, boolean isMovable, boolean isRotatable, boolean MustBeHit) {
         Piece piece;
 
         switch (PieceName) {
@@ -37,8 +37,12 @@ public class PieceFactory {
     }
 
 
-    public static Piece StringToPiece(String pieceName) {
-        return StringToPiece(pieceName,true,true,false);
+    public static Piece stringToPiece(String pieceName) {
+        return stringToPiece(pieceName,true,true,false);
+    }
+
+    public static Piece stringToPiece_MustBeHitTrue(String pieceName) {
+        return stringToPiece(pieceName,true,true,true);
     }
 
 
@@ -61,11 +65,11 @@ public class PieceFactory {
 
 
     public static Piece StringToPieceNonRotatablePiece(String pieceName) {
-        return StringToPiece(pieceName,false,false,false);
+        return stringToPiece(pieceName,false,false,false);
     }
 
     public static Piece StringToPieceNonMoveablePiece(String pieceName) {
-        return StringToPiece(pieceName,false,false,false);
+        return stringToPiece(pieceName,false,false,false);
     }
 
 

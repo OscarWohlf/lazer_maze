@@ -34,7 +34,7 @@ public class MoveAndRotatePiecesSandbox {
 
     @And("a PIECE_ONE that is of type {string}")
     public void aPIECE_ONEThatIsOfType(String pieceType) {
-        PIECE_ONE = PieceFactory.StringToPiece(pieceType);
+        PIECE_ONE = PieceFactory.stringToPiece(pieceType);
     }
 
     @When("player tries to place PIECE_ONE at board position x={string}, y={string}")
@@ -68,7 +68,7 @@ public class MoveAndRotatePiecesSandbox {
     @And("a PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string}")
     public void aPIECE_ONEThatIsOfTypeThatIsPlacedOnTheBoardWithPositionXY(String pieceType, String x, String y) {
         Point coordinate = new Point(parseDouble(x),parseDouble(y));
-        PIECE_ONE = PieceFactory.StringToPiece(pieceType);
+        PIECE_ONE = PieceFactory.stringToPiece(pieceType);
         board.placePiece(PIECE_ONE,coordinate);
 
     }
@@ -95,7 +95,7 @@ public class MoveAndRotatePiecesSandbox {
     @And("a PIECE_TWO that is a type of {string} on position x={string}, y={string}")
     public void aPIECE_TWOThatIsATypeOfOnPositionXY(String pieceType, String x, String y) {
         Point coordinate = new Point(parseDouble(x),parseDouble(y));
-        PIECE_TWO = PieceFactory.StringToPiece(pieceType);
+        PIECE_TWO = PieceFactory.stringToPiece(pieceType);
         board.placePiece(PIECE_TWO, coordinate);
     }
 
@@ -113,7 +113,7 @@ public class MoveAndRotatePiecesSandbox {
     @And("a PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string} and with orientation = {string}")
     public void aPIECE_ONEThatIsOfTypeThatIsPlacedOnTheBoardWithPositionXYAndWithOrientation(String pieceType, String x, String y, String orientation) {
 
-        PIECE_ONE = PieceFactory.StringToPiece(pieceType);
+        PIECE_ONE = PieceFactory.stringToPiece(pieceType);
         Point coordinate = new Point(parseDouble(x),parseDouble(y));
         board.placePiece(PIECE_ONE, new Orientation(parseDouble(orientation)) ,coordinate);
 

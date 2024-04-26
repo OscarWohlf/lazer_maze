@@ -5,6 +5,7 @@ import Main.Boards.*;
 import Main.GameMode;
 
 import Main.Orientations.Orientation;
+import Main.Pieces.AreaPiece;
 import Main.Pieces.NotATokenPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.Pieces.LaserPiece;
@@ -68,7 +69,10 @@ public class BoardVerifier {
     }
 
     private static VerificationStatusCode compareStatusCodes(VerificationStatusCode pathVerificationStatusCode, VerificationStatusCode expandLaserStatusCode) {
-        return pathVerificationStatusCode == VerificationStatusCode.Ok ? expandLaserStatusCode : pathVerificationStatusCode;
+
+        VerificationStatusCode dab = pathVerificationStatusCode == VerificationStatusCode.Ok ? expandLaserStatusCode : pathVerificationStatusCode;
+
+        return dab;
     }
 
     private VerificationStatusCode verifyPath() {
@@ -144,6 +148,7 @@ public class BoardVerifier {
         for (LaserShot laserShot : laserShots) {
             if (!laserShot.isMoving()) continue;
 
+            System.out.println(laserShot.getX() + " " + laserShot.getY());
             laserShot.moveLaserShot();
             recordHistory(laserShot);
 
@@ -152,10 +157,16 @@ public class BoardVerifier {
             }
 
 
+
             Piece piece = configuration.getPiece(laserShot.getCoordinates());
+
+            if (piece instanceof  LaserPiece) {
+                System.out.println("heym");
+            }
+
             boolean isPieceHit = piece != null;
             boolean wasPieceHitLast = (piece == laserShot.getLastPieceHit());
-            if (isPieceHit & !wasPieceHitLast && !NotATokenPiece.class.isAssignableFrom(piece.getClass())) {
+            if (isPieceHit & !wasPieceHitLast && !(piece instanceof AreaPiece)) {
                 VerificationStatusCode result = pieceHit(piece,laserShot, newLaserShots);
                 if (result != VerificationStatusCode.Ok) return result;
             }

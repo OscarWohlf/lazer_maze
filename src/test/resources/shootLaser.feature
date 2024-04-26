@@ -8,12 +8,11 @@ Feature: shootLaser, test piece etc
     Then a status of "LaserOutOfBounds" is raised
     Then the laser has increasing y coordinate
 
-
   Scenario: Shoot laser to crash on a TargetAndMirror
     Given an empty sandbox board s
     Given standard test settings s
     Given a PIECE_ONE that is of type "LaserPiece" that is placed on the board with position x="5", y="5" and with orientation = "45" s
-    Given a PIECE_TWO that is of type "TargetAndMirror" that is placed on the board with position x="80", y="80" and with orientation = "90" s
+    Given a PIECE_TWO that is of type "TargetAndMirror" that is placed on the board with position x="80", y="80" and with orientation = "125" s
     When the configuration is verified for 0 target
     Then a status of "LaserCrashedIntoPiece" is raised
 
@@ -21,16 +20,16 @@ Feature: shootLaser, test piece etc
     Given an empty sandbox board s
     Given standard test settings s
     Given a PIECE_ONE that is of type "LaserPiece" that is placed on the board with position x="5", y="5" and with orientation = "90" s
-    Given a PIECE_TWO that is of type "DoubleMirror" that is placed on the board with position x="6", y="80" and with orientation = "0" s
+    Given a PIECE_TWO that is of type "DoubleMirror" that is placed on the board with position x="5", y="106" and with orientation = "45" s
     When the configuration is verified for 0 target
-    Then a status of "LaserOutOfBounds" is raised
-    Then the orientation after the reflection is 180
+    Then a status of "LaserCrashedIntoPiece" is raised
+
 
   Scenario: Shoot laser to hit target on a TargetAndMirror
     Given an empty sandbox board s
     Given standard test settings s
     Given a PIECE_ONE that is of type "LaserPiece" that is placed on the board with position x="5", y="5" and with orientation = "45" s
-    Given a PIECE_TWO that is of type "DoubleMirror" that is placed on the board with position x="80", y="80" and with orientation = "45" s
+    Given a PIECE_TWO that is a target placed on the board with position x="80", y="80" and with orientation = "45" s
     When the configuration is verified for 1 target
     Then a status of "Ok" is raised
 

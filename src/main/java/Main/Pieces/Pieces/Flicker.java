@@ -2,12 +2,13 @@ package Main.Pieces.Pieces;
 
 import Main.GameMode;
 import Main.Orientations.Orientation;
+import Main.Pieces.AreaPiece;
 import Main.Pieces.NotATokenPiece;
 import Main.Shapes.SegmentType;
 
 import static Main.GameMode.SandboxMode;
 
-public class Flicker extends NotATokenPiece {
+public class Flicker extends NotATokenPiece implements AreaPiece {
 
 
     public Flicker() {

@@ -2,6 +2,7 @@ package Main.Pieces.Pieces;
 
 import Main.GameMode;
 import Main.Orientations.Orientation;
+import Main.Pieces.AreaPiece;
 import Main.Pieces.Piece;
 import Main.Shapes.SegmentType;
 

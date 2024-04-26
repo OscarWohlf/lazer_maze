@@ -1,19 +1,21 @@
 package MainStepsforSandbox;
 
 
+
+import Main.*;
+
 import Main.Boards.SandboxBoard;
-import Main.MoveStatusCode;
-import Main.MoveStatusCodeFactory;
 import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
-import Main.Point;
-import Main.Verifier.*;
-import io.cucumber.java.en.And;
+import Main.Pieces.Pieces.TargetAndMirror;
+import Main.Verifier.BoardVerifier;
+import Main.Verifier.LaserFragment;
+import Main.Verifier.LaserShot;
+import Main.Verifier.VerificationResult;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-
 import static Main.Settings.getSettings;
 import static Main.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCode;
 import static java.lang.Double.parseDouble;
@@ -48,7 +50,7 @@ public class ShootLaserSandbox {
 
     @Given("a PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string} and with orientation = {string} s")
     public void aPIECE_ONEThatIsOfTypeThatIsPlacedOnTheBoardWithPositionXYAndWithOrientationS(String pieceType, String x, String y, String orientation) {
-        PIECE_ONE = PieceFactory.StringToPiece(pieceType);
+        PIECE_ONE = PieceFactory.stringToPiece(pieceType);
         Point coordinate = new Point(parseDouble(x),parseDouble(y));
         configuration.placePiece(PIECE_ONE, new Orientation(parseDouble(orientation)) ,coordinate);
     }
@@ -64,30 +66,30 @@ public class ShootLaserSandbox {
     @Then("a status of {string} is raised")
     public void aStatusOfIsRaised(String status) {
 
-        assertEquals(result.statusCode, stringToLaserStatusCode(status));
+        assertEquals(stringToLaserStatusCode(status),result.statusCode);
     }
 
     @Then("the laser has increasing y coordinate")
     public void theLaserHasIncreasingYCoordinate() {
 
         double y1 = result.laser.getFragments()[0].getTrace().get(1);
-        double y2 = result.laser.getFragments()[0].getTrace().get(2);
-
+        double y2 = result.laser.getFragments()[0].getTrace().get(3);
         assertTrue(y1 < y2);
 
     }
 
     @Given("a PIECE_TWO that is of type {string} that is placed on the board with position x={string}, y={string} and with orientation = {string} s")
     public void aPIECE_TWOThatIsOfTypeThatIsPlacedOnTheBoardWithPositionXYAndWithOrientationS(String pieceType, String x, String y, String orientation) {
-        PIECE_TWO = PieceFactory.StringToPiece(pieceType);
+        PIECE_TWO = PieceFactory.stringToPiece(pieceType);
         Point coordinate = new Point(parseDouble(x),parseDouble(y));
         configuration.placePiece(PIECE_TWO, new Orientation(parseDouble(orientation)) ,coordinate);
     }
 
 
-
-
-
-
-
+    @Given("a PIECE_TWO that is a target placed on the board with position x={string}, y={string} and with orientation = {string} s")
+    public void aPIECE_TWOThatIsATargetPlacedOnTheBoardWithPositionXYAndWithOrientationS(String x, String y, String orientation) {
+        PIECE_TWO = new TargetAndMirror(false,false,true);
+        Point coordinate = new Point(parseDouble(x),parseDouble(y));
+        configuration.placePiece(PIECE_TWO, new Orientation(parseDouble(orientation)) ,coordinate);
+    }
 }

@@ -4,7 +4,6 @@ import Main.GameMode;
 import Main.Orientations.Orientation;
 import Main.Pieces.Pieces.Checkpoint;
 import Main.Pieces.Pieces.LaserPiece;
-import Main.Pieces.Pieces.NotATokenPiece;
 import Main.Shapes.SegmentType;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;

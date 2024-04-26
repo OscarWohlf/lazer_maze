@@ -2,6 +2,7 @@ package Main.Pieces.Pieces;
 
 import Main.GameMode;
 import Main.Orientations.*;
+import Main.Pieces.NotATokenPiece;
 import Main.Shapes.SegmentType;
 
 public class CellBlocker extends NotATokenPiece {
