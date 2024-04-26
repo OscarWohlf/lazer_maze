@@ -24,20 +24,23 @@ public class ScenePlayGameStandard extends ScenePlayGame {
 
     public ScenePlayGameStandard(Stage primaryStage, ScenePlayGameStandardController controller) {
         super(primaryStage, controller);
-        scenePlayGameStandard = createScenePlayGameStandard();
+        laserGameBoard = createCenterPane();
+        this.setCenter(laserGameBoard);
+
+
+
     }
 
     private Scene createScenePlayGameStandard() {
         scenePlayGameStandard = createScenePlayGame();
         laserGameBoard = createCenterPane();
-        BorderPane root = (BorderPane) scenePlayGameStandard.getRoot();
 
         controller.setScenePlayGameStandard(this);
 
-        root.setCenter(laserGameBoard);
-        root.setTop(topPane());
-        root.setBottom(bottomPane());
-        root.setRight(rightPane());
+        this.setCenter(laserGameBoard);
+        topPane();
+        bottomPane();
+        rightPane();
         configureSizeOfWindow();
 
         primaryStage.show();
@@ -47,12 +50,12 @@ public class ScenePlayGameStandard extends ScenePlayGame {
 
 
     private StackPane createCenterPane() {
-        GridPane root = new GridPane();
+        GridPane GridPaneRoot = new GridPane();
         final int size = 5;
 
-        StackPane stackPane = new StackPane();
-        stackPane.getChildren().add(root);
-        stackPane.setPrefSize(650, 650);
+        StackPane stackPaneRoot = new StackPane();
+        stackPaneRoot.getChildren().add(GridPaneRoot);
+        stackPaneRoot.setPrefSize(650, 650);
 
         Rectangle[][] squares = new Rectangle[size][size];
         for (int row = 0; row < size; row++) {
@@ -60,12 +63,12 @@ public class ScenePlayGameStandard extends ScenePlayGame {
                 int adjustedCol = 4 - col;
                 Rectangle square = new Rectangle();
                 styleOfSquaresOnBoard(square);
-                root.add(square, row, col);
+                GridPaneRoot.add(square, row, col);
                 squares[row][col] = square;
                 square.setWidth(100);
                 square.setHeight(100);
 
-                checkForDragAndDropFromInventory(row, 4-col, square, root);
+                checkForDragAndDropFromInventory(row, 4-col, square, GridPaneRoot);
 
                 if (controller.isThereAPieceAt(row, adjustedCol)) {
                     Piece piece = controller.getBoard().getPiece(row, adjustedCol);
@@ -87,24 +90,24 @@ public class ScenePlayGameStandard extends ScenePlayGame {
                             StackPane stackpanes = makeIndicatorForTargetAndMirrorPieces(imageView);
                             alignStackPane(stackpanes);
                             fitImagesToSquares(square, imageView);
-                            root.add(stackpanes, row, col);
+                            GridPaneRoot.add(stackpanes, row, col);
 
                         } else {
                             alignImageView(imageView);
                             fitImagesToSquares(square, imageView);
-                            root.add(imageView, row, col);
+                            GridPaneRoot.add(imageView, row, col);
                         }
 
                     } else {
                         alignImageView(imageView);
                         fitImagesToSquares(square, imageView);
-                        root.add(imageView, row, col);
+                        GridPaneRoot.add(imageView, row, col);
                     }
                 }
             }
         }
 
-        return stackPane;
+        return stackPaneRoot;
     }
 
 

@@ -6,9 +6,7 @@ import Main.GameModeStatusCode;
 import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
-import View.Controllers.InfoLabel;
-import View.Controllers.SceneLevelChooseController;
-import View.Controllers.ScenePlayGameStandardController;
+import View.Controllers.*;
 import View.GameState;
 import javafx.animation.*;
 import javafx.geometry.Insets;
@@ -20,51 +18,62 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.image.Image;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
+import javafx.util.Duration;
+
 import java.util.List;
 import java.util.Optional;
 
 
-public class ScenePlayGame {
+public class ScenePlayGame extends BorderPane {
     protected Stage primaryStage;
     protected Scene scenePlayGame;
     protected StackPane laserGameBoard;
     protected StackPane laserGameSandbox;
     protected ScenePlayGameStandardController controller;
-    protected final int width = 1000;
-    protected final int height = 800;
+    protected final static int width = 1000;
+    protected final static int height = 800;
     private Laser laser;
     private Canvas laserCanvas;
+
 
     public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller) {
         this.primaryStage = primaryStage;
         this.controller = controller;
-        this.laserGameBoard = new StackPane();
-        this.laserGameSandbox = new StackPane();
+        laserGameBoard = new StackPane();
+        laserGameSandbox = new StackPane();
         scenePlayGame = createScenePlayGame();
+
+        this.setPrefWidth(width);
+        this.setPrefHeight(height);
+        this.setOnMouseClicked(event -> removeLaser());
+
+        bottomPane();
+        topPane();
+        rightPane();
+
+
+
+
+        CustomBackGrounds.createPlayGameBackground(this);
+
         controller.setOriginalPiecesOnBoard(controller.getBoard().getPiecesOnBoard());
     }
 
     protected Scene createScenePlayGame() {
-        scenePlayGame = new Scene(new BorderPane(), width, height);
-        primaryStage.setScene(scenePlayGame);
-        BorderPane root = (BorderPane) scenePlayGame.getRoot();
 
-        root.setOnMouseClicked(event -> removeLaser());
 
-        HBox cards = bottomPane();
-        HBox info = topPane();
-        VBox actions = rightPane();
+        bottomPane();
+        topPane();
+        rightPane();
 
-        root.setTop(info);
-        root.setCenter(laserGameBoard);
-        root.setBottom(cards);
-        root.setRight(actions);
+        this.setCenter(laserGameBoard);
 
         configureSizeOfWindow();
 
@@ -109,35 +118,36 @@ public class ScenePlayGame {
         imageView.setEffect(borderEffect);
     }
 
-    protected HBox topPane() {
+    protected void topPane() {
         HBox hb = new HBox();
 
         Button backButton = createReturnButton();
 
-        Label levelLabel = createLevelInfo();
+        InfoLabel levelLabel = createLevelInfo();
 
-        Label targetsToBeHitLabel = createTargetsInfo();
+        InfoLabel targetsToBeHitLabel = createTargetsInfo();
 
-        Label elapsedTimeLabel = createTimer();
+        InfoLabel elapsedTimeLabel = createTimer();
 
         hb.setAlignment(Pos.CENTER);
         hb.getChildren().addAll(backButton, levelLabel, targetsToBeHitLabel, elapsedTimeLabel);
-        return hb;
+
+        this.setTop(hb);
     }
 
-    protected Label createTargetsInfo() {
+    protected InfoLabel createTargetsInfo() {
         int targetsToBeHitNum = controller.getGameEngine().getLevel().getTargetsToHit();
         String targetsString = "Targets to hit: " + targetsToBeHitNum;
-        Label targetsToBeHitLabel = new Label(targetsString);
-        targetsToBeHitLabel.setStyle("-fx-font-size: 22px");
+        InfoLabel targetsToBeHitLabel = new InfoLabel(targetsString);
+        targetsToBeHitLabel.setLabelFont(22);
 
         HBox.setMargin(targetsToBeHitLabel, new Insets(20));
         return targetsToBeHitLabel;
     }
 
-    protected static Label createTimer() {
+    protected static InfoLabel createTimer() {
         long startTime = System.nanoTime();
-        Label elapsedTimeLabel = new Label();
+        InfoLabel elapsedTimeLabel = new InfoLabel("");
         AnimationTimer timer = new AnimationTimer() {
             @Override
             public void handle(long now) {
@@ -151,11 +161,13 @@ public class ScenePlayGame {
         return elapsedTimeLabel;
     }
 
-    protected Label createLevelInfo() {
+    protected InfoLabel createLevelInfo() {
         int levelNum = controller.getGameEngine().getLevel().getId();
         String levelString = "Level " + levelNum;
-        Label levelLabel = new Label(levelString);
-        levelLabel.setStyle("-fx-font-size: 22px");
+        InfoLabel levelLabel = new InfoLabel(levelString);
+
+        levelLabel.setLabelFont(22);
+
         HBox.setMargin(levelLabel, new Insets(20));
         return levelLabel;
     }
@@ -172,7 +184,7 @@ public class ScenePlayGame {
         return backButton;
     }
 
-    protected HBox bottomPane() {
+    protected void bottomPane() {
         HBox inventory = new HBox();
         double maxHeight = 75.0;
         double maxWidth = 75.0;
@@ -188,16 +200,17 @@ public class ScenePlayGame {
             imageView.setOnDragDetected(event -> {
                 controller.pieceMoveFromInventory(imageView, event, finalI);
             });
-
             inventory.getChildren().add(imageView);
+
+
         }
 
         inventory.setAlignment(Pos.CENTER);
         BorderPane.setMargin(inventory, new Insets(10, 0, 10, 0));
-        return inventory;
+        this.setBottom(inventory);
     }
 
-    protected VBox rightPane() {
+    protected void rightPane() {
         VBox actions = new VBox();
 
         Button returnToInventory = returnPiecesToInventory();
@@ -210,9 +223,9 @@ public class ScenePlayGame {
         actions.setAlignment(Pos.CENTER);
         actions.getChildren().addAll(returnToInventory, shootLaser, currentLivesLabel);
 
-        BorderPane.setMargin(actions, new Insets(0, 10, 0, 0));
+        setMargin(actions, new Insets(0, 10, 0, 0));
+        this.setRight(actions);
 
-        return actions;
     }
 
     protected InfoLabel currentLivesIfCampaignMode() {
@@ -220,17 +233,17 @@ public class ScenePlayGame {
         InfoLabel livesLabel = new InfoLabel("");
         if (campaign != null) {
             int currentLives = campaign.getLives();
-            livesLabel = new InfoLabel("Lives: " + currentLives);
+            livesLabel.setText("Lives: " + currentLives);
             return livesLabel;
         } else {
-            InfoLabel emptyLabel = new InfoLabel("");
-            return emptyLabel;
+            return livesLabel;
         }
     }
 
 
     protected Button getShootLaser() {
-        Button shootLaser = new Button("Shoot laser!");
+        LaserGameButtons shootLaser = new LaserGameButtons("Shoot laser!");
+        shootLaser.setPrefWidth(150);
         shootLaser.setOnAction(event -> {
             if (laserCanvas != null) {
                 laserGameBoard.getChildren().remove(laserCanvas);
@@ -250,13 +263,11 @@ public class ScenePlayGame {
         return shootLaser;
     }
 
-    protected Button returnPiecesToInventory() {
-        Button returnToInventory = new Button("Return pieces to Inventory");
+    protected LaserGameButtons returnPiecesToInventory() {
+        LaserGameButtons returnToInventory = new LaserGameButtons("Return pieces to Inventory");
         returnToInventory.setOnAction(event -> {
             controller.resetBoard(laserGameBoard);
-            HBox inventory = bottomPane();
-            BorderPane root = (BorderPane) scenePlayGame.getRoot();
-            root.setBottom(inventory);
+            bottomPane();
         });
         return returnToInventory;
     }
@@ -389,6 +400,41 @@ public class ScenePlayGame {
             alert.showAndWait();
         }
     }
+
+    public static void createPlayGameBackground(BorderPane root) {
+
+        Image image = new Image("backgrounds/darkThemedIndie.png");
+
+        BackgroundImage bgImage = new BackgroundImage(image, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
+
+        Region region1 = new Region();
+        region1.setPrefSize(image.getWidth(), image.getHeight());
+        region1.setBackground(new Background(bgImage));
+
+        Region region2 = new Region();
+        region2.setPrefSize(image.getWidth(), image.getHeight());
+        region2.setBackground(new Background(bgImage));
+        region2.setTranslateY(image.getHeight());
+
+        root.getChildren().addAll(region1, region2);
+        region1.toBack();
+        region2.toBack();
+
+        Timeline timeline = new Timeline(
+                new KeyFrame(Duration.ZERO,
+                        new KeyValue(region1.translateYProperty(), 0, Interpolator.LINEAR),
+                        new KeyValue(region2.translateYProperty(), image.getHeight(), Interpolator.LINEAR)
+                ),
+                new KeyFrame(Duration.seconds(15),
+                        new KeyValue(region1.translateYProperty(), -image.getHeight(), Interpolator.LINEAR),
+                        new KeyValue(region2.translateYProperty(), 0, Interpolator.LINEAR)
+                )
+        );
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+    }
+
+
 
 
     public Scene getScenePlayGame() {

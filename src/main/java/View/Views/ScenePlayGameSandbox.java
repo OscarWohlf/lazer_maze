@@ -34,19 +34,18 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
     }
 
     @Override
-    protected HBox bottomPane() {
-        return null;
+    protected void bottomPane() {
+
     }
 
 
     private Scene createScenePlayGameSandbox() {
         scenePlayGameSandbox = createScenePlayGame();
         laserGameSandbox = createSandboxBoard();
-        BorderPane root = (BorderPane) scenePlayGameSandbox.getRoot();
 
-        root.setCenter(laserGameSandbox);
-        root.setTop(topPane());
-        root.setRight(rightPane());
+        this.setCenter(laserGameSandbox);
+        topPane();
+        rightPane();
 
         //configureSizeOfWindow();
         primaryStage.show();
