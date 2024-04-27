@@ -1,9 +1,8 @@
 package Main;
 
 import Main.Boards.Board;
-import Main.Boards.Board;
 import Main.Campaign.Campaign;
-import Main.Verifier.*;
+import Main.Boards.Verifier.*;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;

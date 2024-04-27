@@ -1,6 +1,4 @@
-package Main.Verifier;
-
-import java.lang.reflect.Array;
+package Main.Boards.Verifier;
 
 public class Laser {
     

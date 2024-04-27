@@ -1,4 +1,4 @@
-package Main;
+package Main.Boards;
 
 public enum MoveStatusCode {
     OK,

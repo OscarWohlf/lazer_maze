@@ -1,6 +1,6 @@
-package Main;
+package Main.Boards;
 
-import static Main.MoveStatusCode.*;
+import static Main.Boards.MoveStatusCode.*;
 
 public class MoveStatusCodeFactory {
 

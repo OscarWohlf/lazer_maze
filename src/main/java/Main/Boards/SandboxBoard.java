@@ -1,7 +1,6 @@
 package Main.Boards;
 
 
-import Main.MoveStatusCode;
 import Main.Orientations.Orientation;
 import Main.Pieces.Pieces.LaserPiece;
 import Main.Pieces.Piece;
@@ -10,7 +9,7 @@ import Main.Point;
 import Main.Shapes.Circle;
 import Main.Shapes.LineSegment;
 import Main.Shapes.SegmentedShape;
-import Main.Verifier.LaserShot;
+import Main.Boards.Verifier.LaserShot;
 
 import java.util.ArrayList;
 import java.util.List;

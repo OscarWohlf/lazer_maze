@@ -1,6 +1,6 @@
 package Main;
 
-import Main.Verifier.Laser;
+import Main.Boards.Verifier.Laser;
 
 public class GameModeResult {
     public GameModeResult(GameModeStatusCode statusCode, Laser laser) {

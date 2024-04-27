@@ -1,4 +1,4 @@
-package Main.Verifier;
+package Main.Boards.Verifier;
 
 import Main.Boards.Board;
 import Main.Boards.SandboxBoard;

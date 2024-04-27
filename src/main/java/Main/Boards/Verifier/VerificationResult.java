@@ -1,4 +1,4 @@
-package Main.Verifier;
+package Main.Boards.Verifier;
 
 public class VerificationResult {
     

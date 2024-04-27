@@ -1,8 +1,8 @@
 package MainStepsforSandbox;
 
 import Main.Boards.SandboxBoard;
-import Main.MoveStatusCode;
-import Main.MoveStatusCodeFactory;
+import Main.Boards.MoveStatusCode;
+import Main.Boards.MoveStatusCodeFactory;
 import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;

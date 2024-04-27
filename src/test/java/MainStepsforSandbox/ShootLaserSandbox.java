@@ -9,19 +9,18 @@ import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
 import Main.Pieces.Pieces.TargetAndMirror;
-import Main.Verifier.BoardVerifier;
-import Main.Verifier.LaserFragment;
-import Main.Verifier.LaserShot;
-import Main.Verifier.VerificationResult;
+import Main.Boards.Verifier.BoardVerifier;
+import Main.Boards.Verifier.LaserFragment;
+import Main.Boards.Verifier.LaserShot;
+import Main.Boards.Verifier.VerificationResult;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-import java.awt.geom.RectangularShape;
 import java.util.List;
 
 import static Main.Settings.getSettings;
-import static Main.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCode;
+import static Main.Boards.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCode;
 import static java.lang.Double.parseDouble;
 import static org.junit.jupiter.api.Assertions.*;
 

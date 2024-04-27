@@ -1,11 +1,10 @@
 package Main.Boards;
 
-import Main.MoveStatusCode;
 import Main.Orientations.*;
 import Main.Pieces.Piece;
 import Main.Pieces.Pieces.LaserPiece;
 import Main.Point;
-import Main.Verifier.LaserShot;
+import Main.Boards.Verifier.LaserShot;
 
 
 import java.util.ArrayList;

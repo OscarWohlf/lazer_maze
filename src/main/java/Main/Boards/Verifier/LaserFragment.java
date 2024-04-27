@@ -1,6 +1,4 @@
-package Main.Verifier;
-
-import Main.Orientations.*;
+package Main.Boards.Verifier;
 
 import java.util.ArrayList;
 import java.util.List;

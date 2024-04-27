@@ -1,4 +1,4 @@
-package Main.Verifier;
+package Main.Boards.Verifier;
 
 import Main.Boards.*;
 
@@ -18,7 +18,7 @@ import java.util.List;
 
 import static Main.GameMode.SandboxMode;
 import static Main.GameMode.StandardMode;
-import static Main.Verifier.VerificationStatusCode.*;
+import static Main.Boards.Verifier.VerificationStatusCode.*;
 
 
 public class BoardVerifier {
