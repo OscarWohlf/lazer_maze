@@ -17,7 +17,6 @@ Feature: As a player i want to move and rotate pieces, so i can setup my solutio
     Then then PIECE_ONE has not been placed on the board
 
 
-
   Scenario: Move a moveable piece on the board
     Given an empty sandbox board
     And a PIECE_ONE that is of type "TargetAndMirror" that is placed on the board with position x="5", y="5"
@@ -38,7 +37,7 @@ Feature: As a player i want to move and rotate pieces, so i can setup my solutio
   Scenario: Attempt to place a piece ontop of another piece.
     Given an empty sandbox board
     And a PIECE_ONE that is of type "TargetAndMirror"
-    And a PIECE_TWO that is a type of "DoubleMirror" on position x="5", y="5"
+    And a PIECE_TWO that is a type of "CellBlocker" on position x="5", y="5"
     When player tries to place PIECE_ONE at board position x="5", y="5"
     Then a status of "OccupiedPosition" has been raised
     Then then PIECE_ONE has not been placed on the board

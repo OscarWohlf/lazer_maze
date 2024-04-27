@@ -18,6 +18,8 @@ import java.util.List;
 
 import static Main.GameMode.SandboxMode;
 import static Main.GameMode.StandardMode;
+import static Main.Verifier.VerificationStatusCode.*;
+
 
 public class BoardVerifier {
 
@@ -55,7 +57,7 @@ public class BoardVerifier {
     public VerificationResult verifyConfiguration() {
         LaserShot shot = shootLaser();
 
-        if (shot == null) return new VerificationResult(VerificationStatusCode.NoLaserPiece, null);
+        if (shot == null) return new VerificationResult(NoLaserPiece, null);
 
         VerificationStatusCode expandLaserStatusCode = expandLaser(shot);
 
@@ -67,14 +69,12 @@ public class BoardVerifier {
 
         return new VerificationResult(result, laser);
     }
-
     private static VerificationStatusCode compareStatusCodes(VerificationStatusCode pathVerificationStatusCode, VerificationStatusCode expandLaserStatusCode) {
 
-        VerificationStatusCode dab = pathVerificationStatusCode == VerificationStatusCode.Ok ? expandLaserStatusCode : pathVerificationStatusCode;
+        VerificationStatusCode dab = pathVerificationStatusCode == Ok ? expandLaserStatusCode : pathVerificationStatusCode;
 
         return dab;
     }
-
     private VerificationStatusCode verifyPath() {
         double targetsHit = 0;
 
@@ -90,14 +90,13 @@ public class BoardVerifier {
                 targetPiece.resetIsTargetHitByLaser();
             }
 
-            if (isTokenNotHit(piece)) return VerificationStatusCode.NotAllTokensHit;
+            if (isTokenNotHit(piece)) return NotAllTokensHit;
         }
 
-        if (targetsHit != this.targetsToHit) return VerificationStatusCode.NotAllTargetsHit;
+        if (targetsHit != this.targetsToHit) return NotAllTargetsHit;
 
-        return VerificationStatusCode.Ok;
+        return Ok;
     }
-
     private boolean isTokenNotHit(Piece piece) {
         if (piece instanceof NotATokenPiece) return false;
         if (piece instanceof LaserPiece) return false;
@@ -105,14 +104,11 @@ public class BoardVerifier {
         return !piecesHitByLaser.contains(piece);
 
     }
-
     private void setInitialValuesOfAttributes(LaserShot shot) {
         laserShots.add(shot);
         LaserFragment initialFragment = new LaserFragment(0);
         initialFragment.addLaser(shot);
     }
-
-
 
     private LaserShot shootLaser() {
 
@@ -127,75 +123,93 @@ public class BoardVerifier {
     }
 
 
-
-
+    //TODO if one laser crashes everything stops.
     private VerificationStatusCode expandLaser(LaserShot shot) {
         setInitialValuesOfAttributes(shot);
+
+        List<VerificationStatusCode> resultOfLasers = new ArrayList<>();
+
         while (lasersAreMoving()) {
             VerificationStatusCode statusCode = executeStep();
-            if (statusCode != VerificationStatusCode.Ok) return statusCode;
+            if (statusCode != VerificationStatusCode.Ok) resultOfLasers.add(statusCode);
             stepCount++;
         }
-        return VerificationStatusCode.Ok;
+
+        boolean didALaserCrash = !(resultOfLasers.isEmpty());
+        if (didALaserCrash) {
+            return resultOfLasers.get(0);
+        }
+
+        return Ok;
+    }
+    private boolean lasersAreMoving() {
+        return laserShots.stream().anyMatch(LaserShot::isMoving);
     }
 
-    private boolean lasersAreMoving() {
-        return laserShots.stream().allMatch(LaserShot::isMoving);
-    }
+
 
     private VerificationStatusCode executeStep() {
         List<LaserShot> newLaserShots = new ArrayList<>();
+
+
         for (LaserShot laserShot : laserShots) {
             if (!laserShot.isMoving()) continue;
 
+
             System.out.println(laserShot.getX() + " " + laserShot.getY());
-            laserShot.moveLaserShot();
+            laserShot.moveLaserShot(configuration);
             recordHistory(laserShot);
 
             if (isOutOfBounds(laserShot)) {
-                return VerificationStatusCode.LaserOutOfBounds;
+                laserShot.stop();
+                return LaserOutOfBounds;
             }
-
-
 
             Piece piece = configuration.getPiece(laserShot.getCoordinates());
 
-            if (piece instanceof  LaserPiece) {
-                System.out.println("heym");
-            }
 
             boolean isPieceHit = piece != null;
-            boolean wasPieceHitLast = (piece == laserShot.getLastPieceHit());
-            if (isPieceHit & !wasPieceHitLast && !(piece instanceof AreaPiece)) {
+            boolean wasPieceJustHit = (piece == laserShot.getPieceThatWasJustHit());
+
+            if (isPieceHit & !wasPieceJustHit | (piece instanceof AreaPiece)) {
+
                 VerificationStatusCode result = pieceHit(piece,laserShot, newLaserShots);
-                if (result != VerificationStatusCode.Ok) return result;
+                if (result != Ok) return result;
             }
+
         }
+
         laserShots.addAll(newLaserShots);
-        return VerificationStatusCode.Ok;
+
+        return Ok;
     }
 
     private VerificationStatusCode pieceHit(Piece piece,LaserShot laserShot, List<LaserShot> newLaserShots) {
-
         piecesHitByLaser.add(piece);
+        laserShot.setPieceThatWasJustHit(piece);
 
         Orientation[] orientations = configuration.getOrientationsAfterPieceIsHit(piece, laserShot);
 
 
-        if (orientations == null) return VerificationStatusCode.LaserCrashedIntoPiece;
+        if (orientations == null) { laserShot.stop(); return LaserCrashedIntoPiece; }
         else if (orientations.length == 0) laserShot.stop();
         else if (orientations.length == 1) laserShot.setOrientation(orientations[0]);
         else {
             for (Orientation orientation : orientations) {
-                createNewLaserShot(laserShot, newLaserShots, orientation);
+                createNewLaserShot(piece,laserShot, newLaserShots, orientation);
             }
         }
-        return VerificationStatusCode.Ok;
+        return Ok;
     }
 
-    private void createNewLaserShot(LaserShot laserShot, List<LaserShot> newLaserShots, Orientation orientation) {
-        if (laserShot.getOrientation() != orientation) {
+    private void createNewLaserShot(Piece piece, LaserShot laserShot, List<LaserShot> newLaserShots, Orientation orientation) {
+
+        boolean isNewOrientation =laserShot.getOrientation().degrees != orientation.degrees;
+        if (isNewOrientation) {
             LaserShot newShot = new LaserShot(laserShot.getCoordinates(), orientation, createNewLaserFragmentId());
+            newShot.setPieceThatWasJustHit(piece);
+
+
             newLaserShots.add(newShot);
         }
     }
@@ -205,8 +219,15 @@ public class BoardVerifier {
     }
 
     private void recordHistory(LaserShot laserShot) {
+
+
         try {
-            fragments.get(laserShot.laserFragmentId).addLaser(laserShot);
+
+            int fragmentId = laserShot.laserFragmentId;
+
+            fragments.get(fragmentId).addLaser(laserShot);
+
+
         } catch (IndexOutOfBoundsException ignore) {
             LaserFragment fragment = new LaserFragment(stepCount);
             fragment.addLaser(laserShot);

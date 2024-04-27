@@ -88,6 +88,8 @@ public class SandboxBoard extends Board {
 
 
     public boolean isOutOfBounds(double x, double y) {
+
+
         return x < 0  || x >= getSettings().BOARD_LENGTH || y < 0  || y >= getSettings().BOARD_HEIGHT;
     }
     public boolean isOutOfBounds(Point point) {
@@ -228,6 +230,7 @@ public class SandboxBoard extends Board {
 
     public Orientation[] getOrientationsAfterPieceIsHit(Piece piece, LaserShot laserShot) {
 
+
         PieceHitbox hitbox=getHitboxOf(piece);
         Point hitPoint = laserShot.getCoordinates();
 
@@ -237,7 +240,7 @@ public class SandboxBoard extends Board {
             return piece.hitByLaser(SandboxMode,hitSegment.getType(),laserShot.getOrientation(), hitSegment.getOrientation());
         }
 
-        return piece.hitByLaser(null,null,laserShot.getOrientation());
+        return piece.hitByLaser(SandboxMode,laserShot.getOrientation(),null);
     }
 
 

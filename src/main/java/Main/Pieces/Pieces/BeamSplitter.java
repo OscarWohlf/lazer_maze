@@ -58,8 +58,6 @@ public class BeamSplitter extends ReflectivePiece {
     }
 
 
-
-
     public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
 
         Orientation reflectedOrientation = Reflect(pieceOrientation, laserOrientation);

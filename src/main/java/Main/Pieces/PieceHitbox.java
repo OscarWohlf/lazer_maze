@@ -21,20 +21,24 @@ public class PieceHitbox {
 
     public PieceHitbox(Piece piece, Point center, Orientation orientation) {
 
-        //Hitbox type1:
+        //Hitbox Circle:
         if (piece instanceof Flicker) createHitBoxFlicker(center);
         if (piece instanceof CellBlocker) createHitBoxFlicker(center);
 
-        //Hitbox type2:
+        //Hitbox Rectangle:
         if (piece instanceof DoubleMirror) createHitBoxDoubleMirror(center, orientation);
         if (piece instanceof BeamSplitter) createHitBoxDoubleMirror(center,orientation);
+        if (piece instanceof Checkpoint) createHitBoxCheckPoint(center, orientation);
 
-        //unique types
+
+        //Hitbox Squares
+        if (piece instanceof LaserPiece) createHitBoxLaserPiece(center, orientation);
+        if (piece instanceof WallPiece) createHitBoxLaserPiece(center, orientation);
+
+       //Triangle
         if (piece instanceof TargetAndMirror) createHitBoxTargetAndMirror(center, orientation);
 
-        if (piece instanceof LaserPiece) createHitBoxLaserPiece(center, orientation);
 
-        if (piece instanceof Checkpoint) createHitBoxCheckPoint(center, orientation);
 
     }
     private void createHitBoxCheckPoint(Point center, Orientation orientation) {

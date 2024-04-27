@@ -95,6 +95,7 @@ public class TargetAndMirror extends ReflectivePiece {
         }
 
         if (segmentType == TARGET) {
+            this.isTargetHitByLaser = true;
             return new Orientation[] {};
         }
 

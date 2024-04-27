@@ -11,8 +11,8 @@ import static Main.GameMode.SandboxMode;
 public class Flicker extends NotATokenPiece implements AreaPiece {
 
 
-    public Flicker() {
-        super(false, false);;
+    public Flicker(boolean isMovable, boolean isRotatable) {
+        super(isMovable, isRotatable);
 
     }
 

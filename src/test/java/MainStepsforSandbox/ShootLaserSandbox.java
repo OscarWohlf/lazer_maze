@@ -16,6 +16,10 @@ import Main.Verifier.VerificationResult;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+
+import java.awt.geom.RectangularShape;
+import java.util.List;
+
 import static Main.Settings.getSettings;
 import static Main.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCode;
 import static java.lang.Double.parseDouble;
@@ -92,4 +96,39 @@ public class ShootLaserSandbox {
         Point coordinate = new Point(parseDouble(x),parseDouble(y));
         configuration.placePiece(PIECE_TWO, new Orientation(parseDouble(orientation)) ,coordinate);
     }
+
+
+    @Then("the laser will be split into two lasers that end in the points x={string}, y={string} and x={string}, y={string}")
+    public void theLaserWillBeSplitIntoTwoLasersThatEndInThePointsXYAndXY(String x1, String y1, String x2, String y2) {
+
+        List<Double> traceLaser1= result.laser.getFragments()[0].getTrace();
+        List<Double> traceLaser2= result.laser.getFragments()[1].getTrace();
+
+        double y1Res = traceLaser1.get(traceLaser1.size()-1);
+        double x1Res = traceLaser1.get(traceLaser1.size()-2);
+        double y2Res = traceLaser2.get(traceLaser2.size()-1);
+        double x2Res = traceLaser2.get(traceLaser2.size()-2);
+
+        assertTrue( (Math.abs(x1Res-parseDouble(x1)))<getSettings().TOLERENCE);
+        assertTrue( (Math.abs(y1Res-parseDouble(y1)))<getSettings().TOLERENCE);
+        assertTrue( (Math.abs(x2Res-parseDouble(x2)))<getSettings().TOLERENCE);
+        assertTrue( (Math.abs(y2Res-parseDouble(y2)))<getSettings().TOLERENCE);
+    }
+
+    //TODO SUS
+    @Then("the x coordinate will decrease after the flicker is hit")
+    public void theXCoordinateWillDecreaseAfterTheFlickerIsHit() {
+
+        List<Double> traceLaser1= result.laser.getFragments()[0].getTrace();
+
+        double xEnd = traceLaser1.get(traceLaser1.size()-2);
+        double xStart = traceLaser1.get(1);
+
+        assertTrue(xStart > xEnd);
+
+    }
+
+
+
 }
+

@@ -32,6 +32,11 @@ public class PieceFactory {
             case "Checkpoint":
                 piece = new Checkpoint(isMovable, isRotatable);
                 break;
+            case  "Flicker":
+                piece = new Flicker(isMovable,isRotatable);
+                break;
+            case  "Wall":
+                piece = new WallPiece(isMovable,isRotatable);
         }
         return piece;
     }

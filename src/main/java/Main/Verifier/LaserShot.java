@@ -1,8 +1,12 @@
 package Main.Verifier;
 
+import Main.Boards.Board;
+import Main.Boards.SandboxBoard;
 import Main.Orientations.*;
 import Main.Pieces.Piece;
 import Main.Point;
+
+import static Main.Settings.getSettings;
 
 
 public class LaserShot {
@@ -20,7 +24,7 @@ public class LaserShot {
     }
 
 
-    private Piece lastPieceHit;
+    private Piece pieceThatWasJustHit;
     private double x;
     private double y;
     private boolean isMoving;
@@ -57,18 +61,26 @@ public class LaserShot {
         this.orientation = orientation;
     }
 
-    public void moveLaserShot() {
-        x = x +  Math.cos(Math.toRadians(orientation.degrees));
-        y = y +  Math.sin(Math.toRadians(orientation.degrees));
+    public void moveLaserShot(Board configuration) {
+
+        if (configuration instanceof SandboxBoard) {
+            x = x + getSettings().LASER_CHECKDISTANCE * Math.cos(Math.toRadians(orientation.degrees));
+            y = y + getSettings().LASER_CHECKDISTANCE * Math.sin(Math.toRadians(orientation.degrees));
+
+        } else {
+            x = x +  Math.cos(Math.toRadians(orientation.degrees));
+            y = y +  Math.sin(Math.toRadians(orientation.degrees));
+        }
     }
 
-    public Piece getLastPieceHit() {
-        return lastPieceHit;
 
 
+
+    public Piece getPieceThatWasJustHit() {
+        return pieceThatWasJustHit;
     }
 
-    public void setLastPieceHit(Piece lastPieceHit) {
-        this.lastPieceHit = lastPieceHit;
+    public void setPieceThatWasJustHit(Piece pieceThatWasJustHit) {
+        this.pieceThatWasJustHit = pieceThatWasJustHit;
     }
 }
