@@ -59,20 +59,20 @@ public class ShootLaserSandbox {
     }
 
 
-    @When("the configuration is verified for {int} target")
+    @When("the configuration is verified for {int} target s")
     public void theConfigurationIsVerifiedForTarget(int targetsToHit) {
         verifier = new BoardVerifier(configuration,targetsToHit);
         result = verifier.verifyConfiguration();
     }
 
 
-    @Then("a status of {string} is raised")
+    @Then("a status of {string} is raised s")
     public void aStatusOfIsRaised(String status) {
 
         assertEquals(stringToLaserStatusCode(status),result.statusCode);
     }
 
-    @Then("the laser has increasing y coordinate")
+    @Then("the laser has increasing y coordinate s")
     public void theLaserHasIncreasingYCoordinate() {
 
         double y1 = result.laser.getFragments()[0].getTrace().get(1);
@@ -97,7 +97,7 @@ public class ShootLaserSandbox {
     }
 
 
-    @Then("the laser will be split into two lasers that end in the points x={string}, y={string} and x={string}, y={string}")
+    @Then("the laser will be split into two lasers that end in the points x={string}, y={string} and x={string}, y={string} s")
     public void theLaserWillBeSplitIntoTwoLasersThatEndInThePointsXYAndXY(String x1, String y1, String x2, String y2) {
 
         List<Double> traceLaser1= result.laser.getFragments()[0].getTrace();
@@ -115,7 +115,7 @@ public class ShootLaserSandbox {
     }
 
     //TODO SUS
-    @Then("the x coordinate will decrease after the flicker is hit")
+    @Then("the x coordinate will decrease after the flicker is hit s")
     public void theXCoordinateWillDecreaseAfterTheFlickerIsHit() {
 
         List<Double> traceLaser1= result.laser.getFragments()[0].getTrace();

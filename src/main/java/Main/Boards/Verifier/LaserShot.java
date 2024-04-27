@@ -68,8 +68,8 @@ public class LaserShot {
             y = y + getSettings().LASER_CHECKDISTANCE * Math.sin(Math.toRadians(orientation.degrees));
 
         } else {
-            x = x +  Math.cos(Math.toRadians(orientation.degrees));
-            y = y +  Math.sin(Math.toRadians(orientation.degrees));
+            x = x + (int) Math.cos(Math.toRadians(orientation.degrees));
+            y = y + (int) Math.sin(Math.toRadians(orientation.degrees));
         }
     }
 

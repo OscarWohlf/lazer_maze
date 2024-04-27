@@ -73,8 +73,6 @@ public class TargetAndMirror extends ReflectivePiece {
     }
 
 
-
-
     public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
         isTargetHitByLaser = pieceOrientation == laserOrientation;
         

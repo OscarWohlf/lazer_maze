@@ -26,18 +26,18 @@ public class MoveAndRotatePiecesSandbox {
 
 
 
-    @Given("an empty sandbox board")
+    @Given("an empty sandbox board q")
     public void anEmptySandboxBoard() {
         board = new SandboxBoard();
     }
 
 
-    @And("a PIECE_ONE that is of type {string}")
+    @And("a PIECE_ONE that is of type {string} q")
     public void aPIECE_ONEThatIsOfType(String pieceType) {
         PIECE_ONE = PieceFactory.stringToPiece(pieceType);
     }
 
-    @When("player tries to place PIECE_ONE at board position x={string}, y={string}")
+    @When("player tries to place PIECE_ONE at board position x={string}, y={string} q")
     public void playerTriesToPlacePIECE_ONEAtBoardPositionXY(String x, String y) {
         Point coordinatesExpected = new Point(parseDouble(x),parseDouble(y));
 
@@ -45,7 +45,7 @@ public class MoveAndRotatePiecesSandbox {
 
     }
 
-    @Then("a status of {string} has been raised")
+    @Then("a status of {string} has been raised q")
     public void aStatusOfHasBeenRaised(String status1) {
 
         MoveStatusCode expectedStatus = MoveStatusCodeFactory.StringToMoveStatusCode(status1);
@@ -53,7 +53,7 @@ public class MoveAndRotatePiecesSandbox {
 
     }
 
-    @Then("the board has PIECE_ONE at position x={string}, y={string}")
+    @Then("the board has PIECE_ONE at position x={string}, y={string} q")
     public void theBoardHasPIECE_ONEAtPositionXY(String x, String y) {
         Point coordinatesExpected = new Point(parseDouble(x),parseDouble(y));
 
@@ -65,7 +65,7 @@ public class MoveAndRotatePiecesSandbox {
 
 
 
-    @And("a PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string}")
+    @And("a PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string} q")
     public void aPIECE_ONEThatIsOfTypeThatIsPlacedOnTheBoardWithPositionXY(String pieceType, String x, String y) {
         Point coordinate = new Point(parseDouble(x),parseDouble(y));
         PIECE_ONE = PieceFactory.stringToPiece(pieceType);
@@ -73,7 +73,7 @@ public class MoveAndRotatePiecesSandbox {
 
     }
 
-    @Then("the board does not have PIECE_ONE at position x={string}, y={string}")
+    @Then("the board does not have PIECE_ONE at position x={string}, y={string} q")
     public void theBoardDoesNotHavePIECE_ONEAtPositionXY(String x, String y) {
 
         Point coordinatesExpected = new Point(parseDouble(x),parseDouble(y));
@@ -84,7 +84,7 @@ public class MoveAndRotatePiecesSandbox {
 
     }
 
-    @And("a non-moveable PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string}")
+    @And("a non-moveable PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string} q")
     public void aNonMoveablePIECE_ONEThatIsOfTypeThatIsPlacedOnTheBoardWithPositionXY(String pieceType, String x, String y) {
         Point coordinate = new Point(parseDouble(x),parseDouble(y));
         PIECE_ONE = PieceFactory.StringToPieceNonMoveablePiece(pieceType);
@@ -92,14 +92,14 @@ public class MoveAndRotatePiecesSandbox {
 
     }
 
-    @And("a PIECE_TWO that is a type of {string} on position x={string}, y={string}")
+    @And("a PIECE_TWO that is a type of {string} on position x={string}, y={string} q")
     public void aPIECE_TWOThatIsATypeOfOnPositionXY(String pieceType, String x, String y) {
         Point coordinate = new Point(parseDouble(x),parseDouble(y));
         PIECE_TWO = PieceFactory.stringToPiece(pieceType);
         board.placePiece(PIECE_TWO, coordinate);
     }
 
-    @Then("the board has PIECE_TWO on position x={string}, y={string}")
+    @Then("the board has PIECE_TWO on position x={string}, y={string} q")
     public void theBoardHasPIECE_TWOOnPositionXY(String x, String y) {
         Point coordinatesExpected = new Point(parseDouble(x),parseDouble(y));
 
@@ -110,7 +110,7 @@ public class MoveAndRotatePiecesSandbox {
 
     }
 
-    @And("a PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string} and with orientation = {string}")
+    @And("a PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string} and with orientation = {string} q")
     public void aPIECE_ONEThatIsOfTypeThatIsPlacedOnTheBoardWithPositionXYAndWithOrientation(String pieceType, String x, String y, String orientation) {
 
         PIECE_ONE = PieceFactory.stringToPiece(pieceType);
@@ -120,12 +120,12 @@ public class MoveAndRotatePiecesSandbox {
 
     }
 
-    @When("player tries to rotate PIECE_ONE by {string} degrees")
+    @When("player tries to rotate PIECE_ONE by {string} degrees q")
     public void playerTriesToRotatePIECE_ONEByDegrees(String orientation) {
         status = board.rotatePiece(PIECE_ONE, new Orientation(parseDouble(orientation)));
     }
 
-    @Then("PIECE_ONE has been rotated by {string} degrees")
+    @Then("PIECE_ONE has been rotated by {string} degrees q")
     public void piece_oneHasBeenRotatedByDegrees(String orientation) {
 
         Orientation orientationExpected = new Orientation(parseDouble(orientation));
@@ -136,7 +136,7 @@ public class MoveAndRotatePiecesSandbox {
 
     }
 
-    @And("a non-rotatable PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string} and with orientation = {string}")
+    @And("a non-rotatable PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string} and with orientation = {string} q")
     public void aNonRotatablePIECE_ONEThatIsOfTypeThatIsPlacedOnTheBoardWithPositionXYAndWithOrientation(String pieceType, String x, String y, String orientation) {
 
 
@@ -147,7 +147,7 @@ public class MoveAndRotatePiecesSandbox {
 
     }
 
-    @Then("PIECE_ONE has still has a orientation of {string}")
+    @Then("PIECE_ONE has still has a orientation of {string} q")
     public void piece_oneHasStillHasAOrientationOf(String orientation) {
 
         Orientation orientationExpected = new Orientation(parseDouble(orientation));
@@ -157,7 +157,7 @@ public class MoveAndRotatePiecesSandbox {
 
     }
 
-    @Then("PIECE_ONE has no orientation")
+    @Then("PIECE_ONE has no orientation q")
     public void piece_oneHasNoOrientation() {
         Orientation result = board.getOrientationOf(PIECE_ONE);
         assertNull(result);
@@ -165,13 +165,13 @@ public class MoveAndRotatePiecesSandbox {
     }
 
 
-    @Then("then PIECE_ONE has not been placed on the board")
+    @Then("then PIECE_ONE has not been placed on the board q")
     public void thenPIECE_ONEHasNotBeenPlacedOnTheBoard() {
         assertNull(board.getPositionOfPiece(PIECE_ONE));
 
     }
 
-    @Given("standard test settings")
+    @Given("standard test settings q")
     public void standardTestSettings() {
         getSettings().testSettings();
 
