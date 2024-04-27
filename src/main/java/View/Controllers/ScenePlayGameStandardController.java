@@ -154,7 +154,10 @@ public class ScenePlayGameStandardController {
 
 
     public void matchPictureWithPieceOrientation(ImageView imageView, Piece piece) {
-        switch (board.getOrientationOf(piece)) {
+
+        Orientation orientation = board.getOrientationOf(piece);
+
+        switch (orientationToOrientationENUM(orientation)) {
             case LEFT:
                 imageView.setRotate((imageView.getRotate() + 90) % 360);
                 break;

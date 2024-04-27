@@ -6,7 +6,6 @@ Feature: Player can move the pieces from the board or inventory to the board so 
     When player tries to place the "TargetAndMirror" at board position x = 0, y = 0
     Then The board has the "TargetAndMirror" at position x = 0, y = 0
 
-
   Scenario: movable piece on board → ok board position
    Given a level with an empty board
     And a movable "TargetAndMirror" placed at board position x = 1, y = 1
