@@ -1,16 +1,24 @@
 package MainStepsforSandbox;
 
+
 import Main.*;
+import Main.Boards.Board;
+import Main.Boards.StandardBoard;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedLevels;
-import Main.Pieces.*;
+import Main.Orientations.Orientation;
+import Main.Pieces.Pieces.DoubleMirror;
+import Main.Pieces.Pieces.LaserPiece;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import junit.framework.Assert;
 
-public class GameMode {
+import static Main.Orientations.OrientationENUM.*;
+import static javax.swing.text.StyleConstants.Orientation;
+
+public class GameModes {
     GameEngine gameEngine;
     GameModeStatusCode response;
     int prevLives;
@@ -31,7 +39,7 @@ public class GameMode {
 
     @When("{string} is selected with {string} difficulty")
     public void isSelectedWithDifficulty(String mode, String difficulty) {
-        gameEngine.selectGameMode(GameMode.valueOf(mode),Difficulty.valueOf(difficulty));
+        gameEngine.selectGameMode(GameMode.valueOf(mode), Difficulty.valueOf(difficulty));
     }
     @Then("a random level of {string} difficulty has been loaded")
     public void aRandomLevelOfDifficultyHasBeenLoaded(String difficulty) {
@@ -49,10 +57,10 @@ public class GameMode {
 
     @And("the game engines configuration is a valid solution to this level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel() {
-        BoardBuilder builder = new BoardBuilder();
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.UP, 1, 1);
-        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 3, 3);
-        builder.placeNonRotatablePiece(DoubleMirror.class,Orientation.LEFT,1,3);
+        BoardBuilder builder = new BoardBuilder(GameMode.StandardMode);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(UP.degrees), 1, 1);
+        builder.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(RIGHT.degrees), 3, 3);
+        builder.placeNonRotatablePiece(DoubleMirror.class,new Orientation(LEFT.degrees),1,3);
         Board board = builder.build();
         gameEngine.setConfiguration(board);
     }
@@ -83,13 +91,13 @@ public class GameMode {
 
     @And("the game engines configuration is a valid solution to the final level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
-        BoardBuilder builder = new BoardBuilder();
+        BoardBuilder builder = new BoardBuilder(GameMode.StandardMode);
 
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 4, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.RIGHT ,0, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT,1, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.UP ,0, 3);
-        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.UP, 4, 3);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 4, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(RIGHT.degrees) ,0, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(RIGHT.degrees),1, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(UP.degrees) ,0, 3);
+        builder.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(UP.degrees), 4, 3);
 
         Board board = builder.build();
         gameEngine.setConfiguration(board);
@@ -97,9 +105,9 @@ public class GameMode {
 
     @And("the game engines configuration is not a valid solution")
     public void theGameEnginesBoardIsNotEqualToTheSolutionBoardOfLevel() {
-        BoardBuilder builder = new BoardBuilder();
+        BoardBuilder builder = new BoardBuilder(GameMode.StandardMode);
 
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 4, 4);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 4, 4);
 
         Board board = builder.build();
         gameEngine.setConfiguration(board);

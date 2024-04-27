@@ -1,4 +1,4 @@
-package Main.steps;
+package MainStepsforSandbox;
 
 import Main.GameEngine;
 import Main.Level.Level;
