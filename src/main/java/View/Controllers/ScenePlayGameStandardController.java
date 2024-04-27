@@ -4,7 +4,7 @@ import Main.Board;
 import Main.GameEngine;
 import Main.GameModeResult;
 import Main.Level.Level;
-import Main.Orientation;
+import Main.Orientations.*;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import View.Views.ScenePlayGameStandard;
@@ -19,6 +19,8 @@ import javafx.scene.shape.Rectangle;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+
+import static Main.Orientations.OrientationENUM.*;
 
 
 public class ScenePlayGameStandardController {

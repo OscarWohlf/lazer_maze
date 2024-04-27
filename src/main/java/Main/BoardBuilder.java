@@ -1,5 +1,6 @@
 package Main;
 
+import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
 import Main.Pieces.TargetAndMirror;

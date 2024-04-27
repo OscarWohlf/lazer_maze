@@ -3,7 +3,7 @@ package Main.steps;
 import Main.Board;
 import Main.Level.Level;
 import Main.MoveStatusCode;
-import Main.Orientation;
+import Main.Orientations.*;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
 import io.cucumber.java.en.And;
