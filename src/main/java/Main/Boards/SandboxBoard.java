@@ -272,6 +272,22 @@ public class SandboxBoard extends Board {
         return sitbox.findPointOnCircumference(orientation);
     }
 
+    @Override
+    public String toString() {
+        StringBuilder stringBuilder = new StringBuilder();
+        for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
+            stringBuilder.append(pieceOnBoard.piece.toString());
+            stringBuilder.append(" at (");
+            stringBuilder.append(pieceOnBoard.coordinates.x);
+            stringBuilder.append(", ");
+            stringBuilder.append(pieceOnBoard.coordinates.y);
+            stringBuilder.append(") with orientation ");
+            stringBuilder.append(pieceOnBoard.orientation.toString());
+            stringBuilder.append("\n");
+        }
+        return stringBuilder.toString();
+    }
+
     private static class PieceOnBoard {
 
         final Point coordinates;

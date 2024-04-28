@@ -38,7 +38,10 @@ public class Orientation {
         return ((Orientation) obj).degrees == this.degrees;
     }
 
-    
-    
-    
+    @Override
+    public String toString() {
+        return "Orientation{" +
+                "degrees=" + degrees +
+                '}';
+    }
 }
