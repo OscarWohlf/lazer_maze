@@ -16,14 +16,14 @@ public class Game {
     
     private GameStatus status = GameStatus.WAITING;
 
-    private int idOfLevelToBePlayer;
+    private int idOfLevelToBePlayed;
     
-    public int getIdOfLevelToBePlayer() {
-        return idOfLevelToBePlayer;
+    public int getIdOfLevelToBePlayed() {
+        return idOfLevelToBePlayed;
     }
 
-    public void setIdOfLevelToBePlayer(int idOfLevelToBePlayer) {
-        this.idOfLevelToBePlayer = idOfLevelToBePlayer;
+    public void setIdOfLevelToBePlayed(int idOfLevelToBePlayed) {
+        this.idOfLevelToBePlayed = idOfLevelToBePlayed;
     }
 
     public List<Player> getPlayers() {
