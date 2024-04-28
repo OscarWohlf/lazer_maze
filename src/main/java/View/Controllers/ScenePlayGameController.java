@@ -72,7 +72,7 @@ abstract public class ScenePlayGameController {
     abstract public GameEngine getGameEngine();
 
 
-    abstract public void movePieceOnDragAndDrop(ImageView imageView);
+    abstract public void movePieceOnDrag(Piece piece, ImageView imageView);
 
     abstract public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard);
 }

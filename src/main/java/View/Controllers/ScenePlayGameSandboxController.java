@@ -27,10 +27,6 @@ import static Main.Orientations.OrientationENUM.orientationToOrientationENUM;
 
 public class ScenePlayGameSandboxController extends ScenePlayGameController {
 
-    private SandboxBoard sandboxBoard;
-
-    private ScenePlayGameSandbox scenePlayGameSandbox;
-
 
     double initialX;
     double initialY;
@@ -63,17 +59,22 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
 
     public void rotatePiece(Piece piece, ImageView imageView) {
         imageView.setOnScroll(scrollEvent -> {
+            board.rotatePiece(piece, new Orientation(scrollEvent.getDeltaY() * 0.2));
             imageView.setRotate(imageView.getRotate() + scrollEvent.getDeltaY() * 0.2);
-            System.out.println(imageView.getRotate() % 360);
+
+            // System.out.println("This is piece = " + board.getOrientationOf(piece).degrees);
+            // System.out.println(imageView.getRotate() % 360);
         });
 
     }
 
-    public void movePieceOnDragAndDrop(ImageView imageView) {
+    public void movePieceOnDrag(Piece piece, ImageView imageView) {
         imageView.setOnMousePressed(event -> {
             // Record the initial position of the mouse click in scene coordinates
             initialX = event.getSceneX();
             initialY = event.getSceneY();
+
+            System.out.println("Piece = " + board.getPositionOfPiece(piece).x + " " + board.getPositionOfPiece(piece).y);
             //System.out.println(initialX + ", " + initialY);
         });
 
@@ -91,18 +92,24 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
             double newTranslateY = imageView.getTranslateY() + offsetY;
 
             // Ensure the ImageView does not move beyond the canvas boundaries
-            if (newTranslateX >= -330 && newTranslateX <= 380) {
+            if (newTranslateX >= -10 && newTranslateX <= 650) {
                 imageView.setTranslateX(newTranslateX);
             }
-            if (newTranslateY >= -280 && newTranslateY <= 280) {
+            if (newTranslateY >= -80 && newTranslateY <= 570) {
                 imageView.setTranslateY(newTranslateY);
             }
+
+            // Update the position of the piece on the board
+            board.placePiece(piece, newTranslateX, newTranslateY);
+            System.out.println("x = " + newTranslateX + "y = " + newTranslateY);
         });
 
         imageView.setOnMouseReleased(event -> {
             imageView.setX(event.getX());
             imageView.setY(event.getY());
-            System.out.println("Position of piece moved to x: "  + imageView.getX() + " y: " + imageView.getY());
+
+            System.out.println(board.getPiece(imageView.getTranslateX(), imageView.getTranslateY()));
+            System.out.println("Position of piece moved to x: "  + imageView.getTranslateX() + " y: " + imageView.getTranslateY());
         });
     }
 

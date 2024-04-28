@@ -187,7 +187,8 @@ public class ScenePlayGameStandardController extends ScenePlayGameController {
         return gameEngine;
     }
 
-    public void movePieceOnDragAndDrop(ImageView imageView) {
+    @Override
+    public void movePieceOnDrag(Piece piece, ImageView imageView) {
 
     }
 }

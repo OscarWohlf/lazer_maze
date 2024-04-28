@@ -7,6 +7,7 @@ import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import Main.Pieces.classToPNGPiecesFactory;
+import Main.Point;
 import Main.Verifier.Laser;
 import View.Controllers.LaserGameButtons;
 import View.Controllers.ScenePlayGameController;
@@ -14,6 +15,7 @@ import View.Controllers.ScenePlayGameSandboxController;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -38,14 +40,9 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
     public ScenePlayGameSandbox(Stage primaryStage, ScenePlayGameController controller) {
         super(primaryStage, controller);
-
+        System.out.println(controller.getBoard());
         sandboxController = controller;
         scenePlayGameSandbox = createScenePlayGameSandbox();
-    }
-
-    @Override
-    protected HBox bottomPane() {
-        return null;
     }
 
 
@@ -57,6 +54,7 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         root.setCenter(laserGameBoard);
         root.setTop(topPane());
         root.setRight(rightPane());
+        root.setBottom(bottomPane());
 
         primaryStage.show();
 
@@ -66,45 +64,42 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
     private StackPane createSandboxBoard() {
         int pieceSize = 92;
 
-        int actionsWidth = 200;
+        int actionsWidth = 250;
         int inventoryHeight = 200;
         int canvasWidth = width - actionsWidth;
         int canvasHeight = height - inventoryHeight;
 
         Canvas canvas = new Canvas(canvasWidth, canvasHeight);
         gc = canvas.getGraphicsContext2D();
-        gc.setFill(Color.LIGHTGRAY);
-        gc.fillRect(50, 0, canvasWidth, canvasHeight);
+        gc.setFill(Color.WHITE);
+        gc.fillRect(0, 0, canvasWidth, canvasHeight);
 
         StackPane stackPane = new StackPane();
         stackPane.getChildren().add(canvas);
-        stackPane.setPrefSize(650, 650);
+        // stackPane.setAlignment(Pos.BOTTOM_LEFT);
+        stackPane.setPrefSize(canvasWidth, canvasHeight);
 
-        ImageView[] imageViews = new ImageView[3]; // Change the size according to your needs
+        for (Piece piece : controller.getBoard().getPiecesOnBoard()) {
+            Point coord = controller.getBoard().getPositionOfPiece(piece);
+            piece = controller.getBoard().getPiece(coord.x, coord.y);
+            // controller.getBoard().placePiece(piece, coord.x, coord.y);
+            Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
+            ImageView imageView = new ImageView(image);
 
+            imageView.setFitWidth(pieceSize);
+            imageView.setFitHeight(pieceSize);
 
+            // Add image to StackPane
+            stackPane.getChildren().add(imageView);
 
+            StackPane.setAlignment(imageView, Pos.TOP_LEFT);
+            StackPane.setMargin(imageView, new Insets(coord.y, 0, 0, coord.x)); // Adjust margins as needed
 
+            controller.movePieceOnDrag(piece, imageView);
+            controller.matchPictureWithPieceOrientation(imageView, piece);
+            controller.rotatePiece(piece, imageView);
+        }
 
-
-//        // Create images and image views, and set their properties
-//        for (int i = 0; i < imageViews.length; i++) {
-//            Image targetPieceImage = new Image("file:src/main/Resources/Pieces/TargetAndMirrorPiece.png");
-//            imageViews[i] = new ImageView(targetPieceImage);
-//            imageViews[i].setFitWidth(pieceSize);
-//            imageViews[i].setFitHeight(pieceSize);
-//            Piece piece = new TargetAndMirror(true, true);
-//            sandboxController.getBoard().placePiece(piece, -200+50*i, 200);
-//            System.out.println(piece + " placed at the board");
-//
-//            imageViews[i].setTranslateX(-200 + 50*i); // Move 200 pixels to the left
-//            imageViews[i].setTranslateY(200); // Adjust vertical position based on index
-//
-//            // sandboxController.handleImageDropOnCanvas(imageViews[i], canvas);
-//            sandboxController.rotatePiece(piece, imageViews[i]);
-//            sandboxController.movePieceOnDragAndDrop(imageViews[i]);
-//            stackPane.getChildren().add(imageViews[i]);
-//        }
         System.out.println(controller.getBoard().getPiecesOnBoard());
 
         setBorderForCanvas(canvas);

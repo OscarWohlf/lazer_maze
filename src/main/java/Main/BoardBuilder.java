@@ -51,6 +51,7 @@ public class BoardBuilder {
         board.placePiece(piece, orientation, x, y);
     }
 
+
     public Board build() {
         return board;
     }

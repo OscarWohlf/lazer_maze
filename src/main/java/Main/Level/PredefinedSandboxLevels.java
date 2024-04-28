@@ -1,9 +1,11 @@
 package Main.Level;
 
+import Main.Boards.SandboxBoard;
 import Main.Boards.StandardBoard;
 import Main.Orientations.Orientation;
 import Main.Orientations.OrientationENUM;
 import Main.Pieces.*;
+import Main.Verifier.Laser;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,13 +23,14 @@ public class PredefinedSandboxLevels {
 
 
     private static Level createLevel1() {
-        LevelBuilder builder = new LevelBuilder(new StandardBoard(),2, INSANE, 1);
+        LevelBuilder builder = new LevelBuilder(new SandboxBoard(),2, INSANE, 1);
 
-        builder.initialBoard.placeRotatablePiece(LaserPiece.class, 200, 200);
-        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), -150, 200);
-        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), -200, 200);
-        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), -250, 200);
-        
+        builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 0);
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), 0, 100);
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), 0, 200);
+
+
+        builder.addPieceToInventory(LaserPiece.class);
         return builder.build();
     }
 
@@ -52,6 +55,7 @@ public class PredefinedSandboxLevels {
         return switch (levelNumber) {
             default -> throw new RuntimeException("Level not found");
             case 1 -> createLevel1();
+            // case 2 -> createLevel2();
         };
     }
 
