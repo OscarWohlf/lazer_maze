@@ -33,19 +33,18 @@ public class ScenePlayGame {
     protected Stage primaryStage;
     protected Scene scenePlayGame;
     protected StackPane laserGameBoard;
-    protected StackPane laserGameSandbox;
-    protected ScenePlayGameStandardController controller;
+    protected ScenePlayGameController controller;
     protected final static int width = 1000;
     protected final static int height = 800;
-    private Laser laser;
-    private Canvas laserCanvas;
+    protected Laser laser;
+    protected Canvas laserCanvas;
 
-    public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller) {
+    public ScenePlayGame(Stage primaryStage, ScenePlayGameController controller) {
         this.primaryStage = primaryStage;
         this.controller = controller;
         this.laserGameBoard = new StackPane();
-        this.laserGameSandbox = new StackPane();
-
+        System.out.println("Scene play game");
+        System.out.println(this.controller);
         scenePlayGame = createScenePlayGame();
         controller.setOriginalPiecesOnBoard(controller.getBoard().getPiecesOnBoard());
     }
@@ -77,12 +76,15 @@ public class ScenePlayGame {
 
         return scenePlayGame;
     }
+
+
     protected void removeLaser() {
         if (laserCanvas != null) {
             laserGameBoard.getChildren().remove(laserCanvas);
         }
         laserCanvas = null;
     }
+
 
     protected void configureSizeOfWindow() {
         laserGameBoard.setMaxHeight(400);
@@ -275,7 +277,7 @@ public class ScenePlayGame {
     }
 
 
-    private void drawLaserFragment() {
+    protected void drawLaserFragment() {
         laserCanvas = new Canvas(500, 500);
         laserCanvas.setOpacity(1);
         laserGameBoard.getChildren().addAll(laserCanvas);
@@ -312,7 +314,7 @@ public class ScenePlayGame {
 
 
 
-    private void actionBasedOnGameModeResult(GameModeStatusCode gameModeStatusCode) {
+    protected void actionBasedOnGameModeResult(GameModeStatusCode gameModeStatusCode) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         Alert alertRandom = new Alert(Alert.AlertType.CONFIRMATION);
 

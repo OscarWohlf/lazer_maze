@@ -1,16 +1,37 @@
 package View.Controllers;
 
+import Main.Boards.Board;
+import Main.Boards.SandboxBoard;
+import Main.Boards.StandardBoard;
 import Main.GameEngine;
+import Main.GameModeResult;
 import Main.Level.Level;
+import Main.Orientations.Orientation;
+import Main.Pieces.Piece;
+import Main.Pieces.TargetAndMirror;
+import View.Views.ScenePlayGameSandbox;
+import View.Views.ScenePlayGameStandard;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.DragEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.input.ScrollEvent;
 import javafx.scene.input.TransferMode;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Rectangle;
 
-public class ScenePlayGameSandboxController extends ScenePlayGameStandardController {
+import java.util.List;
+
+import static Main.Orientations.OrientationENUM.orientationToOrientationENUM;
+
+public class ScenePlayGameSandboxController extends ScenePlayGameController {
 
     private GameEngine gameEngine;
+    private SandboxBoard sandboxBoard;
+    private Level level;
+
+    private ScenePlayGameSandbox scenePlayGameSandbox;
 
 
     double initialX;
@@ -18,7 +39,16 @@ public class ScenePlayGameSandboxController extends ScenePlayGameStandardControl
 
     public ScenePlayGameSandboxController(GameEngine gameEngine) {
         super(gameEngine);
-        this.gameEngine = gameEngine;
+    }
+
+    @Override
+    public List<Piece> getOriginalPiecesOnBoard() {
+        return super.originalPiecesOnBoard;
+    }
+
+    @Override
+    public void setOriginalPiecesOnBoard(List<Piece> originalPiecesOnBoard) {
+        this.originalPiecesOnBoard = originalPiecesOnBoard;
     }
 
 
@@ -33,10 +63,10 @@ public class ScenePlayGameSandboxController extends ScenePlayGameStandardControl
         });
     }
 
-    public void rotatePieceOnMouseScroll(ImageView imageView) {
+    public void rotatePiece(Piece piece, ImageView imageView) {
         imageView.setOnScroll(scrollEvent -> {
             imageView.setRotate(imageView.getRotate() + scrollEvent.getDeltaY() * 0.2);
-            System.out.println(imageView.getRotate());
+            System.out.println(imageView.getRotate() % 360);
         });
 
     }
@@ -74,6 +104,73 @@ public class ScenePlayGameSandboxController extends ScenePlayGameStandardControl
         imageView.setOnMouseReleased(event -> {
             imageView.setX(event.getX());
             imageView.setY(event.getY());
+            System.out.println("Position of piece moved to x: "  + imageView.getX() + " y: " + imageView.getY());
         });
+    }
+
+    @Override
+    public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard) {
+
+    }
+
+
+    public GameModeResult shootLaser() {
+        return gameEngine.checkLevel();
+    }
+
+
+    @Override
+    public void matchPictureWithPieceOrientation(ImageView imageView, Piece piece) {
+        Orientation orientation = board.getOrientationOf(piece);
+        imageView.setRotate(imageView.getRotate() + orientation.degrees % 360);
+    }
+
+    @Override
+    public boolean isThereAPieceAt(int row, int col) {
+        return false;
+    }
+
+
+    public boolean isThereAPieceAt(double x, double y) {
+        return board.getPiece(x, y) != null;
+    }
+
+
+    @Override
+    public boolean isTargetMustBeHit(TargetAndMirror piece) {
+        boolean isTargetMustBeHit = piece.getIsTarget();
+        return isTargetMustBeHit;
+    }
+
+    public boolean isATargetAndMirrorPiece(Piece piece) {
+        return piece instanceof TargetAndMirror;
+    }
+
+    @Override
+    public Board getBoard() {
+        return board;
+    }
+
+    @Override
+    public GameEngine getGameEngine() {
+        return gameEngine;
+    }
+
+
+
+
+    @Override
+    public void handleInventoryDragAndDrop(Rectangle square, GridPane root) {
+
+    }
+
+    @Override
+    public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
+
+    }
+
+    @Override
+    public void resetBoard(StackPane laserGameBoard) {
+
     }
 }

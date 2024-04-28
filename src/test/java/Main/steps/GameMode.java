@@ -3,7 +3,7 @@ package Main.steps;
 import Main.*;
 import Main.Boards.StandardBoard;
 import Main.Campaign.PredefinedCampaigns;
-import Main.Level.PredefinedLevels;
+import Main.Level.PredefinedLevelsStandard;
 import Main.Orientations.Orientation;
 import Main.Orientations.OrientationENUM;
 import Main.Pieces.*;
@@ -52,11 +52,11 @@ public class GameMode {
 
     @And("the game engines configuration is a valid solution to this level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel() {
-        BoardBuilder builder = new BoardBuilder();
+        BoardBuilder builder = new BoardBuilder(new StandardBoard());
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.UP.degrees), 1, 1);
         builder.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(OrientationENUM.RIGHT.degrees), 3, 3);
         builder.placeNonRotatablePiece(DoubleMirror.class,new Orientation(OrientationENUM.LEFT.degrees),1,3);
-        StandardBoard board = builder.build();
+        StandardBoard board = (StandardBoard) builder.build();
         gameEngine.setConfiguration(board);
     }
 
@@ -86,7 +86,7 @@ public class GameMode {
 
     @And("the game engines configuration is a valid solution to the final level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
-        BoardBuilder builder = new BoardBuilder();
+        BoardBuilder builder = new BoardBuilder(new StandardBoard());
 
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.DOWN.degrees), 4, 4);
         builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(OrientationENUM.RIGHT.degrees) ,0, 4);
@@ -94,17 +94,17 @@ public class GameMode {
         builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(OrientationENUM.UP.degrees) ,0, 3);
         builder.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(OrientationENUM.UP.degrees), 4, 3);
 
-        StandardBoard board = builder.build();
+        StandardBoard board = (StandardBoard) builder.build();
         gameEngine.setConfiguration(board);
     }
 
     @And("the game engines configuration is not a valid solution")
     public void theGameEnginesBoardIsNotEqualToTheSolutionBoardOfLevel() {
-        BoardBuilder builder = new BoardBuilder();
+        BoardBuilder builder = new BoardBuilder(new StandardBoard());
 
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.DOWN.degrees), 4, 4);
 
-        StandardBoard board = builder.build();
+        StandardBoard board = (StandardBoard) builder.build();
         gameEngine.setConfiguration(board);
     }
 
@@ -138,16 +138,16 @@ public class GameMode {
     public void aGameInOnLevel(String gameMode, int level) {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(Main.GameMode.valueOf(gameMode));
-        gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(level-1));
+        gameEngine.setLevel(PredefinedLevelsStandard.getPredefinedLevels().get(level-1));
     }
 
     @When("{string} is selected with level{int} as level")
     public void isSelectedWithLevelAsLevel(String mode, int level) {
-        gameEngine.selectGameMode(Main.GameMode.valueOf(mode), PredefinedLevels.createNewLevel(level));
+        gameEngine.selectGameMode(Main.GameMode.valueOf(mode), PredefinedLevelsStandard.createNewLevel(level));
     }
 
     @Then("the game engine has loaded level{int}")
     public void theGameEngineHasLoadedLevel(int level) {
-        Assert.assertEquals(gameEngine.getLevel(), PredefinedLevels.createNewLevel(level));
+        Assert.assertEquals(gameEngine.getLevel(), PredefinedLevelsStandard.createNewLevel(level));
     }
 }

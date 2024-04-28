@@ -6,8 +6,9 @@ import Main.Difficulty;
 import Main.GameMode;
 import Main.Level.Level;
 import Main.Level.PredefinedBonusLevels;
-import Main.Level.PredefinedLevels;
+import Main.Level.PredefinedLevelsStandard;
 
+import Main.Level.PredefinedSandboxLevels;
 import Main.Models.Game;
 import Main.Models.Player;
 import Main.OnlineGameController;
@@ -395,7 +396,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         levelButtons.setAlignment(Pos.CENTER_LEFT);
         levelButtons.setPrefWidth(70);
 
-        for (int i = 1; i <= PredefinedLevels.getPredefinedLevels().size(); i++) {
+        for (int i = 1; i <= PredefinedLevelsStandard.getPredefinedLevels().size(); i++) {
             LaserGameButtons levelButton = createLevelButton(i);
             levelButtons.getChildren().add(levelButton);
         }
@@ -407,7 +408,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         sandboxLevelButtons.setAlignment(Pos.CENTER);
         sandboxLevelButtons.setPrefWidth(70);
 
-        for (int i = 1; i <= PredefinedLevels.getPredefinedLevels().size(); i++) {
+        for (int i = 1; i <= PredefinedLevelsStandard.getPredefinedLevels().size(); i++) {
             LaserGameButtons sandboxLevelButton = createSandboxLevelButton(i);
             sandboxLevelButtons.getChildren().add(sandboxLevelButton);
         }
@@ -429,7 +430,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private LaserGameButtons createLevelButton(int levelNumber) {
         LaserGameButtons levelButton = new LaserGameButtons("Level " + levelNumber);
         levelButton.setOnMouseClicked(event -> {
-            Level level = PredefinedLevels.stringToLevel(levelButton.getText());
+            Level level = PredefinedLevelsStandard.stringToLevel(levelButton.getText());
             controller.getGameEngine().setLevel(level);
             ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
@@ -451,9 +452,11 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private LaserGameButtons createSandboxLevelButton(int levelNumber) {
         LaserGameButtons sandBoxLevelButton = new LaserGameButtons("Level " + levelNumber);
         sandBoxLevelButton.setOnMouseClicked(event -> {
-            Level level = PredefinedLevels.stringToLevel(sandBoxLevelButton.getText());
+            Level level = PredefinedSandboxLevels.stringToSandboxLevel(sandBoxLevelButton.getText());
             controller.getGameEngine().setLevel(level);
-            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameSandboxController(controller.getGameEngine()));
+            System.out.println("button pressed");
+            var con = new ScenePlayGameSandboxController(controller.getGameEngine());
+            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage,con );
             primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
         });
         return sandBoxLevelButton;

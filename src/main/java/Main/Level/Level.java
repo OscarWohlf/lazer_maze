@@ -2,7 +2,8 @@ package Main.Level;
 
 
 import Main.Boards.Board;
-import Main.Boards.StandardBoard;
+import Main.Boards.SandboxBoard;
+import Main.Boards.Board;
 import Main.Difficulty;
 import Main.Pieces.Piece;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -13,8 +14,8 @@ import java.util.List;
 public class Level {
 
     @JsonProperty("initialBoard")
-    private StandardBoard initialBoard;
-
+    private Board initialBoard;
+    
     @JsonProperty("inventory")
     private List<Piece> inventory;
 
@@ -27,7 +28,7 @@ public class Level {
     private int id;
 
     @JsonCreator
-    public Level(@JsonProperty("initialBoard") StandardBoard initialBoard,
+    public Level(@JsonProperty("initialBoard") Board initialBoard,
                  @JsonProperty("inventory") List<Piece> inventory,
                  @JsonProperty("targetsToHit") int targetsToHit,
                  @JsonProperty("difficulty") Difficulty difficulty, @JsonProperty("id") int id) {
@@ -38,10 +39,10 @@ public class Level {
         this.id = id;
     }
 
-    public StandardBoard getInitialBoard() {
+    public Board getInitialBoard() {
         return initialBoard;
     }
-
+    
     public List<Piece> getInventory() {
         return inventory;
     }

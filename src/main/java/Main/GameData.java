@@ -14,7 +14,7 @@ public class GameData {
     private Level level;
 
     @JsonProperty("configuration")
-    private StandardBoard configuration;
+    private Board configuration;
 
     @JsonProperty("inventory")
     private List<Piece> inventory;
@@ -27,7 +27,7 @@ public class GameData {
 
     @JsonCreator
     public GameData(@JsonProperty("level") Level level,
-                    @JsonProperty("configuration") StandardBoard configuration,
+                    @JsonProperty("configuration") Board configuration,
                     @JsonProperty("inventory") List<Piece> inventory,
                     @JsonProperty("gameMode") GameMode gameMode,
                     @JsonProperty("campaign") Campaign campaign) {
@@ -46,11 +46,11 @@ public class GameData {
         this.level = level;
     }
 
-    public StandardBoard getConfiguration() {
+    public Board getConfiguration() {
         return configuration;
     }
 
-    public void setConfiguration(StandardBoard configuration) {
+    public void setConfiguration(Board configuration) {
         this.configuration = configuration;
     }
 

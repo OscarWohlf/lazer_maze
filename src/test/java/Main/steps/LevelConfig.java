@@ -7,7 +7,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import junit.framework.Assert;
-import Main.Level.PredefinedLevels;
+import Main.Level.PredefinedLevelsStandard;
 
 public class LevelConfig {
     Level l1;
@@ -15,7 +15,7 @@ public class LevelConfig {
 
     @Given("level{int} from the game")
     public void levelFromTheGame(int level) {
-        l1 = PredefinedLevels.getPredefinedLevels().get(level-1);
+        l1 = PredefinedLevelsStandard.getPredefinedLevels().get(level-1);
     }
     @When("the player tries to choose the level")
     public void thePlayerTriesToChooseTheLevel() {

@@ -3,7 +3,7 @@ package Main.steps;
 import Main.*;
 import Main.Campaign.PredefinedCampaigns;
 import Main.GameMode;
-import Main.Level.PredefinedLevels;
+import Main.Level.PredefinedLevelsStandard;
 import SavedGames.JsonFileReader;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -20,10 +20,10 @@ public class SaveLoadGame {
     public void aGameIn() {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameMode.CampaignMode);
-        gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(5));
+        gameEngine.setLevel(PredefinedLevelsStandard.getPredefinedLevels().get(5));
         gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(2));
-        gameEngine.setConfiguration(PredefinedLevels.getPredefinedLevels().get(0).getInitialBoard());
-        gameEngine.setInventory(PredefinedLevels.getPredefinedLevels().get(0).getInventory());
+        gameEngine.setConfiguration(PredefinedLevelsStandard.getPredefinedLevels().get(0).getInitialBoard());
+        gameEngine.setInventory(PredefinedLevelsStandard.getPredefinedLevels().get(0).getInventory());
     }
 
     @When("the player tries to save the game with file name {string}")

@@ -1,0 +1,59 @@
+package Main.Level;
+
+import Main.Boards.StandardBoard;
+import Main.Orientations.Orientation;
+import Main.Orientations.OrientationENUM;
+import Main.Pieces.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static Main.Difficulty.INSANE;
+
+public class PredefinedSandboxLevels {
+    
+    public static List<Level> getPredefinedSandboxLevels() {
+        List<Level> predefinedSandboxLevels = new ArrayList<>();
+        predefinedSandboxLevels.add(createLevel1());
+
+        return predefinedSandboxLevels;
+    }
+
+
+    private static Level createLevel1() {
+        LevelBuilder builder = new LevelBuilder(new StandardBoard(),2, INSANE, 1);
+
+        builder.initialBoard.placeRotatablePiece(LaserPiece.class, 200, 200);
+        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), -150, 200);
+        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), -200, 200);
+        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), -250, 200);
+        
+        return builder.build();
+    }
+
+    public static Level stringToSandboxLevel(String stringLevel) {
+        Level level;
+        List<Level> predefinedSandboxLevels = getPredefinedSandboxLevels();
+
+        level = switch (stringLevel) {
+            default -> null;
+            case "Level 1" -> predefinedSandboxLevels.get(0);
+            case "Level 2" -> predefinedSandboxLevels.get(1);
+            case "Level 3" -> predefinedSandboxLevels.get(2);
+            case "Level 4" -> predefinedSandboxLevels.get(3);
+            case "Level 5" -> predefinedSandboxLevels.get(4);
+            case "Level 6" -> predefinedSandboxLevels.get(5);
+        };
+
+        return level;
+    }
+
+    public static Level createNewLevel(int levelNumber) {
+        return switch (levelNumber) {
+            default -> throw new RuntimeException("Level not found");
+            case 1 -> createLevel1();
+        };
+    }
+
+
+}

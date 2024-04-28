@@ -1,11 +1,11 @@
 package Main;
 
 import Main.Boards.Board;
-import Main.Boards.StandardBoard;
+import Main.Boards.Board;
 import Main.Campaign.Campaign;
 import Main.Verifier.*;
 import Main.Level.Level;
-import Main.Level.PredefinedLevels;
+import Main.Level.PredefinedLevelsStandard;
 import Main.Pieces.Piece;
 import SavedGames.GameSaver;
 
@@ -16,7 +16,7 @@ import static Main.SaveStatusCodes.GameDataLoaded;
 public class GameEngine {
 
     private Level level;
-    private StandardBoard configuration;
+    private Board configuration;
     private List<Piece> inventory;
     private GameMode gameMode;
     private Campaign campaign;
@@ -85,7 +85,7 @@ public class GameEngine {
         return level;
     }
 
-    public void setConfiguration(StandardBoard configuration) {
+    public void setConfiguration(Board configuration) {
         this.configuration = configuration;
     }
 
@@ -110,7 +110,7 @@ public class GameEngine {
 
     public void selectGameMode(GameMode gameMode, Difficulty difficulty) {
         this.gameMode = gameMode;
-        level = PredefinedLevels.getRandomLevelOfDifficulty(difficulty);
+        level = PredefinedLevelsStandard.getRandomLevelOfDifficulty(difficulty);
     }
 
     public GameMode getGameMode() {

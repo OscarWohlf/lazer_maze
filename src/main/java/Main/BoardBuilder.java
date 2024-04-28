@@ -2,6 +2,7 @@ package Main;
 
 import Main.Boards.Board;
 import Main.Boards.SandboxBoard;
+import Main.Boards.Board;
 import Main.Boards.StandardBoard;
 import Main.Orientations.*;
 import Main.Pieces.Piece;
@@ -10,13 +11,11 @@ import Main.Pieces.TargetAndMirror;
 
 public class BoardBuilder {
 
-    private final StandardBoard board;
+    private final Board board;
+    public BoardBuilder(Board board) {
 
+    this.board = board;
 
-    //TODO Add sandbox board here?
-    public BoardBuilder() {
-
-    board = new StandardBoard();
     }
 
 
@@ -52,7 +51,7 @@ public class BoardBuilder {
         board.placePiece(piece, orientation, x, y);
     }
 
-    public StandardBoard build() {
+    public Board build() {
         return board;
     }
 

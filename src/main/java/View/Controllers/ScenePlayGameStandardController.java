@@ -23,21 +23,13 @@ import java.util.List;
 import static Main.Orientations.OrientationENUM.orientationToOrientationENUM;
 
 
-public class ScenePlayGameStandardController {
-    private GameEngine gameEngine;
-    private StandardBoard board;
-    private Piece dragPiece;
-    private Level level;
-    private List<Piece> originalPiecesOnBoard;
+public class ScenePlayGameStandardController extends ScenePlayGameController {
 
     private ScenePlayGameStandard scenePlayGameStandard;
 
 
     public ScenePlayGameStandardController(GameEngine gameEngine) {
-        this.gameEngine = gameEngine;
-        this.level = gameEngine.getLevel();
-        board = level.getInitialBoard();
-        gameEngine.setConfiguration(board);
+        super(gameEngine);
     }
 
     public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard) {
@@ -65,7 +57,7 @@ public class ScenePlayGameStandardController {
                     Image image = db.getImage();
                     ImageView imageView = new ImageView(image);
                     imageView.setOnMouseClicked(event1 -> {
-                        rotatePieceOnMouseClick(pieceToPlace, imageView);
+                        rotatePiece(pieceToPlace, imageView);
                     });
 
                     scenePlayGameStandard.setBorderForRotatablePiece(imageView);
@@ -73,7 +65,7 @@ public class ScenePlayGameStandardController {
                     scenePlayGameStandard.fitImagesToSquares(square, imageView);
 
                     board.placePiece(pieceToPlace, finalCol, 4 - finalRow);
-                    System.out.println(board.getPositionOfPiece(pieceToPlace));
+                    // System.out.println(board.getPositionOfPiece(pieceToPlace));
                     root.add(imageView, finalCol, finalRow);
                     success = true;
                 }
@@ -145,10 +137,10 @@ public class ScenePlayGameStandardController {
     }
 
 
-        public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
-        if (piece != null && piece.getIsRotatable()) {
-            board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
-            imageView.setRotate((imageView.getRotate() - 90) % 360);
+    public void rotatePiece(Piece piece, ImageView imageView) {
+    if (piece != null && piece.getIsRotatable()) {
+        board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
+        imageView.setRotate((imageView.getRotate() - 90) % 360);
         }
     }
 
@@ -193,5 +185,9 @@ public class ScenePlayGameStandardController {
 
     public GameEngine getGameEngine() {
         return gameEngine;
+    }
+
+    public void movePieceOnDragAndDrop(ImageView imageView) {
+
     }
 }

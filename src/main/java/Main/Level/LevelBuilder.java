@@ -1,7 +1,7 @@
 package Main.Level;
 
 import Main.BoardBuilder;
-import Main.Boards.StandardBoard;
+import Main.Boards.Board;
 import Main.Difficulty;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
@@ -20,9 +20,9 @@ public class LevelBuilder {
     private final int id;
 
 
-    public LevelBuilder(int targetPiecesToHit, Difficulty difficulty, int id) {
+    public LevelBuilder(Board board, int targetPiecesToHit, Difficulty difficulty, int id) {
         this.piecesToHit = targetPiecesToHit;
-        initialBoard = new BoardBuilder();
+        initialBoard = new BoardBuilder(board);
         inventory = new ArrayList<>();
         this.difficulty = difficulty;
         this.id = id;
