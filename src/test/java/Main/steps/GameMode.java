@@ -52,7 +52,7 @@ public class GameMode {
 
     @And("the game engines configuration is a valid solution to this level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel() {
-        BoardBuilder builder = new BoardBuilder(new StandardBoard());
+        BoardBuilder builder = new BoardBuilder(StandardBoard.class);
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.UP.degrees), 1, 1);
         builder.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(OrientationENUM.RIGHT.degrees), 3, 3);
         builder.placeNonRotatablePiece(DoubleMirror.class,new Orientation(OrientationENUM.LEFT.degrees),1,3);
@@ -86,7 +86,7 @@ public class GameMode {
 
     @And("the game engines configuration is a valid solution to the final level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
-        BoardBuilder builder = new BoardBuilder(new StandardBoard());
+        BoardBuilder builder = new BoardBuilder(StandardBoard.class);
 
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.DOWN.degrees), 4, 4);
         builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(OrientationENUM.RIGHT.degrees) ,0, 4);
@@ -100,7 +100,7 @@ public class GameMode {
 
     @And("the game engines configuration is not a valid solution")
     public void theGameEnginesBoardIsNotEqualToTheSolutionBoardOfLevel() {
-        BoardBuilder builder = new BoardBuilder(new StandardBoard());
+        BoardBuilder builder = new BoardBuilder(StandardBoard.class);
 
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.DOWN.degrees), 4, 4);
 

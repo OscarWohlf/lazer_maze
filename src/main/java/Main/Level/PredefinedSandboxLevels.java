@@ -1,5 +1,6 @@
 package Main.Level;
 
+import Main.Boards.SandboxBoard;
 import Main.Boards.StandardBoard;
 import Main.Orientations.Orientation;
 import Main.Orientations.OrientationENUM;
@@ -11,7 +12,7 @@ import java.util.List;
 import static Main.Difficulty.INSANE;
 
 public class PredefinedSandboxLevels {
-    
+
     public static List<Level> getPredefinedSandboxLevels() {
         List<Level> predefinedSandboxLevels = new ArrayList<>();
         predefinedSandboxLevels.add(createLevel1());
@@ -21,13 +22,13 @@ public class PredefinedSandboxLevels {
 
 
     private static Level createLevel1() {
-        LevelBuilder builder = new LevelBuilder(new StandardBoard(),2, INSANE, 1);
+        LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 2, INSANE, 1);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 200, 200);
         builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), -150, 200);
         builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), -200, 200);
         builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), -250, 200);
-        
+
         return builder.build();
     }
 
