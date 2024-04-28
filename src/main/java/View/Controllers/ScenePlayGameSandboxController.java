@@ -71,12 +71,10 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
     public void movePieceOnDrag(Piece piece, ImageView imageView) {
         imageView.setOnMousePressed(event -> {
             // Record the initial position of the mouse click in scene coordinates
-            initialX = event.getSceneX();
-            initialY = event.getSceneY();
-
-            System.out.println("Piece = " + board.getPositionOfPiece(piece).x + " " + board.getPositionOfPiece(piece).y);
-            //System.out.println(initialX + ", " + initialY);
+            initialX = event.getX();
+            initialY = event.getY();
         });
+
 
         imageView.setOnMouseDragged(event -> {
             // Calculate the offset from the initial position
@@ -110,8 +108,8 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
             imageView.setX(event.getX());
             imageView.setY(event.getY());
 
-            System.out.println(board.getPiece(imageView.getTranslateX(), imageView.getTranslateY()));
-            System.out.println("Position of piece moved to x: "  + imageView.getTranslateX() + " y: " + imageView.getTranslateY());
+            //System.out.println(board.getPiece(imageView.getTranslateX(), imageView.getTranslateY()));
+            // System.out.println("Position of piece moved to x: "  + imageView.getTranslateX() + " y: " + imageView.getTranslateY());
         });
     }
 

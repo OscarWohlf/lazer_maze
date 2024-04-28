@@ -17,6 +17,7 @@ import View.GameState;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.SubScene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.effect.DropShadow;
@@ -71,37 +72,36 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         gc.setFill(Color.WHITE);
         gc.fillRect(0, 0, canvasWidth, canvasHeight);
 
-        StackPane stackPane = new StackPane();
-        stackPane.getChildren().add(canvas);
-        stackPane.setAlignment(Pos.TOP_LEFT);
-        stackPane.setPrefSize(canvasWidth, canvasHeight);
-
+        laserGameBoard.getChildren().add(canvas);
+        laserGameBoard.setAlignment(Pos.TOP_LEFT);
+        laserGameBoard.setPrefSize(canvasWidth, canvasHeight);
         Pane pane = new Pane();
         pane.setPrefSize(canvasWidth, canvasHeight);
         laserGameBoard.getChildren().add(pane);
 
         for (Piece piece : controller.getBoard().getPiecesOnBoard()) {
             Point coord = controller.getBoard().getPositionOfPiece(piece);
+
             Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
             ImageView imageView = new ImageView(image);
 
             imageView.setFitWidth(pieceSize);
             imageView.setFitHeight(pieceSize);
-            imageView.setX(coord.x);
-            imageView.setY(coord.y);
+            imageView.setLayoutX(coord.x);
+            imageView.setLayoutY(coord.y);
 
             pane.getChildren().add(imageView);
+
+            StackPane.setAlignment(imageView, Pos.TOP_LEFT);
 
             controller.movePieceOnDrag(piece, imageView);
             controller.matchPictureWithPieceOrientation(imageView, piece);
             controller.rotatePiece(piece, imageView);
         }
 
-        System.out.println(controller.getBoard().getPiecesOnBoard());
-
         setBorderForCanvas(canvas);
 
-        return stackPane;
+        return laserGameBoard;
     }
 
 

@@ -43,8 +43,6 @@ public class ScenePlayGame {
         this.primaryStage = primaryStage;
         this.controller = controller;
         this.laserGameBoard = new StackPane();
-        System.out.println("Scene play game");
-        System.out.println(this.controller);
         scenePlayGame = createScenePlayGame();
         controller.setOriginalPiecesOnBoard(controller.getBoard().getPiecesOnBoard());
     }
@@ -303,7 +301,6 @@ public class ScenePlayGame {
                     continue;
                 }
                 ctx.strokeLine(gridXToPixels(x0), gridYToPixels(y0), gridXToPixels(x1), gridYToPixels(y1));
-                //System.out.println("Drawing line from (" + x0 + ", " + y0 + ") to (" + x1 + ", " + y1 + ")");
                 drawnTo = true;
             }
             if (!drawnTo) break;
