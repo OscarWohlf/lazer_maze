@@ -144,4 +144,24 @@ public class ScenePlayGameStandard extends ScenePlayGame {
         square.setStrokeWidth(4);
         square.setEffect(new DropShadow(10, Color.BLACK));
     }
+
+    @Override
+    protected double gridXToPixels(double x) {
+        return (50 + 100 * x);
+    }
+
+    @Override
+    protected double gridYToPixels(double y) {
+        return 500 - (50 + 100 * y);
+    }
+
+    @Override
+    protected int getCanvasSizeX() {
+        return 500;
+    }
+
+    @Override
+    protected int getCanvasSizeY() {
+        return 500;
+    }
 }

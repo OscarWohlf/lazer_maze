@@ -43,6 +43,26 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         scenePlayGameSandbox = createScenePlayGameSandbox();
     }
 
+    @Override
+    protected double gridXToPixels(double x) {
+        return x;
+    }
+
+    @Override
+    protected double gridYToPixels(double y) {
+        return y;
+    }
+
+    @Override
+    protected int getCanvasSizeX() {
+        return 750;
+    }
+
+    @Override
+    protected int getCanvasSizeY() {
+        return 600;
+    }
+
 
     private Scene createScenePlayGameSandbox() {
         scenePlayGameSandbox = createScenePlayGame();

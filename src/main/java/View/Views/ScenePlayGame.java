@@ -7,7 +7,6 @@ import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
 import View.Controllers.*;
-import View.GameState;
 import javafx.animation.*;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -19,10 +18,8 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
-import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
 import java.util.List;
@@ -266,17 +263,16 @@ public class ScenePlayGame {
 
 
 
-    private double gridXToPixels(double x) {
-        return (50 + 100 * x);
-    }
+    protected abstract double gridXToPixels(double x);
 
-    private double gridYToPixels(double y) {
-        return 500 - (50 + 100 * y);
-    }
+    protected abstract double gridYToPixels(double y);
 
+    protected abstract int getCanvasSizeX();
+    
+    protected abstract int getCanvasSizeY();
 
     protected void drawLaserFragment() {
-        laserCanvas = new Canvas(500, 500);
+        laserCanvas = new Canvas(getCanvasSizeX(), getCanvasSizeY());
         laserCanvas.setOpacity(1);
         laserGameBoard.getChildren().addAll(laserCanvas);
         StackPane.setAlignment(laserCanvas, Pos.TOP_LEFT);
@@ -293,14 +289,14 @@ public class ScenePlayGame {
                 int index = (step - stepStart) * 2;
                 double x0, y0, x1, y1;
                 try {
-                    x0 = trace.get(index - 2);
-                    y0 = trace.get(index - 1);
-                    x1 = trace.get(index);
-                    y1 = trace.get(index + 1);
+                    x0 = gridXToPixels(trace.get(index - 2));
+                    y0 = gridYToPixels(trace.get(index - 1));
+                    x1 = gridXToPixels(trace.get(index));
+                    y1 = gridYToPixels(trace.get(index + 1));
                 } catch (IndexOutOfBoundsException e) {
                     continue;
                 }
-                ctx.strokeLine(gridXToPixels(x0), gridYToPixels(y0), gridXToPixels(x1), gridYToPixels(y1));
+                ctx.strokeLine(x0, (y0), (x1), (y1));
                 drawnTo = true;
             }
             if (!drawnTo) break;
