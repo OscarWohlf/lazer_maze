@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.Optional;
 
 
-public class ScenePlayGame {
+public abstract class ScenePlayGame {
     protected Stage primaryStage;
     protected Scene scenePlayGame;
     protected StackPane laserGameBoard;
@@ -238,8 +238,8 @@ public class ScenePlayGame {
             controller.getBoard().getPiecesOnBoard().forEach(piece -> System.out.println(piece.getClass() + " " + controller.getBoard().getOrientationOf(piece)));
             System.out.println(laser);
             drawLaserFragment();
-            currentLivesIfCampaignMode();
-            actionBasedOnGameModeResult(gameModeStatusCode);
+//            currentLivesIfCampaignMode();
+//            actionBasedOnGameModeResult(gameModeStatusCode);
         });
 
         VBox.setMargin(shootLaser, new Insets(20));

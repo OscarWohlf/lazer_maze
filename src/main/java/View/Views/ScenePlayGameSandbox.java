@@ -50,7 +50,7 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
     @Override
     protected double gridYToPixels(double y) {
-        return y;
+        return 600 - y;
     }
 
     @Override
@@ -107,12 +107,11 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
             imageView.setFitWidth(pieceSize);
             imageView.setFitHeight(pieceSize);
-            imageView.setLayoutX(coord.x);
-            imageView.setLayoutY(coord.y);
+            imageView.setLayoutX(coord.x - (double) pieceSize / 2 );
+            imageView.setLayoutY(canvasHeight - coord.y - (double) pieceSize / 2);
 
             pane.getChildren().add(imageView);
 
-            StackPane.setAlignment(imageView, Pos.TOP_LEFT);
 
             controller.movePieceOnDrag(piece, imageView);
             controller.matchPictureWithPieceOrientation(imageView, piece);
