@@ -31,6 +31,9 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         this.sandboxController = controller;
         scenePlayGameSandbox = createScenePlayGameSandbox();
 
+        // sandbox needs a bit more width to make it look nice
+        primaryStage.setWidth(1300);
+
     }
 
     @Override
@@ -48,15 +51,13 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         root.setTop(topPane());
         root.setRight(rightPane());
 
-        //configureSizeOfWindow();
         primaryStage.show();
 
         return scenePlayGameSandbox;
     }
 
     private StackPane createSandboxBoard() {
-        // make user choose how big they want the pieces :OOO
-        int pieceSize = 80;
+        int pieceSize = 92;
 
         int actionsWidth = 200;
         int inventoryHeight = 200;
@@ -65,7 +66,7 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
         Canvas canvas = new Canvas(canvasWidth, canvasHeight);
         gc = canvas.getGraphicsContext2D();
-        gc.setFill(Color.LIGHTGRAY);
+        gc.setFill(Color.WHITE);
         gc.fillRect(50, 0, canvasWidth, canvasHeight);
 
         StackPane stackPane = new StackPane();
@@ -88,20 +89,6 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
             sandboxController.movePieceOnDragAndDrop(imageViews[i]);
             stackPane.getChildren().add(imageViews[i]);
         }
-
-//        PITCH THE GREAT IDEA TO ALL OF THEM. BRILLIANT WORKAROUND B-) Fuck Goblins
-//        stackPane.setOnDragDropped(event -> {
-//            // this finds the pixels, could be useful for drawing the laser from the laserpiece
-//            double x = event.getX() - (double) pieceSize / 2;
-//            double y = (event.getY() - (double) pieceSize / 2);
-//            System.out.println("x coord: " + x + "y coord: " + y);
-//            gc.drawImage(targetPieceImage,x, y, pieceSize, pieceSize);
-//            event.setDropCompleted(true);
-//            event.consume();
-//        });
-
-
-
         setBorderForCanvas(canvas);
         return stackPane;
     }

@@ -35,8 +35,8 @@ public class ScenePlayGame {
     protected StackPane laserGameBoard;
     protected StackPane laserGameSandbox;
     protected ScenePlayGameStandardController controller;
-    protected final static int width = 1000;
     protected final static int height = 800;
+    protected final static int width = 1000;
     private Laser laser;
     private Canvas laserCanvas;
 
@@ -116,6 +116,8 @@ public class ScenePlayGame {
         hb.getChildren().addAll(backButton, levelLabel, targetsToBeHitLabel, elapsedTimeLabel);
         hb.setSpacing(30); // Increase the spacing between the elements
         hb.setPadding(new Insets(20, 20, 20, 20)); // Increase the padding around the edges
+
+
         Color originalColor = Color.LIGHTGRAY;
         double opacity = 0.5; // Set your desired opacity here, between 0.0 (transparent) and 1.0 (opaque)
         Color colorWithOpacity = originalColor.deriveColor(0, 1, 1, opacity);
