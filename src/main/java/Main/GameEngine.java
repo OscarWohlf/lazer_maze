@@ -55,6 +55,8 @@ public class GameEngine {
 
     private GameModeResult checkLevelRandomMode() {
         VerificationResult response = checkConfiguration();
+        System.out.println("response.laser = " + response.laser);
+        System.out.println("response.statusCode = " + response.statusCode);
         GameModeStatusCode statusCode;
         if (response.statusCode == VerificationStatusCode.Ok) {
             statusCode = GameModeStatusCode.RandomLevelCompleted;

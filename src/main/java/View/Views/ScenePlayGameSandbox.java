@@ -38,8 +38,8 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
     public ScenePlayGameSandbox(Stage primaryStage, ScenePlayGameController controller) {
         super(primaryStage, controller);
-        System.out.println("Constructor ");
-        System.out.println(this.controller);
+
+        sandboxController = controller;
         scenePlayGameSandbox = createScenePlayGameSandbox();
     }
 
@@ -82,41 +82,30 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
         ImageView[] imageViews = new ImageView[3]; // Change the size according to your needs
 
-        // Create images and image views, and set their properties
-        for (int i = 0; i < imageViews.length; i++) {
-            Image targetPieceImage = new Image("file:src/main/Resources/Pieces/TargetAndMirrorPiece.png");
-            imageViews[i] = new ImageView(targetPieceImage);
-            imageViews[i].setFitWidth(pieceSize);
-            imageViews[i].setFitHeight(pieceSize);
-            Piece piece = new TargetAndMirror(true, true);
-            sandboxController.getBoard().placePiece(piece, -200+50*i, 200);
-            System.out.println(piece + " placed at the board");
-
-            imageViews[i].setTranslateX(-200 + 50*i); // Move 200 pixels to the left
-            imageViews[i].setTranslateY(200); // Adjust vertical position based on index
-
-            // sandboxController.handleImageDropOnCanvas(imageViews[i], canvas);
-            sandboxController.rotatePiece(piece, imageViews[i]);
-            sandboxController.movePieceOnDragAndDrop(imageViews[i]);
-            stackPane.getChildren().add(imageViews[i]);
-        }
-
-        ImageView imageView = new ImageView(new Image("file:src/main/Resources/Pieces/LaserPiece.png"));
-        imageView.setFitHeight(pieceSize);
-        imageView.setFitWidth(pieceSize);
-        Piece piece = new LaserPiece();
-        sandboxController.getBoard().placePiece(piece, 300, 200);
-        System.out.println(piece + " placed at");
-        imageView.setTranslateX(300);
-        imageView.setTranslateY(200);
-
-        // sandboxController.handleImageDropOnCanvas(imageView, canvas);
-        sandboxController.rotatePiece(piece, imageView);
-        sandboxController.movePieceOnDragAndDrop(imageView);
 
 
-        stackPane.getChildren().add(imageView);
 
+
+
+//        // Create images and image views, and set their properties
+//        for (int i = 0; i < imageViews.length; i++) {
+//            Image targetPieceImage = new Image("file:src/main/Resources/Pieces/TargetAndMirrorPiece.png");
+//            imageViews[i] = new ImageView(targetPieceImage);
+//            imageViews[i].setFitWidth(pieceSize);
+//            imageViews[i].setFitHeight(pieceSize);
+//            Piece piece = new TargetAndMirror(true, true);
+//            sandboxController.getBoard().placePiece(piece, -200+50*i, 200);
+//            System.out.println(piece + " placed at the board");
+//
+//            imageViews[i].setTranslateX(-200 + 50*i); // Move 200 pixels to the left
+//            imageViews[i].setTranslateY(200); // Adjust vertical position based on index
+//
+//            // sandboxController.handleImageDropOnCanvas(imageViews[i], canvas);
+//            sandboxController.rotatePiece(piece, imageViews[i]);
+//            sandboxController.movePieceOnDragAndDrop(imageViews[i]);
+//            stackPane.getChildren().add(imageViews[i]);
+//        }
+        System.out.println(controller.getBoard().getPiecesOnBoard());
 
         setBorderForCanvas(canvas);
 

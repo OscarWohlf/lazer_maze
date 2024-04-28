@@ -54,6 +54,7 @@ public class BoardVerifier {
 
         VerificationStatusCode result = compareStatusCodes(pathVerificationStatusCode, expandLaserStatusCode);
 
+        System.out.println("laser = " + laser);
         return new VerificationResult(result, laser);
     }
 
