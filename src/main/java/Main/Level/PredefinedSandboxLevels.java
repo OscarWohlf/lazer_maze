@@ -13,7 +13,7 @@ import java.util.List;
 import static Main.Difficulty.INSANE;
 
 public class PredefinedSandboxLevels {
-    
+
     public static List<Level> getPredefinedSandboxLevels() {
         List<Level> predefinedSandboxLevels = new ArrayList<>();
         predefinedSandboxLevels.add(createLevel1());
@@ -23,7 +23,7 @@ public class PredefinedSandboxLevels {
 
 
     private static Level createLevel1() {
-        LevelBuilder builder = new LevelBuilder(new SandboxBoard(),2, INSANE, 1);
+        LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 2, INSANE, 1);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 0);
         builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), 0, 100);

@@ -12,12 +12,14 @@ import Main.Pieces.TargetAndMirror;
 public class BoardBuilder {
 
     private final Board board;
-    public BoardBuilder(Board board) {
 
-    this.board = board;
-
+    public BoardBuilder(Class<? extends Board> boardType) {
+        if (boardType == StandardBoard.class) {
+            this.board = new StandardBoard();
+        } else {
+            this.board = new SandboxBoard();
+        }
     }
-
 
     public void placeNonRotatableTargetAndMirrorPiece(boolean mustBeHit, Orientation orientation, double x, double y) {
         Piece piece = new TargetAndMirror(false, false, mustBeHit);

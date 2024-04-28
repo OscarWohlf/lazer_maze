@@ -35,7 +35,7 @@ public class GameController {
     public Game startGame() throws Exception {
         System.out.println("Starting game");
         int levelNumber = new Random().nextInt(1,16);
-        game.setIdOfLevelToBePlayer(levelNumber);
+        game.setIdOfLevelToBePlayed(levelNumber);
         game.setGameRunning(true);
         game.setStatus(GameStatus.RUNNING);
         return game;

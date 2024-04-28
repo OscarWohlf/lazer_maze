@@ -20,9 +20,9 @@ public class LevelBuilder {
     private final int id;
 
 
-    public LevelBuilder(Board board, int targetPiecesToHit, Difficulty difficulty, int id) {
+    public LevelBuilder(Class<? extends Board> boardType, int targetPiecesToHit, Difficulty difficulty, int id) {
         this.piecesToHit = targetPiecesToHit;
-        initialBoard = new BoardBuilder(board);
+        initialBoard = new BoardBuilder(boardType);
         inventory = new ArrayList<>();
         this.difficulty = difficulty;
         this.id = id;
