@@ -30,6 +30,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
@@ -490,7 +491,10 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private LaserGameComboBoxes<Difficulty> createRandomComboBox() {
         LaserGameComboBoxes<Difficulty> difficultyRandomComboBox = new LaserGameComboBoxes<Difficulty>("Random");
-        difficultyRandomComboBox.setItems(FXCollections.observableArrayList(Difficulty.values()));
+        // This is done to exclude INSANE difficulty from the random level section
+        Difficulty[] difficulties = Difficulty.values();
+        Difficulty[] difficultiesWithoutLast = Arrays.copyOf(difficulties, difficulties.length - 1);
+        difficultyRandomComboBox.setItems(FXCollections.observableArrayList(difficultiesWithoutLast));
         difficultyRandomComboBox.setPromptText("RANDOM");
 
         difficultyRandomComboBox.setOnAction(event -> {
