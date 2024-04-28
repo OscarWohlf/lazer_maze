@@ -23,10 +23,7 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.TransferMode;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
@@ -76,24 +73,24 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
         StackPane stackPane = new StackPane();
         stackPane.getChildren().add(canvas);
-        // stackPane.setAlignment(Pos.BOTTOM_LEFT);
+        stackPane.setAlignment(Pos.TOP_LEFT);
         stackPane.setPrefSize(canvasWidth, canvasHeight);
+
+        Pane pane = new Pane();
+        pane.setPrefSize(canvasWidth, canvasHeight);
+        laserGameBoard.getChildren().add(pane);
 
         for (Piece piece : controller.getBoard().getPiecesOnBoard()) {
             Point coord = controller.getBoard().getPositionOfPiece(piece);
-            piece = controller.getBoard().getPiece(coord.x, coord.y);
-            // controller.getBoard().placePiece(piece, coord.x, coord.y);
             Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
             ImageView imageView = new ImageView(image);
 
             imageView.setFitWidth(pieceSize);
             imageView.setFitHeight(pieceSize);
+            imageView.setX(coord.x);
+            imageView.setY(coord.y);
 
-            // Add image to StackPane
-            stackPane.getChildren().add(imageView);
-
-            StackPane.setAlignment(imageView, Pos.TOP_LEFT);
-            StackPane.setMargin(imageView, new Insets(coord.y, 0, 0, coord.x)); // Adjust margins as needed
+            pane.getChildren().add(imageView);
 
             controller.movePieceOnDrag(piece, imageView);
             controller.matchPictureWithPieceOrientation(imageView, piece);

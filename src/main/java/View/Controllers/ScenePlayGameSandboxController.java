@@ -102,6 +102,8 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
             // Update the position of the piece on the board
             board.placePiece(piece, newTranslateX, newTranslateY);
             System.out.println("x = " + newTranslateX + "y = " + newTranslateY);
+            System.out.println(board.getPiece(newTranslateX, newTranslateY));
+            System.out.println(board.getPiecesOnBoard());
         });
 
         imageView.setOnMouseReleased(event -> {

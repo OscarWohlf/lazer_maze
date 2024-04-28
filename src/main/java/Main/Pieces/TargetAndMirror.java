@@ -84,6 +84,8 @@ public class TargetAndMirror extends ReflectivePiece {
         
         return new Orientation[]{Reflect(pieceOrientation, laserOrientation)};
     }
+
+
     public Orientation ReflectStandard(Orientation pieceOrientation, Orientation laserOrientation) {
         boolean rotateAntiClockWise = pieceOrientation.isOppositeTo(laserOrientation);
 

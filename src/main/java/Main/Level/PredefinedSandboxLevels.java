@@ -25,9 +25,9 @@ public class PredefinedSandboxLevels {
     private static Level createLevel1() {
         LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 2, INSANE, 1);
 
-        builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 0);
+        builder.initialBoard.placeRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.DOWN.degrees), 0, 0);
         builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), 0, 100);
-        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, new Orientation(OrientationENUM.DOWN.degrees), 0, 200);
+        builder.initialBoard.placeRotatablePiece(BeamSplitter.class, new Orientation(OrientationENUM.DOWN.degrees), 200, 200);
 
 
         builder.addPieceToInventory(LaserPiece.class);
