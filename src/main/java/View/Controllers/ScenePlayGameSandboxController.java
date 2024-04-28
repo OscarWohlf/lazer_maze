@@ -27,9 +27,7 @@ import static Main.Orientations.OrientationENUM.orientationToOrientationENUM;
 
 public class ScenePlayGameSandboxController extends ScenePlayGameController {
 
-    private GameEngine gameEngine;
     private SandboxBoard sandboxBoard;
-    private Level level;
 
     private ScenePlayGameSandbox scenePlayGameSandbox;
 
