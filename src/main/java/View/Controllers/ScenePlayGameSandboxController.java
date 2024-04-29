@@ -60,11 +60,7 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
             double newTranslateX = imageView.getTranslateX() + initX;
             double newTranslateY = imageView.getTranslateY() - initY;
             double adjustedY = newTranslateY * -1;
-
-
             configuration.placePiece(piece, configuration.getOrientationOf(piece), newTranslateX, adjustedY);
-            //System.out.println(board.placePiece(piece, newTranslateX,  adjustedY));
-            //System.out.println(imageView.getRotate());
         });
     }
 
