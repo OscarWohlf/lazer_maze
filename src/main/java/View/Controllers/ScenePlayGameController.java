@@ -4,31 +4,23 @@ import Main.Boards.Board;
 import Main.GameEngine;
 import Main.GameModeResult;
 import Main.Level.Level;
-import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
-import Main.Point;
-import View.Views.ScenePlayGameStandard;
-import javafx.scene.Node;
+import View.Views.StandardUIBoard;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.ClipboardContent;
-import javafx.scene.input.Dragboard;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.input.TransferMode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 
-import java.util.ArrayList;
 import java.util.List;
 
 
 abstract public class ScenePlayGameController {
 
     protected GameEngine gameEngine;
-    protected Board board;
+    protected Board configuration;
     protected Piece dragPiece;
     protected Level level;
     protected List<Piece> originalPiecesOnBoard;
@@ -38,8 +30,8 @@ abstract public class ScenePlayGameController {
         System.out.println("Controlller");
         System.out.println(gameEngine);
         this.level = gameEngine.getLevel();
-        board = level.getInitialBoard();
-        gameEngine.setConfiguration(board);
+        configuration = level.getInitialBoard();
+        gameEngine.setConfiguration(configuration);
     }
 
     
@@ -51,7 +43,7 @@ abstract public class ScenePlayGameController {
 
 
 
-    abstract public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI);
+    abstract public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, Piece finalI);
 
     abstract public void resetBoard(StackPane laserGameBoard);
     
@@ -70,13 +62,13 @@ abstract public class ScenePlayGameController {
 
     abstract public boolean isATargetAndMirrorPiece(Piece piece);
 
-    abstract public Board getBoard();
+    abstract public Board getConfiguration();
 
     abstract public GameEngine getGameEngine();
 
 
     abstract public void movePieceOnDrag(Piece piece, ImageView imageView);
 
-    abstract public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard);
+    abstract public void setScenePlayGameStandard(StandardUIBoard standardUIBoard);
 
 }

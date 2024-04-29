@@ -29,11 +29,9 @@ public class LaserGameUI extends Application {
 
 
         Scene scene;
-        int HEIGHT = 800;
-        int WIDTH = 1000;
         scene = new Scene(new AnchorPane(),
-                WIDTH,
-                HEIGHT);
+                UIConstants.viewWidth,
+                UIConstants.viewHeight);
         AnchorPane root = (new SceneStartPane(primaryStage)).getAnchorPaneRoot();
         scene.setRoot(root);
         //String style = this.getClass().getResource("/styling.css").toExternalForm();

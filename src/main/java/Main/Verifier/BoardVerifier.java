@@ -6,7 +6,6 @@ import Main.Pieces.*;
 
 import Main.Point;
 import Main.Shapes.LineSegment;
-import Main.Shapes.SegmentType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +25,7 @@ public class BoardVerifier {
         piecesHitByLaser = new ArrayList<>();
         stepCount = 0;
 
-        }
+    }
 
     private final Board configuration;
 
@@ -45,9 +44,9 @@ public class BoardVerifier {
         if (shot == null) return new VerificationResult(NoLaserPiece, null);
 
         VerificationStatusCode expandLaserStatusCode = expandLaser(shot);
-        
+
         Laser laser = new Laser(fragments.toArray(new LaserFragment[0]));
-        
+
         if (expandLaserStatusCode != Ok) return new VerificationResult(expandLaserStatusCode, laser);
 
         VerificationStatusCode pathVerificationStatusCode = verifyPath();
@@ -104,7 +103,6 @@ public class BoardVerifier {
         Point coordinates = configuration.getLasersFirstPosition(laserPiece);
 
 
-
         return new LaserShot(coordinates, orientation, 0);
     }
 
@@ -146,12 +144,10 @@ public class BoardVerifier {
             recordHistory(laserShot);
 
 
-
             if (isOutOfBounds(laserShot)) {
                 laserShot.stop();
                 return LaserOutOfBounds;
             }
-
 
 
             if (isPieceHit(laserShot)) {
@@ -173,12 +169,10 @@ public class BoardVerifier {
         Orientation[] orientations = getResultOfHit(piece, laserShot);
 
 
-
         if (orientations == null) {
             laserShot.stop();
             return LaserCrashedIntoPiece;
-        }
-        else if (orientations.length == 0) laserShot.stop();
+        } else if (orientations.length == 0) laserShot.stop();
         else if (orientations.length == 1) laserShot.setOrientation(orientations[0]);
         else {
             for (Orientation orientation : orientations) {
@@ -193,12 +187,12 @@ public class BoardVerifier {
         if (configuration instanceof SandboxBoard) {
 
             if (piece instanceof Area) {
-                return piece.hitByLaser(SandboxMode, null,laserShot.getOrientation(), null);
+                return piece.hitByLaser(SandboxMode, null, laserShot.getOrientation(), null);
             }
 
             LineSegment side = ((SandboxBoard) configuration).determineHitSide(piece, laserShot);
 
-            return piece.hitByLaser(SandboxMode, side.getType(),laserShot.getOrientation(), side.getOrientation());
+            return piece.hitByLaser(SandboxMode, side.getType(), laserShot.getOrientation(), side.getOrientation());
 
         }
 

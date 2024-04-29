@@ -1,14 +1,10 @@
 package View.Views;
 
 import Main.Pieces.*;
-import View.Controllers.CustomBackgrounds;
-import View.Controllers.ScenePlayGameStandardController;
-import View.GameState;
+import View.Controllers.StandardUIBoardController;
 import javafx.geometry.HPos;
-import javafx.geometry.Insets;
 import javafx.geometry.VPos;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
@@ -20,29 +16,29 @@ import javafx.scene.image.ImageView;
 
 
 
-public class ScenePlayGameStandard extends ScenePlayGame {
+public class StandardUIBoard extends ScenePlayGame {
 
     private Scene scenePlayGameStandard;
 
-    public ScenePlayGameStandard(Stage primaryStage, ScenePlayGameStandardController controller) {
+    public StandardUIBoard(Stage primaryStage, StandardUIBoardController controller) {
         super(primaryStage, controller);
         scenePlayGameStandard = createScenePlayGameStandard();
     }
 
     private Scene createScenePlayGameStandard() {
 
-        scenePlayGameStandard = createScenePlayGame();
-        laserGameBoard = createCenterPane();
+        scenePlayGameStandard = createScene();
+        board = createCenterPane();
 
         BorderPane root = (BorderPane) scenePlayGameStandard.getRoot();
 
         controller.setScenePlayGameStandard(this);
 
-        root.setCenter(laserGameBoard);
+        root.setCenter(board);
         root.setTop(topPane());
         root.setBottom(bottomPane());
         root.setRight(rightPane());
-        configureSizeOfWindow();
+        setBoardMaxSize();
 
         primaryStage.show();
 
@@ -72,7 +68,7 @@ public class ScenePlayGameStandard extends ScenePlayGame {
                 controller.handleInventoryDragAndDrop(square, root);
 
                 if (controller.isThereAPieceAt(row, adjustedCol)) {
-                    Piece piece = controller.getBoard().getPiece(row, adjustedCol);
+                    Piece piece = controller.getConfiguration().getPiece(row, adjustedCol);
                     Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
                     ImageView imageView = new ImageView(image);
 
