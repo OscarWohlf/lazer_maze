@@ -49,6 +49,11 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
         });
     }
 
+    @Override
+    public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
+
+    }
+
     public void rotatePiece(Piece piece, ImageView imageView) {
         imageView.setOnScroll(scrollEvent -> {
             board.rotatePiece(piece, new Orientation(scrollEvent.getDeltaY() * 0.15));
@@ -155,10 +160,6 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
 
     }
 
-    @Override
-    public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
-
-    }
 
     @Override
     public void resetBoard(StackPane laserGameBoard) {

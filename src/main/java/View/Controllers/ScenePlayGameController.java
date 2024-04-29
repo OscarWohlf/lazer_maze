@@ -51,6 +51,8 @@ abstract public class ScenePlayGameController {
 
     abstract public void handleImageDropOnCanvas(ImageView imageView, Canvas canvas);
 
+
+
     abstract public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI);
 
     abstract public void resetBoard(StackPane laserGameBoard);

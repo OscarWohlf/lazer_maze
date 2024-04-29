@@ -114,7 +114,6 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
             pane.getChildren().add(imageView);
 
-
             controller.movePieceOnDrag(piece, imageView);
             controller.matchPictureWithPieceOrientation(imageView, piece);
             controller.rotatePiece(piece, imageView);
@@ -130,6 +129,10 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
         return laserGameBoard;
     }
+
+
+
+
 
 
     public void setBorderForCanvas(Canvas canvas) {
