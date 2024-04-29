@@ -93,12 +93,6 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
 
 
 
-    @Override
-    public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard) {
-
-    }
-
-
     public GameModeResult shootLaser() {
         return gameEngine.checkLevel();
     }
@@ -109,6 +103,8 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
         Orientation orientation = board.getOrientationOf(piece);
         imageView.setRotate((orientation.degrees - 90) % 360);
     }
+
+
 
     @Override
     public boolean isThereAPieceAt(int row, int col) {
@@ -141,6 +137,17 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
         return gameEngine;
     }
 
+
+
+
+
+
+
+
+    @Override
+    public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard) {
+
+    }
 
 
     @Override

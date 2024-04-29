@@ -9,6 +9,7 @@ import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import View.Views.ScenePlayGameStandard;
 import javafx.scene.Node;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
@@ -65,7 +66,7 @@ public class ScenePlayGameStandardController extends ScenePlayGameController {
                     scenePlayGameStandard.fitImagesToSquares(square, imageView);
 
                     board.placePiece(pieceToPlace, finalCol, 4 - finalRow);
-                    // System.out.println(board.getPositionOfPiece(pieceToPlace));
+
                     root.add(imageView, finalCol, finalRow);
                     success = true;
                 }
@@ -80,6 +81,11 @@ public class ScenePlayGameStandardController extends ScenePlayGameController {
             }
             event.consume();
         });
+    }
+
+    @Override
+    public void handleImageDropOnCanvas(ImageView imageView, Canvas canvas) {
+
     }
 
 

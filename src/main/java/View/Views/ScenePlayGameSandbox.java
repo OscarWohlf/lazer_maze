@@ -118,6 +118,7 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
             controller.movePieceOnDrag(piece, imageView);
             controller.matchPictureWithPieceOrientation(imageView, piece);
             controller.rotatePiece(piece, imageView);
+            controller.handleImageDropOnCanvas(imageView, canvas);
 
             pane.setOnMouseClicked(event -> {
                 System.out.println(event.getX());

@@ -10,6 +10,7 @@ import Main.Pieces.TargetAndMirror;
 import Main.Point;
 import View.Views.ScenePlayGameStandard;
 import javafx.scene.Node;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.ClipboardContent;
@@ -48,6 +49,8 @@ abstract public class ScenePlayGameController {
 
     abstract public void handleInventoryDragAndDrop(Rectangle square, GridPane root);
 
+    abstract public void handleImageDropOnCanvas(ImageView imageView, Canvas canvas);
+
     abstract public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI);
 
     abstract public void resetBoard(StackPane laserGameBoard);
@@ -75,4 +78,5 @@ abstract public class ScenePlayGameController {
     abstract public void movePieceOnDrag(Piece piece, ImageView imageView);
 
     abstract public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard);
+
 }
