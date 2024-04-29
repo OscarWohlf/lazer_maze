@@ -27,32 +27,6 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
         super(gameEngine);
     }
 
-    @Override
-    public List<Piece> getOriginalPiecesOnBoard() {
-        return super.originalPiecesOnBoard;
-    }
-
-    @Override
-    public void setOriginalPiecesOnBoard(List<Piece> originalPiecesOnBoard) {
-        this.originalPiecesOnBoard = originalPiecesOnBoard;
-    }
-
-
-    public void handleImageDropOnCanvas(ImageView imageView, Canvas canvas) {
-        imageView.setOnDragDetected(event -> {
-            imageView.startFullDrag();
-        });
-
-        canvas.setOnDragOver(event -> {
-            event.acceptTransferModes(TransferMode.COPY_OR_MOVE);
-            event.consume();
-        });
-    }
-
-    @Override
-    public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
-
-    }
 
     public void rotatePiece(Piece piece, ImageView imageView) {
         imageView.setOnScroll(scrollEvent -> {
@@ -80,18 +54,16 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
             double offsetX = event.getSceneX() - initialX;
             double offsetY = event.getSceneY() - initialY;
 
-            // Update the translate properties to move the ImageView
-            imageView.setTranslateX(offsetX);
-            imageView.setTranslateY(offsetY);
-        });
-
-        imageView.setOnMouseReleased(event -> {
-            // Calculate the new position on the board and place the piece
             double newTranslateX = imageView.getTranslateX() + initX;
             double newTranslateY = imageView.getTranslateY() - initY;
             double adjustedY = newTranslateY * -1;
+
+            imageView.setTranslateX(offsetX);
+            imageView.setTranslateY(offsetY);
             //System.out.println(board.placePiece(piece, newTranslateX,  adjustedY));
-            board.placePiece(piece, board.getOrientationOf(piece), newTranslateX, adjustedY);
+            if ((newTranslateX >= 0 && newTranslateX < 650) &&  (newTranslateY >= 0 && newTranslateY < 600)) {
+                board.placePiece(piece, board.getOrientationOf(piece), newTranslateX, adjustedY);
+            }
             //System.out.println(imageView.getRotate());
         });
     }
@@ -108,6 +80,28 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
         Orientation orientation = board.getOrientationOf(piece);
         imageView.setRotate((orientation.degrees - 90) % 360);
     }
+
+
+    @Override
+    public Board getBoard() {
+        return board;
+    }
+
+    @Override
+    public GameEngine getGameEngine() {
+        return gameEngine;
+    }
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -132,21 +126,26 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
         return piece instanceof TargetAndMirror;
     }
 
+
     @Override
-    public Board getBoard() {
-        return board;
+    public List<Piece> getOriginalPiecesOnBoard() {
+        return super.originalPiecesOnBoard;
     }
 
     @Override
-    public GameEngine getGameEngine() {
-        return gameEngine;
+    public void setOriginalPiecesOnBoard(List<Piece> originalPiecesOnBoard) {
+        this.originalPiecesOnBoard = originalPiecesOnBoard;
     }
 
 
+    public void handleImageDropOnCanvas(ImageView imageView, Canvas canvas) {
 
+    }
 
+    @Override
+    public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
 
-
+    }
 
 
     @Override

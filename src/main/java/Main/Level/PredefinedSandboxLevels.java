@@ -18,6 +18,7 @@ public class PredefinedSandboxLevels {
         List<Level> predefinedSandboxLevels = new ArrayList<>();
         predefinedSandboxLevels.add(createLevel1());
         predefinedSandboxLevels.add(createLevel2());
+        predefinedSandboxLevels.add(createLevel3());
         return predefinedSandboxLevels;
     }
 
@@ -27,12 +28,8 @@ public class PredefinedSandboxLevels {
         builder.initialBoard.placeMovableAndRotatablePiece(LaserPiece.class, new Orientation(0), 200, 0);
         builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 600, 200);
         builder.initialBoard.placeMovableAndRotatablePiece(BeamSplitter.class, new Orientation(0), 200, 200);
-        builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 300, 300);
         builder.initialBoard.placeMovableAndRotatablePiece(WallPiece.class, new Orientation(0), 400, 400);
         builder.initialBoard.placeMovableAndRotatableTargetAndMirrorPiece(true, new Orientation(0), 500, 500);
-
-        builder.addPieceToInventory(WallPiece.class);
-        builder.addPieceToInventory(Flicker.class);
         return builder.build();
     }
 
@@ -42,6 +39,19 @@ public class PredefinedSandboxLevels {
         builder.initialBoard.placeMovableAndRotatableTargetAndMirrorPiece(true, new Orientation(0), 600, 200);
         builder.initialBoard.placeMovableAndRotatablePiece(WallPiece.class, new Orientation(0), 300, 300);
         return builder.build();
+    }
+
+    private static Level createLevel3() {
+        LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 2, INSANE, 1);
+        builder.initialBoard.placeMovableAndRotatablePiece(LaserPiece.class, new Orientation(0), 200, 0);
+        builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 600, 200);
+        builder.initialBoard.placeMovableAndRotatablePiece(BeamSplitter.class, new Orientation(0), 200, 200);
+        builder.initialBoard.placeMovableAndRotatablePiece(BeamSplitter.class, new Orientation(0), 400, 200);
+        builder.initialBoard.placeMovableAndRotatablePiece(WallPiece.class, new Orientation(0), 400, 400);
+        builder.initialBoard.placeMovableAndRotatableTargetAndMirrorPiece(true, new Orientation(0), 500, 500);
+        builder.initialBoard.placeMovableAndRotatableTargetAndMirrorPiece(true, new Orientation(0), 400, 500);
+        return builder.build();
+
     }
 
     public static Level stringToSandboxLevel(String stringLevel) {
@@ -64,6 +74,7 @@ public class PredefinedSandboxLevels {
             default -> throw new RuntimeException("Level not found");
             case 1 -> createLevel1();
             case 2 -> createLevel2();
+            case 3 -> createLevel3();
         };
     }
 }

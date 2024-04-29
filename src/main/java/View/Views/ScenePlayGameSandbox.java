@@ -61,11 +61,15 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         root.setCenter(laserGameBoard);
         root.setTop(topPane());
         root.setRight(rightPane());
-        root.setBottom(bottomPane());
 
         primaryStage.show();
 
         return scenePlayGameSandbox;
+    }
+
+    @Override
+    protected HBox bottomPane() {
+        return null;
     }
 
     @Override
@@ -117,7 +121,6 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
             controller.movePieceOnDrag(piece, imageView);
             controller.matchPictureWithPieceOrientation(imageView, piece);
             controller.rotatePiece(piece, imageView);
-            controller.handleImageDropOnCanvas(imageView, canvas);
 
             pane.setOnMouseClicked(event -> {
                 System.out.println(event.getX());
