@@ -26,7 +26,6 @@ public class StandardBoard extends Board {
     public final static Orientation DEFAULT_ORIENTATION = new Orientation(OrientationENUM.DOWN.degrees);
 
     public boolean isOutOfBounds(double x, double y) {
-
         boolean isOutOfBound = x < 0 || x >= size || y < 0 || y >= size;
         return isOutOfBound;
     }
