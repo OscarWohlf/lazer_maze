@@ -3,11 +3,10 @@ package View.Controllers;
 import Main.Boards.*;
 import Main.GameEngine;
 import Main.GameModeResult;
-import Main.Level.Level;
 import Main.Orientations.*;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
-import View.Views.ScenePlayGameStandard;
+import View.Views.StandardUIBoard;
 import javafx.scene.Node;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.Image;
@@ -18,23 +17,23 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 
 import Main.Point;
+
 import java.util.ArrayList;
 import java.util.List;
 
 import static Main.Orientations.OrientationENUM.orientationToOrientationENUM;
 
 
-public class ScenePlayGameStandardController extends ScenePlayGameController {
+public class StandardUIBoardController extends ScenePlayGameController {
 
-    private ScenePlayGameStandard scenePlayGameStandard;
+    private StandardUIBoard standardUIBoard;
 
-
-    public ScenePlayGameStandardController(GameEngine gameEngine) {
+    public StandardUIBoardController(GameEngine gameEngine) {
         super(gameEngine);
     }
 
-    public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard) {
-        this.scenePlayGameStandard = scenePlayGameStandard;
+    public void setScenePlayGameStandard(StandardUIBoard standardUIBoard) {
+        this.standardUIBoard = standardUIBoard;
     }
 
     public List<Piece> getOriginalPiecesOnBoard() {
@@ -52,7 +51,7 @@ public class ScenePlayGameStandardController extends ScenePlayGameController {
             if (db.hasImage() && dragPiece != null) {
                 int finalRow = GridPane.getRowIndex(square);
                 int finalCol = GridPane.getColumnIndex(square);
-                Piece piece = board.getPiece(finalCol, 4 - finalRow);
+                Piece piece = configuration.getPiece(finalCol, 4 - finalRow);
                 if (piece == null) {
                     Piece pieceToPlace = dragPiece;
                     Image image = db.getImage();
@@ -61,11 +60,11 @@ public class ScenePlayGameStandardController extends ScenePlayGameController {
                         rotatePiece(pieceToPlace, imageView);
                     });
 
-                    scenePlayGameStandard.setBorderForRotatablePiece(imageView);
-                    scenePlayGameStandard.alignImageView(imageView);
-                    scenePlayGameStandard.fitImagesToSquares(square, imageView);
+                    standardUIBoard.setBorderForRotatablePiece(imageView);
+                    standardUIBoard.alignImageView(imageView);
+                    standardUIBoard.fitImagesToSquares(square, imageView);
 
-                    board.placePiece(pieceToPlace, finalCol, 4 - finalRow);
+                    configuration.placePiece(pieceToPlace, finalCol, 4 - finalRow);
 
                     root.add(imageView, finalCol, finalRow);
                     success = true;
@@ -84,12 +83,12 @@ public class ScenePlayGameStandardController extends ScenePlayGameController {
     }
 
 
-    public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
+    public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, Piece piece) {
         Dragboard db = imageView.startDragAndDrop(TransferMode.MOVE);
         ClipboardContent content = new ClipboardContent();
         content.putImage(imageView.getImage());
         db.setContent(content);
-        dragPiece = gameEngine.getLevel().getInventory().get(finalI);
+        dragPiece = piece;
         imageView.setOnDragDone(event1 -> {
             if (event1.getTransferMode() == TransferMode.MOVE) {
                 imageView.setImage(null);
@@ -99,23 +98,21 @@ public class ScenePlayGameStandardController extends ScenePlayGameController {
     }
 
 
-    public void resetBoard(StackPane laserGameBoard) {
-        List<Piece> currentPiecesOnBoard = board.getPiecesOnBoard();
-        List<Piece> piecesFromInventory = new ArrayList<>(currentPiecesOnBoard);
+    public void resetBoard(StackPane board) {
+        List<Piece> piecesFromInventory = this.configuration.getPiecesOnBoard();
         piecesFromInventory.removeAll(getOriginalPiecesOnBoard());
 
         List<Node> imagesToRemove = new ArrayList<>();
         List<Point> piecesToRemove = new ArrayList<>();
 
         GridPane pane = null;
-        for (Node node1 : laserGameBoard.getChildren()) {
-            if (node1 instanceof GridPane) {
-                pane = (GridPane) node1;
-                for (Node node : ((GridPane) node1).getChildren()) {
+        for (Node node1 : board.getChildren()) {
+            if (node1 instanceof GridPane gridPane) {
+                for (Node node : gridPane.getChildren()) {
                     if (node instanceof ImageView) {
                         int row = GridPane.getRowIndex(node);
                         int col = GridPane.getColumnIndex(node);
-                        Piece piece = board.getPiece(col, 4 - row);
+                        Piece piece = this.configuration.getPiece(col, 4 - row);
                         if (piecesFromInventory.contains(piece)) {
                             piecesToRemove.add(new Point(col, row));
                             imagesToRemove.add(node);
@@ -128,7 +125,7 @@ public class ScenePlayGameStandardController extends ScenePlayGameController {
         pane.getChildren().removeAll(imagesToRemove);
 
         for (Point position : piecesToRemove) {
-            board.removePieceAt(position.x, 4 - position.y);
+            configuration.removePieceAt(position.x, 4 - position.y);
         }
     }
 
@@ -140,7 +137,7 @@ public class ScenePlayGameStandardController extends ScenePlayGameController {
 
     public void rotatePiece(Piece piece, ImageView imageView) {
     if (piece != null && piece.getIsRotatable()) {
-        board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
+        configuration.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(configuration.getOrientationOf(piece)));
         imageView.setRotate((imageView.getRotate() - 90) % 360);
         }
     }
@@ -148,7 +145,7 @@ public class ScenePlayGameStandardController extends ScenePlayGameController {
 
     public void matchPictureWithPieceOrientation(ImageView imageView, Piece piece) {
 
-        Orientation orientation = board.getOrientationOf(piece);
+        Orientation orientation = configuration.getOrientationOf(piece);
 
         switch (orientationToOrientationENUM(orientation)) {
             case LEFT:
@@ -168,7 +165,7 @@ public class ScenePlayGameStandardController extends ScenePlayGameController {
 
 
     public boolean isThereAPieceAt(int row, int col) {
-        return board.getPiece(row, col) != null;
+        return configuration.getPiece(row, col) != null;
     }
 
     public boolean isTargetMustBeHit(TargetAndMirror piece) {
@@ -180,8 +177,8 @@ public class ScenePlayGameStandardController extends ScenePlayGameController {
         return piece instanceof TargetAndMirror;
     }
 
-    public Board getBoard() {
-        return board;
+    public Board getConfiguration() {
+        return configuration;
     }
 
     public GameEngine getGameEngine() {

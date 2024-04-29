@@ -20,16 +20,15 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 
-public class ScenePlayGameSandbox extends ScenePlayGame {
+public class SandboxUIBoard extends ScenePlayGame {
 
     private Scene scenePlayGameSandbox;
     private GraphicsContext gc;
 
     private ScenePlayGameController sandboxController;
 
-    public ScenePlayGameSandbox(Stage primaryStage, ScenePlayGameController controller) {
+    public SandboxUIBoard(Stage primaryStage, ScenePlayGameController controller) {
         super(primaryStage, controller);
-        System.out.println(controller.getBoard());
         sandboxController = controller;
         scenePlayGameSandbox = createScenePlayGameSandbox();
     }
@@ -56,11 +55,11 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
 
     private Scene createScenePlayGameSandbox() {
-        scenePlayGameSandbox = createScenePlayGame();
-        laserGameBoard = createSandboxBoard();
+        scenePlayGameSandbox = createScene();
+        board = createSandboxBoard();
         BorderPane root = (BorderPane) scenePlayGameSandbox.getRoot();
 
-        root.setCenter(laserGameBoard);
+        root.setCenter(board);
         root.setTop(topPane());
         root.setRight(rightPane());
 
@@ -78,12 +77,12 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
     protected VBox rightPane() {
         VBox actions = new VBox();
 
-        Button resetBoard = resetBoard();
+        Button returnToInventory = createReturnToInventoryButton();
 
-        Button shootLaser = getShootLaser();
+        Button shootLaser = createShootLaserButton();
 
         actions.setAlignment(Pos.CENTER);
-        actions.getChildren().addAll(resetBoard, shootLaser);
+        actions.getChildren().addAll(resetBoard(), shootLaser);
         return actions;
     }
 
@@ -94,8 +93,8 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
             controller.getGameEngine().setLevel(controller.getGameEngine().getLevel());
 
             var con = new ScenePlayGameSandboxController(controller.getGameEngine());
-            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage,con );
-            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
+            SandboxUIBoard scenePlayGameSandbox = new SandboxUIBoard(primaryStage,con );
+            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGameSandbox());
 
         });
 
@@ -114,15 +113,15 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         gc.setFill(Color.WHITE);
         gc.fillRect(0, 0, canvasWidth, canvasHeight);
 
-        laserGameBoard.getChildren().add(canvas);
-        laserGameBoard.setAlignment(Pos.BOTTOM_LEFT);
-        laserGameBoard.setPrefSize(canvasWidth, canvasHeight);
+        board.getChildren().add(canvas);
+        board.setAlignment(Pos.BOTTOM_LEFT);
+        board.setPrefSize(canvasWidth, canvasHeight);
         Pane pane = new Pane();
         pane.setPrefSize(canvasWidth, canvasHeight);
-        laserGameBoard.getChildren().add(pane);
+        board.getChildren().add(pane);
 
-        for (Piece piece : controller.getBoard().getPiecesOnBoard()) {
-            Point coord = controller.getBoard().getPositionOfPiece(piece);
+        for (Piece piece : controller.getConfiguration().getPiecesOnBoard()) {
+            Point coord = controller.getConfiguration().getPositionOfPiece(piece);
 
             Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
             ImageView imageView = new ImageView(image);
@@ -142,7 +141,7 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
         setBorderForCanvas(canvas);
 
-        return laserGameBoard;
+        return board;
     }
 
 

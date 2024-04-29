@@ -1,4 +1,4 @@
-Feature: As a player I want to be able to choose a game mode, so that the game loads that mode
+Feature: As a player I want to be able to choose a game mode, so that he game loads that mode
 
   Scenario: Choosing campaign mode as a game mode
     Given a game where a game mode has not been chosen

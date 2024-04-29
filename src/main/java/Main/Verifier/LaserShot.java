@@ -5,8 +5,8 @@ import Main.Orientations.*;
 import Main.Pieces.Piece;
 import Main.Point;
 
- public class LaserShot {
-    
+public class LaserShot {
+
     public LaserShot(double x, double y, int laserFragmentId, Orientation orientation) {
         this.x = x;
         this.y = y;
@@ -24,16 +24,16 @@ import Main.Point;
     private double y;
     private boolean isMoving;
 
-     public boolean isMoving() {
-         return isMoving;
-     }
+    public boolean isMoving() {
+        return isMoving;
+    }
 
-     public void stop() {
-         isMoving = false;
-     }
+    public void stop() {
+        isMoving = false;
+    }
 
-     final int laserFragmentId;
-    
+    final int laserFragmentId;
+
     public Point getCoordinates() {
         return new Point(x, y);
     }
@@ -57,15 +57,16 @@ import Main.Point;
     }
 
     public void moveLaserShot() {
-        x = x +  Math.cos(Math.toRadians(orientation.degrees));
-        y = y +  Math.sin(Math.toRadians(orientation.degrees));
+        // 1.0E-15 is added to make very small negative numbers positive
+        x = x + (Math.cos(Math.toRadians(orientation.degrees))) + 1.0E-15;
+        y = y + (Math.sin(Math.toRadians(orientation.degrees))) + 1.0E-15;
     }
 
-     public Piece getPieceThatWasJustHit() {
+    public Piece getPieceThatWasJustHit() {
         return pieceThatWasJustHit;
-     }
+    }
 
-     public void setPieceThatWasJustHit(Piece piece) {
+    public void setPieceThatWasJustHit(Piece piece) {
         this.pieceThatWasJustHit = piece;
-     }
- }
+    }
+}
