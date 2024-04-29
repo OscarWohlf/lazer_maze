@@ -1,21 +1,16 @@
 package View.Controllers;
 
 import Main.Boards.Board;
-import Main.Boards.SandboxBoard;
-import Main.Boards.StandardBoard;
 import Main.GameEngine;
 import Main.GameModeResult;
-import Main.Level.Level;
 import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
-import View.Views.ScenePlayGameSandbox;
+import Main.Point;
 import View.Views.ScenePlayGameStandard;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.DragEvent;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.input.ScrollEvent;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
@@ -23,10 +18,7 @@ import javafx.scene.shape.Rectangle;
 
 import java.util.List;
 
-import static Main.Orientations.OrientationENUM.orientationToOrientationENUM;
-
 public class ScenePlayGameSandboxController extends ScenePlayGameController {
-
 
     double initialX;
     double initialY;
@@ -59,59 +51,47 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
 
     public void rotatePiece(Piece piece, ImageView imageView) {
         imageView.setOnScroll(scrollEvent -> {
-            board.rotatePiece(piece, new Orientation(scrollEvent.getDeltaY() * 0.2));
-            imageView.setRotate(imageView.getRotate() + scrollEvent.getDeltaY() * 0.2);
-
-            // System.out.println("This is piece = " + board.getOrientationOf(piece).degrees);
-            // System.out.println(imageView.getRotate() % 360);
+            board.rotatePiece(piece, new Orientation(scrollEvent.getDeltaY() * 0.15));
+            imageView.setRotate((imageView.getRotate() - scrollEvent.getDeltaY() * 0.15));
         });
-
     }
 
     public void movePieceOnDrag(Piece piece, ImageView imageView) {
+        final double initX = board.getPositionOfPiece(piece).x;
+        final double initY = board.getPositionOfPiece(piece).y;
+
         imageView.setOnMousePressed(event -> {
-            // Record the initial position of the mouse click in scene coordinates
+            // Record the initial position of the mouse click in scene coordinates relative to the piece
             initialX = event.getSceneX();
             initialY = event.getSceneY();
+
+            // Record the initial translate coordinates of the piece
+            initialX -= imageView.getTranslateX();
+            initialY -= imageView.getTranslateY();
         });
 
-
         imageView.setOnMouseDragged(event -> {
-            // Calculate the offset from the initial position
+            // Calculate the new translation based on the difference between current and initial mouse positions
             double offsetX = event.getSceneX() - initialX;
             double offsetY = event.getSceneY() - initialY;
 
-            // Update the initial position for the next drag event
-            initialX = event.getSceneX();
-            initialY = event.getSceneY();
-
             // Update the translate properties to move the ImageView
-            double newTranslateX = imageView.getTranslateX() + offsetX;
-            double newTranslateY = imageView.getTranslateY() + offsetY;
-
-            // Ensure the ImageView does not move beyond the canvas boundaries
-            if (newTranslateX >= -10 && newTranslateX <= 650) {
-                imageView.setTranslateX(newTranslateX);
-            }
-            if (newTranslateY >= -80 && newTranslateY <= 570) {
-                imageView.setTranslateY(newTranslateY);
-            }
-
-            // Update the position of the piece on the board
-            board.placePiece(piece, newTranslateX, newTranslateY);
-            System.out.println("x = " + newTranslateX + "y = " + newTranslateY);
-            System.out.println(board.getPiece(newTranslateX, newTranslateY));
-            System.out.println(board.getPiecesOnBoard());
+            imageView.setTranslateX(offsetX);
+            imageView.setTranslateY(offsetY);
         });
 
         imageView.setOnMouseReleased(event -> {
-            imageView.setTranslateX(event.getSceneX());
-            imageView.setTranslateY(event.getSceneY());
-
-            //System.out.println(board.getPiece(imageView.getTranslateX(), imageView.getTranslateY()));
-            // System.out.println("Position of piece moved to x: "  + imageView.getTranslateX() + " y: " + imageView.getTranslateY());
+            // Calculate the new position on the board and place the piece
+            double newTranslateX = imageView.getTranslateX() + initX;
+            double newTranslateY = imageView.getTranslateY() - initY;
+            double adjustedY = newTranslateY * -1;
+            //System.out.println(board.placePiece(piece, newTranslateX,  adjustedY));
+            board.placePiece(piece, board.getOrientationOf(piece), newTranslateX, adjustedY);
+            //System.out.println(imageView.getRotate());
         });
     }
+
+
 
     @Override
     public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard) {
@@ -127,7 +107,7 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
     @Override
     public void matchPictureWithPieceOrientation(ImageView imageView, Piece piece) {
         Orientation orientation = board.getOrientationOf(piece);
-        imageView.setRotate(imageView.getRotate() + orientation.degrees % 360);
+        imageView.setRotate((orientation.degrees - 90) % 360);
     }
 
     @Override
@@ -160,7 +140,6 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
     public GameEngine getGameEngine() {
         return gameEngine;
     }
-
 
 
 

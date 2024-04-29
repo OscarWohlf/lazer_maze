@@ -236,10 +236,10 @@ public abstract class ScenePlayGame {
             GameModeStatusCode gameModeStatusCode = result.statusCode;
             System.out.println(gameModeStatusCode);
             controller.getBoard().getPiecesOnBoard().forEach(piece -> System.out.println(piece.getClass() + " " + controller.getBoard().getOrientationOf(piece)));
-            System.out.println(laser);
+            // System.out.println(laser);
             drawLaserFragment();
-//            currentLivesIfCampaignMode();
-//            actionBasedOnGameModeResult(gameModeStatusCode);
+            //currentLivesIfCampaignMode();
+            //actionBasedOnGameModeResult(gameModeStatusCode);
         });
 
         VBox.setMargin(shootLaser, new Insets(20));

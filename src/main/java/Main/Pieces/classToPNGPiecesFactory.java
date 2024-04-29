@@ -8,12 +8,13 @@ public class classToPNGPiecesFactory {
 
 
     static String targetAndMirrorPath = "file:src/main/Resources/Pieces/TargetAndMirrorPiece.png";
-    static String laserPiecePath = "file:src/main/Resources/Pieces/LaserPiece.png";
+    static String laserPiecePath =   "file:src/main/Resources/Pieces/LaserPiece.png";
     static String beamSplitterPath = "file:src/main/Resources/Pieces/BeamSplitterPiece.png";
     static String doubleMirrorPath = "file:src/main/Resources/Pieces/DoubleMirrorPiece.png";
-    static String checkpointPath = "file:src/main/Resources/Pieces/CheckpointPiece.png";
+    static String checkpointPath =  "file:src/main/Resources/Pieces/CheckpointPiece.png";
     static String cellBlockerPath = "file:src/main/Resources/Pieces/CellBlockerPiece.png";
-
+    static String flickerPath =     "file:src/main/Resources/Pieces/FlickerPiece.png";
+    static String wallPath =        "file:src/main/Resources/Pieces/WallPiece.png";
 
     public static Image pieceClassToPNG(Class<? extends Piece> piece) {
 
@@ -39,6 +40,12 @@ public class classToPNGPiecesFactory {
                 break;
             case "CellBlocker" :
                 imagePath = cellBlockerPath;
+                break;
+            case "Flicker":
+                imagePath = flickerPath;
+                break;
+            case "WallPiece":
+                imagePath = wallPath;
                 break;
             default:
                 imagePath = "";

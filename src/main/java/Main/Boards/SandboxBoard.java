@@ -55,13 +55,8 @@ public class SandboxBoard extends Board {
             removePieceAt(old_coordinates);
         }
 
-
         boolean isPositionOccupied = isOccupied(coordinate);
         if (isPositionOccupied) return MoveStatusCode.OccupiedPosition;
-
-
-
-
 
         piecesOnBoard.add(new PieceOnBoard(piece, orientation, coordinate));
         return MoveStatusCode.OK;
@@ -81,7 +76,6 @@ public class SandboxBoard extends Board {
 
 
     public boolean isOutOfBounds(double x, double y) {
-
 
         return x < 0  || x >= getSettings().BOARD_LENGTH || y < 0  || y >= getSettings().BOARD_HEIGHT;
     }

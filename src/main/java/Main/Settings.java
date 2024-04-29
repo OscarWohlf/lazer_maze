@@ -17,11 +17,11 @@ public class Settings {
 
 
     private Settings() {
-        SITBOX_RADIUS = 50;
-        BOARD_LENGTH = 800;
+        SITBOX_RADIUS = 48.87;
+        BOARD_LENGTH = 625;
         BOARD_HEIGHT = 600;
         DEFAULT_ORIENTATION_HITBOX = 45;
-        DEFAULT_ORIENTATION_RECTANGULAR_HITBOX = Math.toDegrees(1.393085726);
+        DEFAULT_ORIENTATION_RECTANGULAR_HITBOX = 58.6;
         TOLERENCE = 1e-9;
         DEFAULT_ORIENTATION_OF_PIECE = 270;
         LASER_CHECKDISTANCE = 1;

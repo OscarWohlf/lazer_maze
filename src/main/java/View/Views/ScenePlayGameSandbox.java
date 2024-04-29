@@ -1,29 +1,18 @@
 package View.Views;
 
-import Main.Boards.SandboxBoard;
-import Main.GameModeResult;
-import Main.GameModeStatusCode;
-import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
-import Main.Pieces.TargetAndMirror;
 import Main.Pieces.classToPNGPiecesFactory;
 import Main.Point;
-import Main.Verifier.Laser;
-import View.Controllers.LaserGameButtons;
+import View.Controllers.InfoLabel;
 import View.Controllers.ScenePlayGameController;
-import View.Controllers.ScenePlayGameSandboxController;
-import View.Controllers.ScenePlayGameStandardController;
-import View.GameState;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.SubScene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Button;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -55,7 +44,7 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
     @Override
     protected int getCanvasSizeX() {
-        return 750;
+        return 650;
     }
 
     @Override
@@ -79,13 +68,26 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         return scenePlayGameSandbox;
     }
 
-    private StackPane createSandboxBoard() {
-        int pieceSize = 92;
+    @Override
+    protected VBox rightPane() {
+        VBox actions = new VBox();
 
-        int actionsWidth = 250;
-        int inventoryHeight = 200;
-        int canvasWidth = width - actionsWidth;
-        int canvasHeight = height - inventoryHeight;
+        Button returnToInventory = returnPiecesToInventory();
+
+        Button shootLaser = getShootLaser();
+
+        actions.setAlignment(Pos.CENTER);
+        actions.getChildren().addAll(returnToInventory, shootLaser);
+        return actions;
+    }
+
+
+
+    private StackPane createSandboxBoard() {
+        final int pieceSize = 100;
+
+        int canvasWidth = getCanvasSizeX();
+        int canvasHeight = getCanvasSizeY();
 
         Canvas canvas = new Canvas(canvasWidth, canvasHeight);
         gc = canvas.getGraphicsContext2D();
@@ -93,7 +95,7 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         gc.fillRect(0, 0, canvasWidth, canvasHeight);
 
         laserGameBoard.getChildren().add(canvas);
-        laserGameBoard.setAlignment(Pos.TOP_LEFT);
+        laserGameBoard.setAlignment(Pos.BOTTOM_LEFT);
         laserGameBoard.setPrefSize(canvasWidth, canvasHeight);
         Pane pane = new Pane();
         pane.setPrefSize(canvasWidth, canvasHeight);
@@ -116,6 +118,11 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
             controller.movePieceOnDrag(piece, imageView);
             controller.matchPictureWithPieceOrientation(imageView, piece);
             controller.rotatePiece(piece, imageView);
+
+            pane.setOnMouseClicked(event -> {
+                System.out.println(event.getX());
+                System.out.println(getCanvasSizeY() - event.getY());
+            });
         }
 
         setBorderForCanvas(canvas);

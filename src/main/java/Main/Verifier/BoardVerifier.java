@@ -54,7 +54,6 @@ public class BoardVerifier {
 
         VerificationStatusCode result = compareStatusCodes(pathVerificationStatusCode, expandLaserStatusCode);
 
-        System.out.println("laser = " + laser);
         return new VerificationResult(result, laser);
     }
 
@@ -142,7 +141,7 @@ public class BoardVerifier {
             if (!laserShot.isMoving()) continue;
 
 
-            System.out.println(laserShot.getX() + " " + laserShot.getY());
+            // System.out.println(laserShot.getX() + " " + laserShot.getY());
             laserShot.moveLaserShot();
             recordHistory(laserShot);
 

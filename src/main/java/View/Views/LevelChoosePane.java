@@ -408,7 +408,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         sandboxLevelButtons.setAlignment(Pos.CENTER);
         sandboxLevelButtons.setPrefWidth(70);
 
-        for (int i = 1; i <= PredefinedLevelsStandard.getPredefinedLevels().size(); i++) {
+        for (int i = 1; i <= PredefinedSandboxLevels.getPredefinedSandboxLevels().size(); i++) {
             LaserGameButtons sandboxLevelButton = createSandboxLevelButton(i);
             sandboxLevelButtons.getChildren().add(sandboxLevelButton);
         }
