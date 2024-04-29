@@ -1,10 +1,9 @@
 package Main.steps;
 
-
+import Main.Multiplayer.OnlineGameController;
 import Main.Models.Game;
 import Main.Models.GameStatus;
 import Main.Models.Player;
-import Main.Multiplayer.OnlineGameController;
 import Main.Subscriber.Subscriber;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -32,12 +31,12 @@ public class MultiplayerSteps {
     @Given("a running server")
     public void aRunningServer() {
         // You must write `mvn spring-boot:run` in the terminal in the root of the project to start the server 
-        // If the server have not been started, the remaining tests will fail
+        // If the server have no been started, the remaining tests will fail
     }
 
     @And("client{int} is connected to the server")
     public void clientIsConnectedToTheServer(int arg0) {
-        OnlineGameController gameController = new OnlineGameController(
+        OnlineGameController gameController = new TestGameController(
                 new Subscriber<Game>() {
                     @Override
                     public void update(Game state) {
@@ -55,7 +54,7 @@ public class MultiplayerSteps {
 
     @When("client{int} joins the server")
     public void clientJoinsTheServer(int arg0) {
-        OnlineGameController client = new OnlineGameController(
+        OnlineGameController client = new TestGameController(
                 new Subscriber<Game>() {
                     @Override
                     public void update(Game state) {
@@ -107,6 +106,13 @@ public class MultiplayerSteps {
         GameStatus status = GameStatus.valueOf(arg2);
         Assert.assertEquals(game1.getStatus(), status);
         Assert.assertEquals(game2.getStatus(), status);
+    }
+    
+    private static class TestGameController extends OnlineGameController {
+        public TestGameController(Subscriber<Game> subscriber) {
+            super();
+            addSubscriber(subscriber);
+        }
     }
 }
 

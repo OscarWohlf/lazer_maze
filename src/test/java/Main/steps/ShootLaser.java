@@ -4,6 +4,7 @@ import Main.Board;
 import Main.Orientations.Orientation;
 import Main.Orientations.OrientationFactory;
 import Main.Pieces.Piece;
+import Main.Pieces.PieceFactory;
 import Main.Verifier.*;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.TargetAndMirror;
@@ -13,6 +14,8 @@ import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
 
 import junit.framework.Assert;
+
+import static Main.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCode;
 import static java.lang.Double.parseDouble;
 
 public class ShootLaser {
@@ -48,6 +51,9 @@ public class ShootLaser {
 
     @Then("a LaserStatus of {string} has been raised")
     public void aLaserStatusOfHasBeenRaised(String arg0) {
+
+        VerificationStatusCode cas = stringToLaserStatusCode(arg0);
+
         Assert.assertEquals(stringToLaserStatusCode(arg0), result.statusCode);
     }
 
