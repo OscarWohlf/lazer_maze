@@ -4,6 +4,7 @@ import Main.Boards.Board;
 import Main.GameEngine;
 import Main.GameModeResult;
 import Main.Orientations.Orientation;
+import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import Main.Point;
@@ -54,18 +55,16 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
             double offsetX = event.getSceneX() - initialX;
             double offsetY = event.getSceneY() - initialY;
 
+            imageView.setTranslateX(offsetX);
+            imageView.setTranslateY(offsetY);
+        });
+
+        imageView.setOnMouseReleased(event -> {
             double newTranslateX = imageView.getTranslateX() + initX;
             double newTranslateY = imageView.getTranslateY() - initY;
             double adjustedY = newTranslateY * -1;
+            board.placePiece(piece, board.getOrientationOf(piece), newTranslateX, adjustedY);
 
-            imageView.setTranslateX(offsetX);
-            imageView.setTranslateY(offsetY);
-
-            //System.out.println(board.placePiece(piece, newTranslateX,  adjustedY));
-            if ((newTranslateX >= 51 && newTranslateX < 600) &&  (adjustedY >= 51 && adjustedY < 550)) {
-                board.placePiece(piece, board.getOrientationOf(piece), newTranslateX, adjustedY);
-            }
-            //System.out.println(imageView.getRotate());
         });
     }
 

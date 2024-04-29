@@ -175,7 +175,7 @@ public class PredefinedLevelsStandard {
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 4);
         builder.initialBoard.placeRotatablePiece(Checkpoint.class,2, 3);
-        builder.initialBoard.placeNonRotatablePiece(DoubleMirror.class, new Orientation(OrientationENUM.RIGHT.degrees), 1, 2);
+        builder.initialBoard.placeNonRotatablePiece(DoubleMirror.class, new Orientation(OrientationENUM.UP.degrees), 1, 2);
 
         builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(OrientationENUM.DOWN.degrees), 3, 0);
         builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(OrientationENUM.RIGHT.degrees), 4, 1);

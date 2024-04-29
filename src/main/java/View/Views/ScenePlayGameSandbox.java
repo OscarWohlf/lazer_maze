@@ -4,7 +4,9 @@ import Main.Pieces.Piece;
 import Main.Pieces.classToPNGPiecesFactory;
 import Main.Point;
 import View.Controllers.InfoLabel;
+import View.Controllers.LaserGameButtons;
 import View.Controllers.ScenePlayGameController;
+import View.Controllers.ScenePlayGameSandboxController;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -76,15 +78,27 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
     protected VBox rightPane() {
         VBox actions = new VBox();
 
-        Button returnToInventory = returnPiecesToInventory();
+        Button resetBoard = resetBoard();
 
         Button shootLaser = getShootLaser();
 
         actions.setAlignment(Pos.CENTER);
-        actions.getChildren().addAll(returnToInventory, shootLaser);
+        actions.getChildren().addAll(resetBoard, shootLaser);
         return actions;
     }
 
+    private LaserGameButtons resetBoard() {
+        LaserGameButtons resetBoardButton = new LaserGameButtons("Reset board");
+        resetBoardButton.setOnAction(event -> {
+
+            var con = new ScenePlayGameSandboxController(controller.getGameEngine());
+            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage,con );
+            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
+
+        });
+
+        return resetBoardButton;
+    }
 
 
     private StackPane createSandboxBoard() {

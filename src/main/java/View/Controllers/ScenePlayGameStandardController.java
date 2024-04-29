@@ -83,11 +83,6 @@ public class ScenePlayGameStandardController extends ScenePlayGameController {
         });
     }
 
-    @Override
-    public void handleImageDropOnCanvas(ImageView imageView, Canvas canvas) {
-
-    }
-
 
     public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
         Dragboard db = imageView.startDragAndDrop(TransferMode.MOVE);

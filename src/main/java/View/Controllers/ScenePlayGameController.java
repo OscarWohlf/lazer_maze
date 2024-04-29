@@ -49,8 +49,6 @@ abstract public class ScenePlayGameController {
 
     abstract public void handleInventoryDragAndDrop(Rectangle square, GridPane root);
 
-    abstract public void handleImageDropOnCanvas(ImageView imageView, Canvas canvas);
-
 
 
     abstract public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI);

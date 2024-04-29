@@ -235,7 +235,7 @@ public abstract class ScenePlayGame {
             laser = result.laser;
             GameModeStatusCode gameModeStatusCode = result.statusCode;
             System.out.println(gameModeStatusCode);
-            controller.getBoard().getPiecesOnBoard().forEach(piece -> System.out.println(piece.getClass() + " " + controller.getBoard().getOrientationOf(piece)));
+            // controller.getBoard().getPiecesOnBoard().forEach(piece -> System.out.println(piece.getClass() + " " + controller.getBoard().getOrientationOf(piece)));
             // System.out.println(laser);
             drawLaserFragment();
             //currentLivesIfCampaignMode();
