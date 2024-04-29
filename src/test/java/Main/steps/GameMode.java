@@ -1,8 +1,11 @@
 package Main.steps;
 
 import Main.*;
+import Main.Board.*;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedLevels;
+import Main.Orientations.Orientation;
+import Main.Orientations.OrientationENUM;
 import Main.Pieces.*;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -21,7 +24,7 @@ public class GameMode {
 
     @When("{string} is selected with campaign{int}")
     public void isSelected(String mode, int campaign) {
-        gameEngine.selectGameMode(GameModes.valueOf(mode), PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
+        gameEngine.selectGameMode(Main.GameMode.valueOf(mode), PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
     }
 
     @Then("the first level of campaign{int} has been loaded into the game engine")
@@ -31,7 +34,7 @@ public class GameMode {
 
     @When("{string} is selected with {string} difficulty")
     public void isSelectedWithDifficulty(String mode, String difficulty) {
-        gameEngine.selectGameMode(GameModes.valueOf(mode),Difficulty.valueOf(difficulty));
+        gameEngine.selectGameMode(Main.GameMode.valueOf(mode),Difficulty.valueOf(difficulty));
     }
     @Then("a random level of {string} difficulty has been loaded")
     public void aRandomLevelOfDifficultyHasBeenLoaded(String difficulty) {
@@ -41,7 +44,7 @@ public class GameMode {
     @Given("a game in {string} on level {int} of campaign{int}")
     public void aGameInOnLevel(String mode, int level, int campaign) {
         gameEngine = new GameEngine();
-        gameEngine.setGameMode(GameModes.valueOf(mode));
+        gameEngine.setGameMode(Main.GameMode.valueOf(mode));
         gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
         gameEngine.getCampaign().setCurrentLevel(level);
         gameEngine.setLevel(gameEngine.getCampaign().getLevel(level));
@@ -50,9 +53,9 @@ public class GameMode {
     @And("the game engines configuration is a valid solution to this level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel() {
         BoardBuilder builder = new BoardBuilder();
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.UP, 1, 1);
-        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 3, 3);
-        builder.placeNonRotatablePiece(DoubleMirror.class,Orientation.LEFT,1,3);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.UP.degrees), 1, 1);
+        builder.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(OrientationENUM.RIGHT.degrees), 3, 3);
+        builder.placeNonRotatablePiece(DoubleMirror.class,new Orientation(OrientationENUM.LEFT.degrees),1,3);
         Board board = builder.build();
         gameEngine.setConfiguration(board);
     }
@@ -76,7 +79,7 @@ public class GameMode {
     @Given("a game in {string} on the final level of campaign{int}")
     public void aGameInOnTheFinalLevel(String mode, int campaign) {
         gameEngine = new GameEngine();
-        gameEngine.setGameMode(GameModes.valueOf(mode));
+        gameEngine.setGameMode(Main.GameMode.valueOf(mode));
         gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
         gameEngine.setLevel(gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getNumberOfLevels()-1));
     }
@@ -85,11 +88,11 @@ public class GameMode {
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
         BoardBuilder builder = new BoardBuilder();
 
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 4, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.RIGHT ,0, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT,1, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.UP ,0, 3);
-        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.UP, 4, 3);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.DOWN.degrees), 4, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(OrientationENUM.RIGHT.degrees) ,0, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(OrientationENUM.RIGHT.degrees),1, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(OrientationENUM.UP.degrees) ,0, 3);
+        builder.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(OrientationENUM.UP.degrees), 4, 3);
 
         Board board = builder.build();
         gameEngine.setConfiguration(board);
@@ -99,7 +102,7 @@ public class GameMode {
     public void theGameEnginesBoardIsNotEqualToTheSolutionBoardOfLevel() {
         BoardBuilder builder = new BoardBuilder();
 
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 4, 4);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.DOWN.degrees), 4, 4);
 
         Board board = builder.build();
         gameEngine.setConfiguration(board);
@@ -134,13 +137,13 @@ public class GameMode {
     @Given("a game in {string} on level {int}")
     public void aGameInOnLevel(String gameMode, int level) {
         gameEngine = new GameEngine();
-        gameEngine.setGameMode(GameModes.valueOf(gameMode));
+        gameEngine.setGameMode(Main.GameMode.valueOf(gameMode));
         gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(level-1));
     }
 
     @When("{string} is selected with level{int} as level")
     public void isSelectedWithLevelAsLevel(String mode, int level) {
-        gameEngine.selectGameMode(GameModes.valueOf(mode), PredefinedLevels.createNewLevel(level));
+        gameEngine.selectGameMode(Main.GameMode.valueOf(mode), PredefinedLevels.createNewLevel(level));
     }
 
     @Then("the game engine has loaded level{int}")

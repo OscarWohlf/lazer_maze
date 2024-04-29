@@ -1,6 +1,6 @@
 package Main;
 
-public enum GameModes {
+public enum GameMode {
     RandomLevelMode,
     SpecificLevelMode,
     CampaignMode

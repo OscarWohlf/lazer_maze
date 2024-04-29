@@ -1,14 +1,14 @@
 package Main.Verifier;
 
 import Main.Board;
-import Main.Orientation;
+import Main.Orientations.*; import static Main.Orientations.OrientationENUM.*;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.NotATokenPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import org.springframework.web.servlet.mvc.method.annotation.AsyncTaskMethodReturnValueHandler;
 
-import java.awt.*;
+import Main.Point;
 import java.util.ArrayList;
 import java.util.List;
 

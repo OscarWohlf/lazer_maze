@@ -1,4 +1,4 @@
-package Main;
+package Main; import Main.Orientations.*; import static Main.Orientations.OrientationENUM.*;
 
 import Main.Verifier.Laser;
 

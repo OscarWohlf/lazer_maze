@@ -23,8 +23,8 @@ public class LaserGameUI extends Application {
 
 
         Scene scene;
-        int HEIGHT = 800;
-        int WIDTH = 1000;
+        double HEIGHT = 800;
+        double WIDTH = 1000;
         scene = new Scene(new AnchorPane(),
                 WIDTH,
                 HEIGHT);
