@@ -25,9 +25,9 @@ public class PredefinedSandboxLevels {
 
     private static Level createLevel1() {
         LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 1, INSANE, 1);
-        builder.initialBoard.placeMovableAndRotatablePiece(LaserPiece.class, new Orientation(0), 200, 0);
+        builder.initialBoard.placeMovableAndRotatablePiece(LaserPiece.class, new Orientation(0), 200, 100);
         builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 600, 200);
-        builder.initialBoard.placeMovableAndRotatablePiece(BeamSplitter.class, new Orientation(0), 200, 200);
+        builder.initialBoard.placeMovableAndRotatablePiece(BeamSplitter.class, new Orientation(0), 350, 200);
         builder.initialBoard.placeMovableAndRotatablePiece(WallPiece.class, new Orientation(0), 400, 400);
         builder.initialBoard.placeMovableAndRotatableTargetAndMirrorPiece(true, new Orientation(0), 500, 500);
         return builder.build();
@@ -36,14 +36,14 @@ public class PredefinedSandboxLevels {
     private static Level createLevel2() {
         LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 1, INSANE, 2);
         builder.initialBoard.placeMovableAndRotatablePiece(LaserPiece.class, new Orientation(0), 200, 200 );
-        builder.initialBoard.placeMovableAndRotatableTargetAndMirrorPiece(true, new Orientation(0), 600, 200);
-        builder.initialBoard.placeMovableAndRotatablePiece(WallPiece.class, new Orientation(0), 300, 300);
+        builder.initialBoard.placeMovableAndRotatableTargetAndMirrorPiece(true, new Orientation(0), 600, 300);
+        builder.initialBoard.placeMovableAndRotatablePiece(WallPiece.class, new Orientation(0), 400, 300);
         return builder.build();
     }
 
     private static Level createLevel3() {
         LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 2, INSANE, 1);
-        builder.initialBoard.placeMovableAndRotatablePiece(LaserPiece.class, new Orientation(0), 200, 0);
+        builder.initialBoard.placeMovableAndRotatablePiece(LaserPiece.class, new Orientation(0), 200, 50);
         builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 600, 200);
         builder.initialBoard.placeMovableAndRotatablePiece(BeamSplitter.class, new Orientation(0), 200, 200);
         builder.initialBoard.placeMovableAndRotatablePiece(BeamSplitter.class, new Orientation(0), 400, 200);

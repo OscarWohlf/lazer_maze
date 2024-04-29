@@ -91,6 +91,8 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         LaserGameButtons resetBoardButton = new LaserGameButtons("Reset board");
         resetBoardButton.setOnAction(event -> {
 
+            controller.getGameEngine().setLevel(controller.getGameEngine().getLevel());
+
             var con = new ScenePlayGameSandboxController(controller.getGameEngine());
             ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage,con );
             primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
@@ -136,10 +138,6 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
             controller.matchPictureWithPieceOrientation(imageView, piece);
             controller.rotatePiece(piece, imageView);
 
-            pane.setOnMouseClicked(event -> {
-                System.out.println(event.getX());
-                System.out.println(getCanvasSizeY() - event.getY());
-            });
         }
 
         setBorderForCanvas(canvas);

@@ -3,6 +3,7 @@ package View.Controllers;
 import Main.Boards.Board;
 import Main.GameEngine;
 import Main.GameModeResult;
+import Main.MoveStatusCode;
 import Main.Orientations.Orientation;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
@@ -41,30 +42,33 @@ public class ScenePlayGameSandboxController extends ScenePlayGameController {
         final double initY = board.getPositionOfPiece(piece).y;
 
         imageView.setOnMousePressed(event -> {
-            // Record the initial position of the mouse click in scene coordinates relative to the piece
             initialX = event.getSceneX();
             initialY = event.getSceneY();
 
-            // Record the initial translate coordinates of the piece
             initialX -= imageView.getTranslateX();
             initialY -= imageView.getTranslateY();
         });
 
         imageView.setOnMouseDragged(event -> {
-            // Calculate the new translation based on the difference between current and initial mouse positions
             double offsetX = event.getSceneX() - initialX;
             double offsetY = event.getSceneY() - initialY;
 
             imageView.setTranslateX(offsetX);
             imageView.setTranslateY(offsetY);
+
         });
 
         imageView.setOnMouseReleased(event -> {
+            double offsetX = event.getSceneX() - initialX;
+            double offsetY = event.getSceneY() - initialY;
+
+            imageView.setTranslateX(offsetX);
+            imageView.setTranslateY(offsetY);
+
             double newTranslateX = imageView.getTranslateX() + initX;
             double newTranslateY = imageView.getTranslateY() - initY;
             double adjustedY = newTranslateY * -1;
             board.placePiece(piece, board.getOrientationOf(piece), newTranslateX, adjustedY);
-
         });
     }
 
