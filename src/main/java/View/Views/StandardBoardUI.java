@@ -67,6 +67,20 @@ public class StandardBoardUI extends ScenePlayGame {
 
                 controller.handleInventoryDragAndDrop(square, root);
 
+//                int invNewPiecesOnBoard = controller.getBoard().getPiecesOnBoard().size();
+//                int invPiecesOnBoard = controller.getOriginalPiecesOnBoard().size();
+//
+//                if ( invNewPiecesOnBoard > invPiecesOnBoard ) {
+//                    Piece piece = controller.getBoard().getPiece(row, adjustedCol);
+//                    Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
+//                    ImageView imageView = new ImageView(image);
+//                    imageView.setOnMouseClicked(event -> {
+//                        System.out.println(GridPane.getRowIndex(imageView));
+//                        System.out.println(GridPane.getColumnIndex(imageView));
+//                    });
+//                }
+
+
                 if (controller.isThereAPieceAt(row, adjustedCol)) {
                     Piece piece = controller.getBoard().getPiece(row, adjustedCol);
                     Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
