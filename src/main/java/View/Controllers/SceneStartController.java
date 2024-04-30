@@ -1,13 +1,13 @@
 package View.Controllers;
 
-import Main.GameEngine;
+import Main.GameEngine.GameEngine;
 import Main.SaveStatusCodes;
 
 public class SceneStartController {
     private final GameEngine gameEngine;
 
     public SceneStartController() {
-        gameEngine = new GameEngine();
+        gameEngine = null;
     }
 
     public GameEngine getGameEngine() {

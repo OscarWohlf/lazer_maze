@@ -5,57 +5,74 @@ import Main.Boards.StandardBoard;
 import Main.Campaign.Campaign;
 import Main.Level.Level;
 import Main.Pieces.Piece;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
 public class GameData {
-    @JsonProperty("level")
-    private Level level;
+  @JsonProperty("level")
+  private Level level;
 
-    @JsonProperty("configuration")
-    private Board configuration;
+  @JsonProperty("configuration")
+  private Board configuration;
 
-    @JsonProperty("inventory")
-    private List<Piece> inventory;
+  @JsonProperty("inventory")
+  private List<Piece> inventory;
 
-    @JsonProperty("gameMode")
-    private GameModes gameMode;
+  @JsonProperty("gameMode")
+  private GameModes gameMode;
 
-    @JsonProperty("campaign")
-    private Campaign campaign;
+  @JsonProperty("campaign")
+  private Campaign campaign;
 
-    @JsonCreator
-    public GameData(@JsonProperty("level") Level level, @JsonProperty("configuration") Board configuration, @JsonProperty("inventory") List<Piece> inventory, @JsonProperty("gameMode") GameModes gameMode, @JsonProperty("campaign") Campaign campaign) {
-        this.level = level;
-        this.configuration = configuration;
-        this.inventory = inventory;
-        this.gameMode = gameMode;
-        this.campaign = campaign;
-    }
+  @JsonCreator
+  public GameData(
+      @JsonProperty("level") Level level,
+      @JsonProperty("configuration") Board configuration,
+      @JsonProperty("inventory") List<Piece> inventory,
+      @JsonProperty("gameMode") GameModes gameMode,
+      @JsonProperty("campaign") Campaign campaign) {
+    this(level, configuration, inventory, gameMode);
+    this.campaign = campaign;
+  }
 
-    public Level getLevel() {
-        return level;
-    }
+  @JsonCreator
+  public GameData(
+      @JsonProperty("level") Level level,
+      @JsonProperty("configuration") Board configuration,
+      @JsonProperty("inventory") List<Piece> inventory,
+      @JsonProperty("gameMode") GameModes gameMode) {
+    this.level = level;
+    this.configuration = configuration;
+    this.inventory = inventory;
+    this.gameMode = gameMode;
+  }
 
-    public Board getConfiguration() {
-        return configuration;
-    }
+  public Level getLevel() {
+    return level;
+  }
 
-    public void setConfiguration(StandardBoard configuration) {
-        this.configuration = configuration;
-    }
+  public Board getConfiguration() {
+    return configuration;
+  }
 
-    public List<Piece> getInventory() {
-        return inventory;
-    }
+  public void setConfiguration(StandardBoard configuration) {
+    this.configuration = configuration;
+  }
 
-    public GameModes getGameMode() {
-        return gameMode;
-    }
+  public List<Piece> getInventory() {
+    return inventory;
+  }
 
-    public Campaign getCampaign() {
-        return campaign;
-    }
+  public GameModes getGameMode() {
+    return gameMode;
+  }
+
+  public void setCampaign(Campaign campaign) {
+    this.campaign = campaign;
+  }
+
+  public Campaign getCampaign() {
+    return campaign;
+  }
 }

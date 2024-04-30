@@ -1,14 +1,13 @@
 package View.Controllers;
 
-import Main.Difficulty;
-import Main.GameEngine;
-import javafx.collections.FXCollections;
-import javafx.scene.control.ComboBox;
-
-import javafx.scene.control.Button;
+import Main.GameEngine.GameEngine;
 
 public class SceneLevelChooseController {
-    private final GameEngine gameEngine;
+    public void setGameEngine(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+    }
+
+    private GameEngine gameEngine;
 
     public SceneLevelChooseController(GameEngine gameEngine) {
         this.gameEngine = gameEngine;

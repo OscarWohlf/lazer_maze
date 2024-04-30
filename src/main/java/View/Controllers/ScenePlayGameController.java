@@ -1,7 +1,7 @@
 package View.Controllers;
 
 import Main.Boards.*;
-import Main.GameEngine;
+import Main.GameEngine.GameEngine;
 import Main.GameModeResult;
 import Main.Level.Level;
 import Main.Orientations.Orientation;

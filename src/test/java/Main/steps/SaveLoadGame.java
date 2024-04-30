@@ -1,7 +1,10 @@
 package Main.steps;
 
 import Main.*;
+import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
+import Main.GameEngine.CampaignGameEngine;
+import Main.GameEngine.GameEngine;
 import SavedGames.JsonFileReader;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -17,10 +20,10 @@ public class SaveLoadGame {
 
     @Given("a game in {string} playing on level{int} of campaign{int}")
     public void aGameIn(String mode, int level, int campaign) {
-        gameEngine = new GameEngine();
-        gameEngine.setGameMode(GameModes.valueOf(mode));
-        gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(campaign - 1));
-        gameEngine.setLevel(gameEngine.getCampaign().getLevel(level));
+        GameModes gameMode = GameModes.valueOf(mode);
+        Campaign selectedCampaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign - 1);
+        if (gameMode == GameModes.CampaignMode) gameEngine = new CampaignGameEngine(selectedCampaign);
+        gameEngine.setLevel(selectedCampaign.getLevel(level));
         gameEngine.setConfiguration(gameEngine.getLevel().getInitialBoard());
         gameEngine.setInventory(gameEngine.getLevel().getInventory());
     }
@@ -43,7 +46,7 @@ public class SaveLoadGame {
         Assert.assertEquals(gameEngine.getLevel(), reader.getGameData().getLevel());
         Assert.assertEquals(gameEngine.getInventory(),reader.getGameData().getInventory());
         Assert.assertEquals(gameEngine.getGameMode(),reader.getGameData().getGameMode());
-        Assert.assertEquals(gameEngine.getCampaign(),reader.getGameData().getCampaign());
+        Assert.assertEquals(((CampaignGameEngine) gameEngine).getCampaign(),reader.getGameData().getCampaign());
 
     }
 

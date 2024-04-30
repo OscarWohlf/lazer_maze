@@ -1,9 +1,16 @@
 package Main.steps;
 
+import static Main.Orientations.OrientationENUM.*;
+
 import Main.*;
 import Main.Boards.Board;
 import Main.Boards.StandardBoard;
+import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
+import Main.GameEngine.CampaignGameEngine;
+import Main.GameEngine.GameEngine;
+import Main.GameEngine.RandomGameEngine;
+import Main.GameEngine.SpecificGameEngine;
 import Main.Level.PredefinedBonusLevels;
 import Main.Level.PredefinedLevels;
 import Main.Orientations.Orientation;
@@ -14,21 +21,15 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import junit.framework.Assert;
 
-import static Main.Orientations.OrientationENUM.*;
-
 public class GameMode {
     GameEngine gameEngine;
     GameModeStatusCode response;
     int prevLives;
+    Campaign selectedCampaign;
     @Given("a game where a game mode has not been chosen")
     public void aGameWhereAGameModeHasNotBeenChosen() {
-        gameEngine = new GameEngine();
     }
 
-    @When("{string} is selected with campaign{int}")
-    public void isSelected(String mode, int campaign) {
-        gameEngine.selectGameMode(GameModes.valueOf(mode), PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
-    }
 
     @Then("the first level of campaign{int} has been loaded into the game engine")
     public void theFirstLevelHasBeenLoadedIntoTheGameEngine(int campaign) {
@@ -46,11 +47,11 @@ public class GameMode {
 
     @Given("a game in {string} on level {int} of campaign{int}")
     public void aGameInOnLevel(String mode, int level, int campaign) {
-        gameEngine = new GameEngine();
+        selectedCampaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1);
+        selectedCampaign.setCurrentLevel(level);
+        gameEngine = new CampaignGameEngine(selectedCampaign);
         gameEngine.setGameMode(GameModes.valueOf(mode));
-        gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
-        gameEngine.getCampaign().setCurrentLevel(level);
-        gameEngine.setLevel(gameEngine.getCampaign().getLevel(level));
+        gameEngine.setLevel(selectedCampaign.getLevel(level));
     }
 
     @And("the game engines configuration is a valid solution to this level")
@@ -70,7 +71,7 @@ public class GameMode {
 
     @Then("the level after level {int} has been loaded")
     public void theLevelAfterLevelHasBeenLoaded(int level) {
-        Assert.assertEquals(gameEngine.getLevel(),gameEngine.getCampaign().getLevel(level+1));
+        Assert.assertEquals(gameEngine.getLevel(),selectedCampaign.getLevel(level+1));
     }
 
     @Then("a state of {string} has been raised")
@@ -81,10 +82,10 @@ public class GameMode {
 
     @Given("a game in {string} on the final level of campaign{int}")
     public void aGameInOnTheFinalLevel(String mode, int campaign) {
-        gameEngine = new GameEngine();
+        selectedCampaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1);
+        selectedCampaign.setCurrentLevel(selectedCampaign.getNumberOfLevels());
+        gameEngine = new CampaignGameEngine(selectedCampaign);
         gameEngine.setGameMode(GameModes.valueOf(mode));
-        gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
-        gameEngine.setLevel(gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getNumberOfLevels()));
     }
 
     @And("the game engines configuration is a valid solution to the final level")
@@ -113,33 +114,35 @@ public class GameMode {
 
     @And("the game engines number of lives is {int}")
     public void theGameEnginesNumberOfLivesIs(int lives) {
-        gameEngine.getCampaign().setLives(lives);
-        prevLives = gameEngine.getCampaign().getLives();
+      selectedCampaign.setLives(lives);
+        prevLives = selectedCampaign.getLives();
     }
 
     @Then("the current level has been reloaded into the game engine")
     public void theLevelHasBeenReloadedIntoTheGameEngine() {
-        Assert.assertEquals(gameEngine.getLevel(),gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getCurrentLevel()));
+        Assert.assertEquals(gameEngine.getLevel(),selectedCampaign.getLevel(selectedCampaign.getCurrentLevel()));
     }
 
     @And("the game engines number of lives has been decreased by {int}")
     public void theGameEnginesNumberOfLivesIsDecreasedBy(int lives) {
-        Assert.assertEquals(gameEngine.getCampaign().getLives(),prevLives-lives);
+        Assert.assertEquals(selectedCampaign.getLives(),prevLives-lives);
     }
 
     @And("the level is not the final level")
     public void theLevelIsNotTheFinalLevel() {
-        Assert.assertNotSame(gameEngine.getLevel(),gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getNumberOfLevels()));
+        Assert.assertNotSame(gameEngine.getLevel(),selectedCampaign.getLevel(selectedCampaign.getNumberOfLevels()));
     }
 
     @And("the game engine has loaded campaign{int}")
     public void theGameEngineHasLoadedCampaign(int campaign) {
-        Assert.assertEquals(gameEngine.getCampaign(),PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
+        Assert.assertEquals(selectedCampaign,PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
     }
 
     @Given("a game in {string} on level {int}")
     public void aGameInOnLevel(String gameMode, int level) {
-        gameEngine = new GameEngine();
+      GameModes mode = GameModes.valueOf(gameMode);
+        if(mode == GameModes.SpecificLevelMode) gameEngine = new SpecificGameEngine();
+        else if (mode == GameModes.RandomLevelMode) gameEngine = new RandomGameEngine();
         gameEngine.setGameMode(GameModes.valueOf(gameMode));
         gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(level-1));
     }
@@ -156,8 +159,15 @@ public class GameMode {
 
     @Given("a game in {string} on bonus level {int}")
     public void aGameInOnBonusLevel(String gameMode, int level) {
-        gameEngine = new GameEngine();
+        GameModes mode = GameModes.valueOf(gameMode);
+        if(mode == GameModes.SpecificLevelMode) gameEngine = new SpecificGameEngine();
+        else if (mode == GameModes.RandomLevelMode) gameEngine = new RandomGameEngine();
         gameEngine.setGameMode(GameModes.valueOf(gameMode));
         gameEngine.setLevel(PredefinedBonusLevels.getPredefinedBonusLevels().get(level-1));
+    }
+
+    @When("CampaignMode is selected with campaign{int}")
+    public void campaignmodeIsSelectedWithCampaign(int arg0) {
+        gameEngine = new CampaignGameEngine(PredefinedCampaigns.getPredefinedCampaigns().get(arg0-1));
     }
 }

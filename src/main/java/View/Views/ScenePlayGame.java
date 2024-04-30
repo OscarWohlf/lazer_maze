@@ -1,6 +1,7 @@
 package View.Views;
 
 import Main.Campaign.Campaign;
+import Main.GameEngine.CampaignGameEngine;
 import Main.GameModeResult;
 import Main.GameModeStatusCode;
 import Main.Models.Player;
@@ -267,7 +268,7 @@ public class ScenePlayGame {
 
 
     protected InfoLabel currentLivesIfCampaignMode() {
-        Campaign campaign = controller.getGameEngine().getCampaign();
+        Campaign campaign = ((CampaignGameEngine)controller.getGameEngine()).getCampaign();
         InfoLabel livesLabel = new InfoLabel("");
         if (campaign != null) {
             int currentLives = campaign.getLives();

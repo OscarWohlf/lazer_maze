@@ -3,6 +3,7 @@ package View.Views;
 import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Difficulty;
+import Main.GameEngine.CampaignGameEngine;
 import Main.GameModes;
 import Main.Level.Level;
 import Main.Level.PredefinedBonusLevels;
@@ -499,11 +500,15 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         campaignComboBox.setItems(FXCollections.observableArrayList(predefinedCampaigns));
         campaignComboBox.setPromptText("CAMPAIGN");
 
-        campaignComboBox.setOnAction(event -> {
-            Campaign selectedCampaign = campaignComboBox.getTypedValue();
-            controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
-            ScenePlayGame scenePlayGame = new StandardBoardUI(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW));
-            primaryStage.setScene(scenePlayGame.getScenePlayGame());
+    campaignComboBox.setOnAction(
+        event -> {
+          Campaign selectedCampaign = campaignComboBox.getTypedValue();
+          controller.setGameEngine(new CampaignGameEngine(selectedCampaign));
+          ScenePlayGame scenePlayGame =
+              new StandardBoardUI(
+                  primaryStage,
+                  new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW));
+          primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return campaignComboBox;
     }

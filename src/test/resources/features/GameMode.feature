@@ -2,7 +2,7 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
 
   Scenario: Choosing campaign mode as a game mode
     Given a game where a game mode has not been chosen
-    When "CampaignMode" is selected with campaign1
+    When CampaignMode is selected with campaign1
     Then the first level of campaign1 has been loaded into the game engine
     And the game engine has loaded campaign1
 
