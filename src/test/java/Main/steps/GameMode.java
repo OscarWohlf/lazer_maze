@@ -91,11 +91,11 @@ public class GameMode {
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
         BoardBuilder builder = new BoardBuilder();
 
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 1, 4);
-        builder.placeNonRotatablePiece(Checkpoint.class, Orientation.DOWN, 0, 3);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.UP ,0, 0);
-        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.UP,0, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.LEFT ,1, 0);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 1, 4);
+        builder.placeNonRotatablePiece(Checkpoint.class, new Orientation(DOWN.degrees), 0, 3);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation (UP.degrees) ,0, 0);
+        builder.placeNonRotatableTargetAndMirrorPiece(false, new Orientation (UP.degrees),0, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false, new Orientation (LEFT.degrees) ,1, 0);
 
         Board board = builder.build();
         gameEngine.setConfiguration(board);
