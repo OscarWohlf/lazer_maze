@@ -2,7 +2,6 @@ package Main.steps;
 
 import Main.*;
 import Main.Campaign.PredefinedCampaigns;
-import Main.Level.PredefinedLevels;
 import SavedGames.JsonFileReader;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
