@@ -1,6 +1,8 @@
 package Main;
 
 public enum GameModeStatusCode {
+    SandboxLevelCompleted,
+    SandboxLevelFailed,
     RandomLevelCompleted,
     RandomLevelFailed,
     CampaignModeFailed,
@@ -8,5 +10,5 @@ public enum GameModeStatusCode {
     CampaignLevelSolved,
     CampaignModeCompleted,
     SpecificLevelCompleted,
-    SpecificLevelFailed
+    SpecificLevelFailed,
 }

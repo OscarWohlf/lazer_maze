@@ -26,6 +26,8 @@ public class GameEngine {
             return checkLevelCampaignMode();
         } else if (gameMode == GameMode.SpecificLevelMode) {
             return checkLevelSpecificMode();
+        } else if (gameMode == GameMode.SandboxMode) {
+            return checkSandboxLevel();
         } else {
             return checkLevelRandomMode();
         }
@@ -55,8 +57,8 @@ public class GameEngine {
 
     private GameModeResult checkLevelRandomMode() {
         VerificationResult response = checkConfiguration();
-        System.out.println("response.laser = " + response.laser);
-        System.out.println("response.statusCode = " + response.statusCode);
+        //System.out.println("response.laser = " + response.laser);
+        //System.out.println("response.statusCode = " + response.statusCode);
         GameModeStatusCode statusCode;
         if (response.statusCode == VerificationStatusCode.Ok) {
             statusCode = GameModeStatusCode.RandomLevelCompleted;
@@ -76,6 +78,19 @@ public class GameEngine {
         }
         return new GameModeResult(statusCode, response.laser);
     }
+
+
+    private GameModeResult checkSandboxLevel() {
+        VerificationResult response = checkConfiguration();
+        GameModeStatusCode statusCode;
+        if (response.statusCode == VerificationStatusCode.Ok) {
+            statusCode = GameModeStatusCode.SandboxLevelCompleted;
+        } else {
+            statusCode = GameModeStatusCode.SandboxLevelFailed;
+        }
+        return new GameModeResult(statusCode, response.laser);
+    }
+
 
     private VerificationResult checkConfiguration() {
         BoardVerifier verifier = new BoardVerifier(configuration, level.getTargetsToHit());

@@ -232,11 +232,11 @@ public abstract class ScenePlayGame {
             removeLaser();
             GameModeResult result = controller.shootLaser();
             laser = result.laser;
-            System.out.println(result.statusCode);
-            System.out.println(laser);
+            // System.out.println(result.statusCode);
+            // System.out.println(laser);
             drawLaserFragment();
-            //currentLivesIfCampaignMode();
-            //actionBasedOnGameModeResult(gameModeStatusCode);
+            createCurrentLivesLabel();
+            actionBasedOnGameModeResult(result.statusCode);
         });
 
         VBox.setMargin(shootLaser, new Insets(20));
@@ -309,6 +309,7 @@ public abstract class ScenePlayGame {
     protected void actionBasedOnGameModeResult(GameModeStatusCode gameModeStatusCode) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         Alert alertRandom = new Alert(Alert.AlertType.CONFIRMATION);
+        System.out.println(gameModeStatusCode);
         switch (gameModeStatusCode) {
             case CampaignModeFailed -> createCampaignModeFailedAlert(alert);
             case RandomLevelFailed -> createRandomLevelFailedAlert(alertRandom);
@@ -318,8 +319,23 @@ public abstract class ScenePlayGame {
             case CampaignLevelSolved -> createCampaignLevelSolvedAlert(alert);
             case CampaignLevelFailed -> createCampaignLevelFailedAlert(alert);
             case CampaignModeCompleted -> createCampaignModeCompletedAlert(alert);
+
+            case SandboxLevelCompleted -> createSandboxLevelSolved(alert);
+            case SandboxLevelFailed -> createSandboxLevelFailed(alert);
             default -> createEasterEggAlert(alert);
         }
+    }
+
+    private void createSandboxLevelFailed(Alert alert) {
+
+    }
+
+    private void createSandboxLevelSolved(Alert alert) {
+        alert.setTitle("Level Solved");
+        alert.setHeaderText("Specific Sandbox Level Solved, you can be proud!");
+        alert.setContentText("Congratulations! You have solved the level. Click OK to return to the level menu.");
+        alert.showAndWait();
+        this.primaryStage.getScene().setRoot(new LevelChoosePane(primaryStage, new SceneLevelChooseController()));
     }
 
     private static void createEasterEggAlert(Alert alert) {

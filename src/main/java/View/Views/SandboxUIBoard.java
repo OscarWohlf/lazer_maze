@@ -11,6 +11,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
@@ -63,10 +64,25 @@ public class SandboxUIBoard extends ScenePlayGame {
         root.setTop(topPane());
         root.setRight(rightPane());
 
+        // createFeatureAlert(new Alert(Alert.AlertType.INFORMATION));
+
         primaryStage.show();
 
         return scenePlayGameSandbox;
     }
+
+
+    private void createFeatureAlert(Alert alert) {
+        alert.setTitle("Warning");
+        alert.setHeaderText("Early beta testing notice");
+        alert.setContentText("Welcome to SandboxMode, currently this game mode is in an early beta, " +
+                "which is shown in the somewhat present bugs. Please avoid placing pieces outside the " +
+                "board or on-top of other pieces. In case of unexpected actions, please press the return button " +
+                "and retry the level");
+        alert.showAndWait();
+    }
+
+
 
     @Override
     protected HBox bottomPane() {
@@ -77,28 +93,11 @@ public class SandboxUIBoard extends ScenePlayGame {
     protected VBox rightPane() {
         VBox actions = new VBox();
 
-        Button returnToInventory = createReturnToInventoryButton();
-
         Button shootLaser = createShootLaserButton();
 
         actions.setAlignment(Pos.CENTER);
-        actions.getChildren().addAll(resetBoard(), shootLaser);
+        actions.getChildren().add(shootLaser);
         return actions;
-    }
-
-    private LaserGameButtons resetBoard() {
-        LaserGameButtons resetBoardButton = new LaserGameButtons("Reset board");
-        resetBoardButton.setOnAction(event -> {
-
-            controller.getGameEngine().setLevel(controller.getGameEngine().getLevel());
-
-            var con = new ScenePlayGameSandboxController(controller.getGameEngine());
-            SandboxUIBoard scenePlayGameSandbox = new SandboxUIBoard(primaryStage,con );
-            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGameSandbox());
-
-        });
-
-        return resetBoardButton;
     }
 
 
@@ -143,10 +142,6 @@ public class SandboxUIBoard extends ScenePlayGame {
 
         return board;
     }
-
-
-
-
 
 
     public void setBorderForCanvas(Canvas canvas) {
