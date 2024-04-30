@@ -108,11 +108,6 @@ public class ScenePlayGameController {
                     imageView.setOnMouseClicked(event1 -> {
                         rotatePieceOnMouseClick(pieceToPlace, imageView);
                     });
-                    imageView.setOnMousePressed(event2 -> {
-                        movePieceOnDragStandard(pieceToPlace, imageView, root, square);
-                        System.out.println("Pressed x" + finalCol);
-                        System.out.println("Pressed y" + (4-finalRow));
-                    });
 
                     standardBoardUI.setBorderForRotatablePiece(imageView);
                     standardBoardUI.alignImageView(imageView);
@@ -260,60 +255,6 @@ public class ScenePlayGameController {
     private double initialX;
     private double initialY;
 
-
-    public void movePieceOnDragStandard(Piece piece, ImageView imageView, GridPane gridPane, Rectangle square) {
-        imageView.setOnMouseClicked(event -> {
-            System.out.println(gameEngine.getConfiguration());
-        });
-
-
-        imageView.setOnMousePressed(event -> {
-            initialX = GridPane.getRowIndex(imageView);
-            initialY = GridPane.getColumnIndex(imageView);
-        });
-
-        imageView.setOnDragDetected(event -> {
-            Dragboard db = imageView.startDragAndDrop(TransferMode.MOVE);
-            ClipboardContent content = new ClipboardContent();
-            content.putImage(imageView.getImage());
-            db.setContent(content);
-            dragPiece = getBoard().getPiece(initialY, (4 - initialX));
-            imageView.setOnDragDone(event1 -> {
-                if (event1.getTransferMode() == TransferMode.MOVE) {
-                    // System.out.println(board.getPositionOfPiece(dragPiece));
-                    int row = GridPane.getRowIndex(imageView);
-                    int col = GridPane.getColumnIndex(imageView);
-                    board.removePieceAt(initialY, 4 - initialX);
-                    board.placePiece(dragPiece, col,4 - row);
-                    imageView.setImage(null);
-                }
-            });
-            event.consume();
-        });
-    }
-
-//        imageView.setOnMouseDragged(event -> {
-//            double mouseX = event.getX();
-//            double mouseY = event.getY();
-//
-//            int row = (int) (mouseY / (gridPane.getHeight() / gridPane.getRowConstraints().size()));
-//            System.out.println(row);
-//            int col = (int) (mouseX / (gridPane.getWidth() / gridPane.getColumnConstraints().size()));
-//            System.out.println(col);
-//
-//            //board.placePiece(piece, row, col);
-//            System.out.println("xP = " + board.getPositionOfPiece(piece).x + "yP = " + board.getPositionOfPiece(piece).y);
-//
-//            //GridPane.setRowIndex(imageView, (int) 4 - col);
-//            System.out.println("xI = " + imageView.getX());
-//
-//            //GridPane.setColumnIndex(imageView, (int) row);
-//            System.out.println("yI = " + imageView.getY());
-//        });
-//
-//    }
-
-
     public void movePieceOnDragSandbox(Piece piece, ImageView imageView) {
         final double initX = board.getPositionOfPiece(piece).x;
         final double initY = board.getPositionOfPiece(piece).y;
@@ -343,10 +284,6 @@ public class ScenePlayGameController {
         });
     }
 
-    public void matchPictureWithPieceOrientationSandbox(ImageView imageView, Piece piece) {
-        Orientation orientation = board.getOrientationOf(piece);
-        imageView.setRotate((orientation.degrees - 90) % 360);
-    }
 
     public boolean isStandardGame() {
         return isStandardGame;
