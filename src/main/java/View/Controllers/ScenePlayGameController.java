@@ -214,6 +214,8 @@ public class ScenePlayGameController {
     }
 
 
+
+
     public boolean isThereAPieceAt(int row, int col) {
         return board.getPiece(row, col) != null;
     }
@@ -251,6 +253,10 @@ public class ScenePlayGameController {
 
     private double initialX;
     private double initialY;
+
+
+    public void movePieceOnDragB
+
 
     public void movePieceOnDragSandbox(Piece piece, ImageView imageView) {
         final double initX = board.getPositionOfPiece(piece).x;
