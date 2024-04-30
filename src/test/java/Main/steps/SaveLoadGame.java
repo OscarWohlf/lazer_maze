@@ -15,14 +15,14 @@ public class SaveLoadGame {
     GameEngine gameEngine;
     SaveStatusCodes response;
 
-    @Given("a game with game data")
-    public void aGameIn() {
+    @Given("a game in {string} playing on level{int} of campaign{int}")
+    public void aGameIn(String mode, int level, int campaign) {
         gameEngine = new GameEngine();
-        gameEngine.setGameMode(GameModes.CampaignMode);
-        gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(5));
-        gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(2));
-        gameEngine.setConfiguration(PredefinedLevels.getPredefinedLevels().get(0).getInitialBoard());
-        gameEngine.setInventory(PredefinedLevels.getPredefinedLevels().get(0).getInventory());
+        gameEngine.setGameMode(GameModes.valueOf(mode));
+        gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(campaign - 1));
+        gameEngine.setLevel(gameEngine.getCampaign().getLevel(level));
+        gameEngine.setConfiguration(gameEngine.getLevel().getInitialBoard());
+        gameEngine.setInventory(gameEngine.getLevel().getInventory());
     }
 
     @When("the player tries to save the game with file name {string}")
