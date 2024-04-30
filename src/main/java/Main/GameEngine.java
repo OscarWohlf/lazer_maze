@@ -149,7 +149,6 @@ public class GameEngine {
     }
 
     public SaveStatusCodes loadData(String fileName) {
-        //TODO Take into account if SaveStatusCode is LoadError in UI
         GameData data = GameSaver.loadGame(fileName);
         if (data == null) return SaveStatusCodes.GameDataLoadError;
         extractFromGameData(data);
